@@ -197,16 +197,20 @@
 
             <Border x:Name="CompactDropBox"
                     Grid.Column="0"
-                    MinHeight="{StaticResource SUI.Control.Height}"
-                    Padding="10,0,4,0"
                     BorderThickness="{StaticResource SUI.Border.Thickness}"
                     CornerRadius="{StaticResource SUI.Radius.Control}"
                     SnapsToDevicePixels="True">
                 <Border.Style>
                     <Style TargetType="{x:Type Border}">
+                        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.Height}" />
+                        <Setter Property="Padding" Value="{StaticResource SUI.Space.FileUploadCompactPadding}" />
                         <Setter Property="Background" Value="{StaticResource SUI.Brush.Surface}" />
                         <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
                         <Style.Triggers>
+                            <DataTrigger Binding="{Binding MinHeight, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="{StaticResource SUI.Control.Height.Compact}">
+                                <Setter Property="MinHeight" Value="{StaticResource SUI.Control.Height.Compact}" />
+                                <Setter Property="Padding" Value="{StaticResource SUI.Space.FileUploadCompactPadding.Compact}" />
+                            </DataTrigger>
                             <DataTrigger Binding="{Binding HasFiles, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
                                 <Setter Property="ToolTip" Value="{Binding DisplayFilePath, RelativeSource={RelativeSource AncestorType=UserControl}}" />
                             </DataTrigger>
@@ -298,10 +302,6 @@
                     </TextBlock>
 
                     <Button Grid.Column="2"
-                            Width="{StaticResource SUI.Control.IconButtonSize}"
-                            Height="{StaticResource SUI.Control.IconButtonSize}"
-                            MinWidth="{StaticResource SUI.Control.IconButtonSize}"
-                            MinHeight="{StaticResource SUI.Control.IconButtonSize}"
                             Margin="4,0,0,0"
                             Padding="0"
                             VerticalAlignment="Center"
@@ -310,8 +310,18 @@
                             ToolTip="清空">
                         <Button.Style>
                             <Style TargetType="{x:Type Button}" BasedOn="{StaticResource SUI.Button.Ghost}">
+                                <Setter Property="Width" Value="{StaticResource SUI.Control.IconButtonSize}" />
+                                <Setter Property="Height" Value="{StaticResource SUI.Control.IconButtonSize}" />
+                                <Setter Property="MinWidth" Value="{StaticResource SUI.Control.IconButtonSize}" />
+                                <Setter Property="MinHeight" Value="{StaticResource SUI.Control.IconButtonSize}" />
                                 <Setter Property="Visibility" Value="Collapsed" />
                                 <Style.Triggers>
+                                    <DataTrigger Binding="{Binding MinHeight, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="{StaticResource SUI.Control.Height.Compact}">
+                                        <Setter Property="Width" Value="{StaticResource SUI.Control.IconButtonSize.Compact}" />
+                                        <Setter Property="Height" Value="{StaticResource SUI.Control.IconButtonSize.Compact}" />
+                                        <Setter Property="MinWidth" Value="{StaticResource SUI.Control.IconButtonSize.Compact}" />
+                                        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.IconButtonSize.Compact}" />
+                                    </DataTrigger>
                                     <DataTrigger Binding="{Binding HasFiles, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
                                         <Setter Property="Visibility" Value="Visible" />
                                     </DataTrigger>
@@ -329,7 +339,18 @@
             <Button Grid.Column="1"
                     Margin="8,0,0,0"
                     Click="OnBrowseClick"
-                    Content="{Binding ButtonText, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                    Content="{Binding ButtonText, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                <Button.Style>
+                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding MinHeight, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="{StaticResource SUI.Control.Height.Compact}">
+                                <Setter Property="MinHeight" Value="{StaticResource SUI.Control.Height.Compact}" />
+                                <Setter Property="Padding" Value="{StaticResource SUI.Space.ButtonPadding.Compact}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
         </Grid>
     </Grid>
 </UserControl>

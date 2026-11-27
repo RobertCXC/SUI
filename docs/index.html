@@ -231,6 +231,8 @@
 &lt;sui:SUIBadge Content=&quot;连接中&quot; Variant=&quot;Info&quot; /&gt;
 &lt;sui:SUIBadge Content=&quot;已断开&quot; Variant=&quot;Danger&quot; Shape=&quot;Rounded&quot; /&gt;
 &lt;sui:SUIBadge Content=&quot;{Binding StatusText}&quot; Variant=&quot;{Binding StatusVariant}&quot; /&gt;
+&lt;!-- 紧凑徽标（SUI.Badge.Compact：Padding=6,1，FontSize=10） --&gt;
+&lt;sui:SUIBadge Content=&quot;阶段 2&quot; Variant=&quot;Warning&quot; Shape=&quot;Rounded&quot; Style=&quot;{StaticResource SUI.Badge.Compact}&quot; /&gt;
 &lt;!-- Content 为 object 类型，格式化数字或字符串请使用 ContentStringFormat --&gt;
 &lt;sui:SUIBadge Content=&quot;{Binding Count}&quot; ContentStringFormat=&quot;共 {0} 项&quot; Variant=&quot;Neutral&quot; /&gt;
 </code></pre></div>
@@ -269,13 +271,13 @@
 <td>Padding</td>
 <td>Thickness</td>
 <td>10,3</td>
-<td>内容内边距</td>
+<td>内容内边距（<code>SUI.Badge.Compact</code> 为 <code>6,1</code>）</td>
 </tr>
 <tr>
 <td>FontSize</td>
 <td>double</td>
 <td>12</td>
-<td>默认引用 SUI.Font.Size.Caption</td>
+<td>默认引用 <code>SUI.Font.Size.Caption</code>（<code>SUI.Badge.Compact</code> 为 <code>SUI.Font.Size.Micro</code> / <code>10</code>）</td>
 </tr>
 <tr>
 <td>IsEnabled</td>
@@ -520,14 +522,15 @@ if (SUIDialog.Show(input, title: &quot;新建配置名称&quot;, primaryText: &q
     CreateProfile(input.Text);
 }
 
-// 5. 宽屏表单与关闭前校验拦截（SUIDialogOptions）
+// 5. 宽屏可拖拽缩放表单与关闭前校验拦截（SUIDialogOptions）
 var formInput = new TextBox { Width = 420 };
 var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 {
     Title = &quot;新建升级方案&quot;,
     PrimaryText = &quot;创建&quot;,
     CancelText = &quot;取消&quot;,
-    MaxWidth = 640,
+    CanResize = true,
+    MaxWidth = 800,
     Closing = (_, args) =&gt;
     {
         if (args.Result == SUIDialogResult.Primary &amp;&amp; string.IsNullOrWhiteSpace(formInput.Text))
@@ -577,8 +580,8 @@ var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 </table></div>
 <p><code>SUIDialogOptions</code> 核心配置项：</p>
 <ul>
-<li><strong>尺寸与滚动</strong>：<code>Width</code>、<code>MinWidth</code>（默认 <code>360</code>）、<code>MaxWidth</code>（默认 <code>480</code>）、<code>Height</code>、<code>MinHeight</code>、<code>MaxHeight</code>（未指定时自动限制为屏幕工作区高度的 <code>85%</code>）、<code>UseScrollViewer</code>（默认 <code>true</code>，超长表单自动在内容区内滚动，标题栏与底部按钮栏保持固定）。</li>
-<li><strong>校验拦截与命令</strong>：<code>Closing</code>（接收 <code>SUIDialogClosingEventArgs</code>，设 <code>e.Cancel = true</code> 阻止关闭，若同时设置 <code>e.ErrorMessage</code> 则自动在底部弹出红色 <code>SUIInfoBar</code> 原地提示）、<code>PrimaryCommand</code> / <code>PrimaryCommandParameter</code>（自动联动 <code>CanExecute</code> 禁用态，并仅在校验通过确认关闭前执行）与 <code>PrimaryEnabledBinding</code>。</li>
+<li><strong>尺寸与滚动</strong>：<code>Width</code>、<code>MinWidth</code>（默认 <code>360</code>）、<code>MaxWidth</code>（默认 <code>NaN</code>：固定弹窗未传 <code>Width</code> 时自动限制 <code>480</code>，传入 <code>Width</code> 时自动放宽至 <code>Width</code>，开启 <code>CanResize</code> 时默认为工作区宽度的 <code>90%</code>）、<code>Height</code>、<code>MinHeight</code>、<code>MaxHeight</code>（未指定时自动限制为屏幕工作区高度的 <code>85%</code>，<code>CanResize</code> 为 <code>90%</code>）、<code>CanResize</code>（默认 <code>false</code>，开启后可拖拽对话框四边与四角调整大小）、<code>UseScrollViewer</code>（默认 <code>true</code>，超长表单自动在内容区内滚动，标题栏与底部按钮栏保持固定）。</li>
+<li><strong>校验拦截与命令</strong>：<code>Closing</code>（接收 <code>SUIDialogClosingEventArgs</code>，设 <code>e.Cancel = true</code> 阻止关闭，若同时设置 <code>e.ErrorMessage</code> 则自动在底部弹出红色 <code>SUIInfoBar</code> 原地提示；按回车/确定前自动转移焦点冲刷编辑器未失焦值）、<code>PrimaryCommand</code> / <code>PrimaryCommandParameter</code>（自动联动 <code>CanExecute</code> 禁用态，并仅在校验通过确认关闭前执行）与 <code>PrimaryEnabledBinding</code>。</li>
 </ul>
 </section>
 <section class="doc-section" aria-labelledby="suinumberbox-数值输入框"><div class="section-number">06 / SUI 手册</div><h2 id="suinumberbox-数值输入框"><code>SUINumberBox</code> 数值输入框<a class="heading-link" href="#suinumberbox-数值输入框" aria-label="链接到：SUINumberBox 数值输入框">#</a></h2>
@@ -1914,7 +1917,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </section>
 <section class="doc-section" aria-labelledby="fileupload-与-timepicker"><div class="section-number">17 / SUI 手册</div><h2 id="fileupload-与-timepicker"><code>FileUpload</code> 与 <code>TimePicker</code><a class="heading-link" href="#fileupload-与-timepicker" aria-label="链接到：FileUpload 与 TimePicker">#</a></h2>
 <h3 id="fileupload-本地文件选择与拖放"><code>FileUpload</code> 本地文件选择与拖放<a class="heading-link" href="#fileupload-本地文件选择与拖放" aria-label="链接到：FileUpload 本地文件选择与拖放">#</a></h3>
-<p><code>FileUpload</code> 封装了 Win32 <code>OpenFileDialog</code> 扩展名过滤、单选/多选与资源管理器拖放校验，并内置已选文件列表、逐项移除与一键清空，无需在各页面重复编写文件对话框样板代码。除了默认的拖放卡片形态，还可通过 <code>IsCompact=&quot;True&quot;</code> 或 <code>Style=&quot;{StaticResource SUI.FileUpload.Compact}&quot;</code> 切换为紧凑单行路径模式（高度贴近 <code>32px</code>，保留拖放高亮、清空图标按钮、浏览按钮及 <code>Validation.HasError</code> 校验边框）。</p>
+<p><code>FileUpload</code> 封装了 Win32 <code>OpenFileDialog</code> 扩展名过滤、单选/多选与资源管理器拖放校验，并内置已选文件列表、逐项移除与一键清空，无需在各页面重复编写文件对话框样板代码。除了默认的拖放卡片形态，还支持两种单行形态：<code>IsCompact=&quot;True&quot;</code> 保持标准 <code>32px</code> 高度，而 <code>Style=&quot;{StaticResource SUI.FileUpload.Compact}&quot;</code> 同步切换至 <code>28px</code> 高度（与 <code>SUI.TextBox.Compact</code> / <code>SUI.Button.Compact</code> 齐平），均保留拖放高亮、清空图标按钮、浏览按钮及 <code>Validation.HasError</code> 校验边框。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;!-- 标准拖放卡片模式 --&gt;
 &lt;sui:FileUpload
     Title=&quot;选择固件或配置文件&quot;
@@ -1923,13 +1926,21 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
     SelectedFilePath=&quot;{Binding FirmwarePath}&quot;
     FilesSelectedCommand=&quot;{Binding OnFilesPickedCommand}&quot; /&gt;
 
-&lt;!-- 紧凑单行模式 --&gt;
+&lt;!-- 紧凑单行模式（32px，匹配常规表单控件） --&gt;
 &lt;sui:FileUpload
     IsCompact=&quot;True&quot;
     Title=&quot;选择升级固件&quot;
     PlaceholderText=&quot;选择或拖放固件文件...&quot;
     Filter=&quot;固件文件 (*.bin;*.hex)|*.bin;*.hex|所有文件 (*.*)|*.*&quot;
     SelectedFilePath=&quot;{Binding FirmwarePath}&quot; /&gt;
+
+&lt;!-- 高密度单行模式（28px，匹配 *.Compact 控件行） --&gt;
+&lt;sui:FileUpload
+    Style=&quot;{StaticResource SUI.FileUpload.Compact}&quot;
+    Title=&quot;选择补丁包&quot;
+    PlaceholderText=&quot;选择 .bin 补丁...&quot;
+    Filter=&quot;补丁文件 (*.bin)|*.bin|所有文件 (*.*)|*.*&quot;
+    SelectedFilePath=&quot;{Binding PatchPath}&quot; /&gt;
 </code></pre></div>
 <div class="table-scroll" role="region" aria-label="参考表格，可横向滚动" tabindex="0"><table>
 <thead>
@@ -1987,7 +1998,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 <td><code>IsCompact</code></td>
 <td><code>bool</code></td>
 <td><code>false</code></td>
-<td>是否启用紧凑单行路径模式（也可通过 <code>SUI.FileUpload.Compact</code> 样式开启）。</td>
+<td>是否启用紧凑单行路径模式（<code>32px</code> 高；搭配 <code>SUI.FileUpload.Compact</code> 样式时同步切换为 <code>28px</code>）。</td>
 </tr>
 <tr>
 <td><code>ShowFullPath</code></td>

@@ -11,6 +11,7 @@
     <FontFamily x:Key="SUI.Font.Icon">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
     <sys:Double x:Key="SUI.Font.Size.Body">13</sys:Double>
     <sys:Double x:Key="SUI.Font.Size.Caption">12</sys:Double>
+    <sys:Double x:Key="SUI.Font.Size.Micro">10</sys:Double>
     <sys:Double x:Key="SUI.Font.Size.Title">16</sys:Double>
 
     <!-- 圆角 -->
@@ -74,6 +75,10 @@
     <!-- 输入框占位文字相对 Padding 的额外缩进，对齐 TextBox 内部光标起点 -->
     <Thickness x:Key="SUI.Space.PlaceholderInset">2,0,2,0</Thickness>
 
+    <!-- 状态徽标 -->
+    <Thickness x:Key="SUI.Space.BadgePadding">10,3</Thickness>
+    <Thickness x:Key="SUI.Space.BadgePadding.Compact">6,1</Thickness>
+
     <!-- 筛选药丸 -->
     <sys:Double x:Key="SUI.Control.PillHeight">28</sys:Double>
     <CornerRadius x:Key="SUI.Radius.Pill">14</CornerRadius>
@@ -115,7 +120,10 @@
     <sys:Double x:Key="SUI.Control.FileUploadIconSize">40</sys:Double>
     <Thickness x:Key="SUI.Space.FileUploadItemMargin">0,0,0,6</Thickness>
     <Thickness x:Key="SUI.Space.FileUploadItemPadding">10,6</Thickness>
+    <Thickness x:Key="SUI.Space.FileUploadCompactPadding">10,0,4,0</Thickness>
+    <Thickness x:Key="SUI.Space.FileUploadCompactPadding.Compact">6,0,3,0</Thickness>
     <sys:Double x:Key="SUI.Control.IconButtonSize">24</sys:Double>
+    <sys:Double x:Key="SUI.Control.IconButtonSize.Compact">20</sys:Double>
 
     <!-- 间距 -->
     <sys:Double x:Key="SUI.Space.1">4</sys:Double>

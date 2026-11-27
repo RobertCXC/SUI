@@ -10,7 +10,7 @@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="FontFamily" Value="{DynamicResource SUI.Font.Family}" />
         <Setter Property="FontSize" Value="{DynamicResource SUI.Font.Size.Caption}" />
-        <Setter Property="Padding" Value="10,3" />
+        <Setter Property="Padding" Value="{DynamicResource SUI.Space.BadgePadding}" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -55,5 +55,13 @@
                 <Setter Property="Background" Value="{DynamicResource SUI.Brush.Disabled}" />
             </Trigger>
         </Style.Triggers>
+    </Style>
+
+    <!-- 紧凑状态徽标：适用于卡片角标、导航列表与表格单元格等高密度区域。 -->
+    <Style x:Key="SUI.Badge.Compact"
+           TargetType="{x:Type local:SUIBadge}"
+           BasedOn="{StaticResource {x:Type local:SUIBadge}}">
+        <Setter Property="Padding" Value="{DynamicResource SUI.Space.BadgePadding.Compact}" />
+        <Setter Property="FontSize" Value="{DynamicResource SUI.Font.Size.Micro}" />
     </Style>
 </ResourceDictionary>

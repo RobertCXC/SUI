@@ -28,6 +28,7 @@
         <ResourceDictionary Source="/SUI;component/Styles/DateTimePickerStyles.xaml" />
         <ResourceDictionary Source="/SUI;component/Styles/FileUploadStyles.xaml" />
         <ResourceDictionary Source="/SUI;component/Styles/StepperStyles.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/BadgeStyles.xaml" />
         <ResourceDictionary Source="/SUI;component/Styles/CommonStyles.xaml" />
     </ResourceDictionary.MergedDictionaries>
 

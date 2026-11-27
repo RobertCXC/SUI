@@ -30,6 +30,7 @@
                     </WrapPanel>
                     <WrapPanel>
                         <sui:SUIBadge Content="圆角矩形" Variant="Success" Shape="Rounded" Margin="0,0,12,12" />
+                        <sui:SUIBadge Content="紧凑徽标" Variant="Info" Shape="Rounded" Style="{StaticResource SUI.Badge.Compact}" Margin="0,0,12,12" />
                         <sui:SUIBadge Content="禁用" Variant="Success" IsEnabled="False" Margin="0,0,12,12" />
                         <sui:SUIBadge Content="自定义" Background="Navy" Foreground="White" Padding="14,4" Margin="0,0,12,12" />
                         <sui:SUIBadge Variant="Info" AutomationProperties.Name="运行中" Margin="0,0,12,12">
@@ -65,7 +66,7 @@
                         <Button Content="普通 Toast" Tag="Info" Click="OnShowToast" Margin="0,0,8,8" />
                         <Button Content="确认弹窗" Click="OnOpenConfirmDialog" Margin="0,0,8,8" />
                         <Button Content="危险确认弹窗" Style="{StaticResource SUI.Button.Danger}" Click="OnOpenDangerDialog" Margin="0,0,8,8" />
-                        <Button Content="表单校验弹窗" Style="{StaticResource SUI.Button.Primary}" Click="OnOpenFormDialog" Margin="0,0,0,8" />
+                        <Button Content="表单校验弹窗（可缩放）" Style="{StaticResource SUI.Button.Primary}" Click="OnOpenFormDialog" Margin="0,0,0,8" />
                     </WrapPanel>
                 </StackPanel>
             </g:Example>

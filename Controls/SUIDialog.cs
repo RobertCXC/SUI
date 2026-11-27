@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -37,10 +38,14 @@ public sealed class SUIDialogOptions
 
     public double Width { get; set; } = double.NaN;
     public double MinWidth { get; set; } = 360;
-    public double MaxWidth { get; set; } = 480;
+    /// <summary>最大宽度；留空（NaN）时固定弹窗默认 480，指定 Width 时放宽至 Width，启用 CanResize 时默认为工作区宽度的 90%。</summary>
+    public double MaxWidth { get; set; } = double.NaN;
     public double Height { get; set; } = double.NaN;
     public double MinHeight { get; set; }
     public double MaxHeight { get; set; } = double.NaN;
+
+    /// <summary>是否允许用户拖拽对话框四边与四角调整窗口大小。</summary>
+    public bool CanResize { get; set; }
 
     public bool UseScrollViewer { get; set; } = true;
     public ScrollBarVisibility HorizontalScrollBarVisibility { get; set; } = ScrollBarVisibility.Disabled;
@@ -104,14 +109,21 @@ public class SUIDialog : Window
         ResizeMode = ResizeMode.NoResize;
         ShowInTaskbar = false;
         MinWidth = options.MinWidth;
-        MaxWidth = options.MaxWidth;
+        var initialWidth = double.IsNaN(options.Width) ? 0d : options.Width;
+        MaxWidth = !double.IsNaN(options.MaxWidth)
+            ? options.MaxWidth
+            : options.CanResize
+                ? Math.Max(SystemParameters.WorkArea.Width * 0.9, Math.Max(480d, Math.Max(initialWidth, options.MinWidth)))
+                : !double.IsNaN(options.Width)
+                    ? Math.Max(options.Width, options.MinWidth)
+                    : Math.Max(480d, options.MinWidth);
         MinHeight = options.MinHeight;
         if (!double.IsNaN(options.Width)) Width = options.Width;
         if (!double.IsNaN(options.Height)) Height = options.Height;
 
         MaxHeight = !double.IsNaN(options.MaxHeight)
             ? options.MaxHeight
-            : Math.Max(320d, SystemParameters.WorkArea.Height * 0.85);
+            : Math.Max(320d, SystemParameters.WorkArea.Height * (options.CanResize ? 0.90 : 0.85));
 
         SizeToContent = (!double.IsNaN(options.Width), !double.IsNaN(options.Height)) switch
         {
@@ -362,7 +374,146 @@ public class SUIDialog : Window
         rootGrid.Children.Add(_errorBar);
         rootGrid.Children.Add(footerBorder);
         rootBorder.Child = rootGrid;
-        return rootBorder;
+        if (!options.CanResize)
+        {
+            return rootBorder;
+        }
+
+        var hostGrid = new Grid { SnapsToDevicePixels = true };
+        hostGrid.Children.Add(rootBorder);
+        hostGrid.Children.Add(new System.Windows.Shapes.Path
+        {
+            Data = Geometry.Parse("M 0,8 L 8,0 M 4,8 L 8,4"),
+            Stroke = (Brush)FindResource("SUI.Brush.BorderHover"),
+            StrokeThickness = 1.2,
+            Width = 8,
+            Height = 8,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            VerticalAlignment = VerticalAlignment.Bottom,
+            Margin = new Thickness(0, 0, 16, 16),
+            IsHitTestVisible = false,
+        });
+
+        AddResizeThumb(hostGrid, -1, 0, HorizontalAlignment.Left, VerticalAlignment.Stretch, 6, double.NaN, new Thickness(9, 18, 0, 18), Cursors.SizeWE);
+        AddResizeThumb(hostGrid, 1, 0, HorizontalAlignment.Right, VerticalAlignment.Stretch, 6, double.NaN, new Thickness(0, 18, 9, 18), Cursors.SizeWE);
+        AddResizeThumb(hostGrid, 0, -1, HorizontalAlignment.Stretch, VerticalAlignment.Top, double.NaN, 6, new Thickness(18, 9, 18, 0), Cursors.SizeNS);
+        AddResizeThumb(hostGrid, 0, 1, HorizontalAlignment.Stretch, VerticalAlignment.Bottom, double.NaN, 6, new Thickness(18, 0, 18, 9), Cursors.SizeNS);
+        AddResizeThumb(hostGrid, -1, -1, HorizontalAlignment.Left, VerticalAlignment.Top, 10, 10, new Thickness(8, 8, 0, 0), Cursors.SizeNWSE);
+        AddResizeThumb(hostGrid, 1, -1, HorizontalAlignment.Right, VerticalAlignment.Top, 10, 10, new Thickness(0, 8, 8, 0), Cursors.SizeNESW);
+        AddResizeThumb(hostGrid, -1, 1, HorizontalAlignment.Left, VerticalAlignment.Bottom, 10, 10, new Thickness(8, 0, 0, 8), Cursors.SizeNESW);
+        AddResizeThumb(hostGrid, 1, 1, HorizontalAlignment.Right, VerticalAlignment.Bottom, 10, 10, new Thickness(0, 0, 8, 8), Cursors.SizeNWSE);
+
+        return hostGrid;
+    }
+
+    private void AddResizeThumb(
+        Grid hostGrid,
+        int dirX,
+        int dirY,
+        HorizontalAlignment horizontal,
+        VerticalAlignment vertical,
+        double width,
+        double height,
+        Thickness margin,
+        Cursor cursor)
+    {
+        var borderFactory = new FrameworkElementFactory(typeof(Border));
+        borderFactory.SetValue(Border.BackgroundProperty, Brushes.Transparent);
+
+        var thumb = new Thumb
+        {
+            HorizontalAlignment = horizontal,
+            VerticalAlignment = vertical,
+            Margin = margin,
+            Cursor = cursor,
+            Focusable = false,
+            Template = new ControlTemplate(typeof(Thumb)) { VisualTree = borderFactory },
+        };
+        if (!double.IsNaN(width)) thumb.Width = width;
+        if (!double.IsNaN(height)) thumb.Height = height;
+
+        Point dragStartCursor = default;
+        double dragStartLeft = 0;
+        double dragStartTop = 0;
+        double dragStartWidth = 0;
+        double dragStartHeight = 0;
+
+        thumb.DragStarted += (_, _) =>
+        {
+            if (SizeToContent != SizeToContent.Manual)
+            {
+                Width = ActualWidth;
+                Height = ActualHeight;
+                SizeToContent = SizeToContent.Manual;
+            }
+
+            dragStartCursor = GetCursorScreenDip();
+            dragStartLeft = Left;
+            dragStartTop = Top;
+            dragStartWidth = ActualWidth;
+            dragStartHeight = ActualHeight;
+        };
+
+        thumb.DragDelta += (_, e) =>
+        {
+            var cursorDip = GetCursorScreenDip();
+            var totalDx = cursorDip.X - dragStartCursor.X;
+            var totalDy = cursorDip.Y - dragStartCursor.Y;
+            var useSynthetic = totalDx == 0 && totalDy == 0 && (e.HorizontalChange != 0 || e.VerticalChange != 0);
+
+            var minW = Math.Max(MinWidth, 280d);
+            var minH = Math.Max(MinHeight, 200d);
+            var maxW = double.IsInfinity(MaxWidth) || double.IsNaN(MaxWidth) ? SystemParameters.WorkArea.Width : MaxWidth;
+            var maxH = double.IsInfinity(MaxHeight) || double.IsNaN(MaxHeight) ? SystemParameters.WorkArea.Height : MaxHeight;
+
+            if (dirX > 0)
+            {
+                var targetW = useSynthetic ? ActualWidth + e.HorizontalChange : dragStartWidth + totalDx;
+                Width = Clamp(targetW, minW, maxW);
+            }
+            else if (dirX < 0)
+            {
+                var deltaX = useSynthetic ? e.HorizontalChange : totalDx;
+                var baseW = useSynthetic ? ActualWidth : dragStartWidth;
+                var baseL = useSynthetic ? Left : dragStartLeft;
+                var clampedW = Clamp(baseW - deltaX, minW, maxW);
+                Left = baseL + (baseW - clampedW);
+                Width = clampedW;
+            }
+
+            if (dirY > 0)
+            {
+                var targetH = useSynthetic ? ActualHeight + e.VerticalChange : dragStartHeight + totalDy;
+                Height = Clamp(targetH, minH, maxH);
+            }
+            else if (dirY < 0)
+            {
+                var deltaY = useSynthetic ? e.VerticalChange : totalDy;
+                var baseH = useSynthetic ? ActualHeight : dragStartHeight;
+                var baseT = useSynthetic ? Top : dragStartTop;
+                var clampedH = Clamp(baseH - deltaY, minH, maxH);
+                Top = baseT + (baseH - clampedH);
+                Height = clampedH;
+            }
+        };
+
+        hostGrid.Children.Add(thumb);
+    }
+
+    private Point GetCursorScreenDip()
+    {
+        var screenPixels = PointToScreen(Mouse.GetPosition(this));
+        var source = PresentationSource.FromVisual(this);
+        return source?.CompositionTarget is { } target
+            ? target.TransformFromDevice.Transform(screenPixels)
+            : screenPixels;
+    }
+
+    private static double Clamp(double value, double min, double max)
+    {
+        if (max < min) return min;
+        if (value < min) return min;
+        return value > max ? max : value;
     }
 
     protected override void OnPreviewKeyDown(KeyEventArgs e)
@@ -394,11 +545,22 @@ public class SUIDialog : Window
 
     private void TryCloseWith(SUIDialogResult result, bool? dialogResult)
     {
+        IInputElement? previousFocus = null;
         if (result == SUIDialogResult.Primary)
         {
             SetValidationError(null);
+            previousFocus = Keyboard.FocusedElement;
+            if (previousFocus is not null && !ReferenceEquals(previousFocus, _primaryButton) && _primaryButton is { Focusable: true, IsEnabled: true })
+            {
+                _primaryButton.Focus();
+            }
+
             if (_primaryCommand is not null && !_primaryCommand.CanExecute(_primaryCommandParameter))
             {
+                if (previousFocus is UIElement { IsVisible: true, Focusable: true, IsEnabled: true } prevEl)
+                {
+                    prevEl.Focus();
+                }
                 return;
             }
         }
@@ -412,6 +574,10 @@ public class SUIDialog : Window
                 if (!string.IsNullOrWhiteSpace(args.ErrorMessage))
                 {
                     SetValidationError(args.ErrorMessage);
+                }
+                if (previousFocus is UIElement { IsVisible: true, Focusable: true, IsEnabled: true } prevEl)
+                {
+                    prevEl.Focus();
                 }
                 return;
             }

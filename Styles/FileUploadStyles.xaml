@@ -23,10 +23,11 @@
         </Style.Triggers>
     </Style>
 
-    <!-- 紧凑单行模式：单行路径框 + 拖放支持 + 清空/浏览按钮，高度贴近 32px。 -->
+    <!-- 紧凑单行模式（28px）：单行路径框 + 拖放支持 + 清空/浏览按钮，与 SUI.TextBox.Compact 等高对齐。 -->
     <Style x:Key="SUI.FileUpload.Compact"
            TargetType="{x:Type local:FileUpload}"
            BasedOn="{StaticResource {x:Type local:FileUpload}}">
         <Setter Property="IsCompact" Value="True" />
+        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.Height.Compact}" />
     </Style>
 </ResourceDictionary>

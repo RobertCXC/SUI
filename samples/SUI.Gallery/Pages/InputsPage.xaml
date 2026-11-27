@@ -143,13 +143,37 @@
                 Description="内置 Win32 OpenFileDialog 扩展名过滤、单选/多选与资源管理器拖放校验，自动列出已选文件并支持逐项移除；同时支持紧凑单行模式（IsCompact / SUI.FileUpload.Compact）。"
                 Hint="点击「浏览文件」或直接从资源管理器拖入 .bin / .txt 文件体验效果；非目标扩展名拖入时会被拒绝。">
                 <StackPanel>
-                    <TextBlock Text="紧凑单行模式（IsCompact=True，高度 32px，适合参数表与工作台）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                    <TextBlock Text="紧凑单行模式（IsCompact=True，32px 标准控件高度）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
                     <sui:FileUpload
                         IsCompact="True"
                         Title="选择升级固件"
                         PlaceholderText="选择或拖放 .bin / .hex 固件包..."
                         Filter="固件文件 (*.bin;*.hex)|*.bin;*.hex|所有文件 (*.*)|*.*"
-                        Margin="0,0,0,14" />
+                        Margin="0,0,0,12" />
+                    <TextBlock Text="高密度紧凑样式（Style=SUI.FileUpload.Compact，28px 与紧凑输入/按钮对齐）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="160" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <sui:FileUpload
+                            Grid.Column="0"
+                            Style="{StaticResource SUI.FileUpload.Compact}"
+                            Title="选择差分补丁包"
+                            PlaceholderText="选择 .bin 补丁文件..."
+                            Filter="差分补丁 (*.bin)|*.bin|所有文件 (*.*)|*.*" />
+                        <TextBox
+                            Grid.Column="2"
+                            Style="{StaticResource SUI.TextBox.Compact}"
+                            sui:TextBoxAssist.PlaceholderText="目标版本号 (28px)" />
+                        <Button
+                            Grid.Column="4"
+                            Style="{StaticResource SUI.Button.Primary.Compact}"
+                            Content="校验" />
+                    </Grid>
                     <sui:FileUpload
                         Title="选择固件或配置文件（单选卡片）"
                         Description="支持 .bin、.txt 文件；点击按钮或直接拖放到此区域"

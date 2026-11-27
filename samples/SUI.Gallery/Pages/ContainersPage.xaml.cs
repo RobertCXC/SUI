@@ -93,7 +93,8 @@ public partial class ContainersPage : UserControl
             PrimaryText = "创建方案",
             CancelText = "取消",
             Owner = Window.GetWindow(this),
-            MaxWidth = 600,
+            CanResize = true,
+            MaxWidth = 800,
             Closing = (_, args) =>
             {
                 if (args.Result != SUIDialogResult.Primary) return;
