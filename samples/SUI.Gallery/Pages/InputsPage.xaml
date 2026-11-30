@@ -83,11 +83,19 @@
                         <RadioButton Content="已禁用" GroupName="GalleryFilterPill" IsEnabled="False" Style="{StaticResource SUI.RadioButton.Pill}" Margin="0,0,8,8" />
                     </WrapPanel>
                     <TextBlock Text="多选条件药丸（SUI.ToggleButton.Pill）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,8" />
-                    <WrapPanel>
+                    <WrapPanel Margin="0,0,0,16">
                         <ToggleButton Content="仅看在线" IsChecked="True" Style="{StaticResource SUI.ToggleButton.Pill}" Margin="0,0,8,0" />
                         <ToggleButton Content="自动重连" Style="{StaticResource SUI.ToggleButton.Pill}" Margin="0,0,8,0" />
                         <ToggleButton Content="十六进制显示" IsChecked="True" Style="{StaticResource SUI.ToggleButton.Pill}" Margin="0,0,8,0" />
                         <ToggleButton Content="不可用" IsEnabled="False" Style="{StaticResource SUI.ToggleButton.Pill}" />
+                    </WrapPanel>
+                    <TextBlock Text="紧凑筛选药丸（24px：SUI.RadioButton.Pill.Compact / SUI.ToggleButton.Pill.Compact，适合面板标题栏）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,8" />
+                    <WrapPanel>
+                        <RadioButton Content="全部" GroupName="GalleryCompactPill" IsChecked="True" Style="{StaticResource SUI.RadioButton.Pill.Compact}" Margin="0,0,4,0" />
+                        <RadioButton Content="可读" GroupName="GalleryCompactPill" Style="{StaticResource SUI.RadioButton.Pill.Compact}" Margin="0,0,4,0" />
+                        <RadioButton Content="可写" GroupName="GalleryCompactPill" Style="{StaticResource SUI.RadioButton.Pill.Compact}" Margin="0,0,16,0" />
+                        <ToggleButton Content="置顶" IsChecked="True" Style="{StaticResource SUI.ToggleButton.Pill.Compact}" Margin="0,0,4,0" />
+                        <ToggleButton Content="过滤异常" Style="{StaticResource SUI.ToggleButton.Pill.Compact}" />
                     </WrapPanel>
                 </StackPanel>
             </g:Example>

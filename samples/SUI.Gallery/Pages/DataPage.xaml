@@ -61,7 +61,7 @@
             </g:Example>
             <g:Example
                 Title="高密度紧凑表格（SUI.DataGrid.Compact）"
-                Description="28px 紧凑行高，内置居中复选框（SUI.DataGrid.CheckBox）、表内紧凑编辑框（SUI.DataGrid.TextBox / SUI.DataGrid.ComboBox）与语义浅色状态高亮（SuccessSubtle / WarningSubtle / DangerSubtle / InfoSubtle / NeutralSubtle）。"
+                Description="28px 紧凑行高，内置居中复选框（SUI.DataGrid.CheckBox）、表内紧凑编辑框（SUI.DataGrid.TextBox / SUI.DataGrid.ComboBox）、22px 行内操作按钮（SUI.DataGrid.Button*）与语义浅色状态高亮（SuccessSubtle / WarningSubtle / DangerSubtle / InfoSubtle / NeutralSubtle）。"
                 Hint="适合方案设置、通信参数列表与实时报文状态表格。">
                 <demo:CompactDataGridDemo />
             </g:Example>

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -19,6 +20,7 @@ public sealed class SUIToastMessage(string message, string? title = null, InfoSe
 public class SUIToastHost : ItemsControl
 {
     private readonly ObservableCollection<SUIToastMessage> _toasts = [];
+    private readonly Dictionary<SUIToastMessage, DispatcherTimer> _timers = [];
 
     public static readonly RoutedCommand DismissCommand = new(nameof(DismissCommand), typeof(SUIToastHost));
 
@@ -56,6 +58,8 @@ public class SUIToastHost : ItemsControl
     {
         while (_toasts.Count >= MaxItems)
         {
+            var oldest = _toasts[0];
+            StopTimer(oldest);
             _toasts.RemoveAt(0);
         }
 
@@ -68,9 +72,10 @@ public class SUIToastHost : ItemsControl
             var timer = new DispatcherTimer(DispatcherPriority.Normal, Dispatcher) { Interval = delay };
             timer.Tick += (_, _) =>
             {
-                timer.Stop();
+                StopTimer(item);
                 _toasts.Remove(item);
             };
+            _timers[item] = timer;
             timer.Start();
         }
 
@@ -81,9 +86,27 @@ public class SUIToastHost : ItemsControl
     {
         if (item is not null)
         {
+            StopTimer(item);
             _toasts.Remove(item);
         }
     }
 
-    public void Clear() => _toasts.Clear();
+    public void Clear()
+    {
+        foreach (var timer in _timers.Values)
+        {
+            timer.Stop();
+        }
+        _timers.Clear();
+        _toasts.Clear();
+    }
+
+    private void StopTimer(SUIToastMessage item)
+    {
+        if (_timers.TryGetValue(item, out var timer))
+        {
+            timer.Stop();
+            _timers.Remove(item);
+        }
+    }
 }

@@ -5,6 +5,7 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/SUI;component/Themes/Colors.xaml" />
         <ResourceDictionary Source="/SUI;component/Themes/Metrics.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/ButtonStyles.xaml" />
         <ResourceDictionary Source="/SUI;component/Styles/CheckRadioStyles.xaml" />
         <ResourceDictionary Source="/SUI;component/Styles/TextBoxStyles.xaml" />
         <ResourceDictionary Source="/SUI;component/Styles/ComboBoxStyles.xaml" />
@@ -43,6 +44,71 @@
         <Setter Property="MinHeight" Value="22" />
         <Setter Property="Padding" Value="4,0" />
         <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="SUI.DataGrid.Button"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource SUI.Button.Compact}">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="Height" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.DataGridButtonPadding}" />
+        <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="SUI.DataGrid.Button.Primary"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource SUI.Button.Primary.Compact}">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="Height" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.DataGridButtonPadding}" />
+        <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="SUI.DataGrid.Button.Ghost"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource SUI.Button.Ghost.Compact}">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="Height" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.DataGridButtonPadding}" />
+        <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="SUI.DataGrid.Button.InfoSubtle"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource SUI.Button.InfoSubtle.Compact}">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="Height" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.DataGridButtonPadding}" />
+        <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="SUI.DataGrid.Button.Danger"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource SUI.Button.Danger.Compact}">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="Height" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.DataGridButtonPadding}" />
+        <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="SUI.DataGrid.Button.Icon.Ghost"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource SUI.Button.Icon.Ghost.Compact}">
+        <Setter Property="Width" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="Height" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="MinWidth" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
+        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.DataGridControlHeight}" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 

@@ -75,6 +75,16 @@
                 <ComboBoxItem
                     Content="Primary" />
                 <ComboBoxItem
+                    Content="Success" />
+                <ComboBoxItem
+                    Content="InfoSubtle" />
+                <ComboBoxItem
+                    Content="SuccessSubtle" />
+                <ComboBoxItem
+                    Content="WarningSubtle" />
+                <ComboBoxItem
+                    Content="DangerSubtle" />
+                <ComboBoxItem
                     Content="Ghost" />
                 <ComboBoxItem
                     Content="Danger" />

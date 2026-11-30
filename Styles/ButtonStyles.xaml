@@ -282,6 +282,135 @@
         <Setter Property="Padding" Value="{StaticResource SUI.Space.ButtonPadding.Compact}" />
     </Style>
 
+    <!-- 浅色语义按钮（带语义边框与浅底）：适用于表格行内重点读取/状态切换等中等权重动作。 -->
+    <Style x:Key="SUI.Button.InfoSubtle"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.InfoSubtle}" />
+        <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Info}" />
+        <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Info}" />
+        <Style.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver" Value="True" />
+                    <Condition Property="IsEnabled" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="{StaticResource SUI.Brush.InfoSubtleHover}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Info}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsPressed" Value="True" />
+                    <Condition Property="IsEnabled" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="{StaticResource SUI.Brush.InfoSubtlePressed}" />
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SUI.Button.SuccessSubtle"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.SuccessSubtle}" />
+        <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Success}" />
+        <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Success}" />
+        <Style.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver" Value="True" />
+                    <Condition Property="IsEnabled" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="{StaticResource SUI.Brush.SuccessSubtleHover}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Success}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsPressed" Value="True" />
+                    <Condition Property="IsEnabled" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="{StaticResource SUI.Brush.SuccessSubtlePressed}" />
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SUI.Button.WarningSubtle"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.WarningSubtle}" />
+        <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Warning}" />
+        <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Warning}" />
+        <Style.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver" Value="True" />
+                    <Condition Property="IsEnabled" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="{StaticResource SUI.Brush.WarningSubtleHover}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Warning}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsPressed" Value="True" />
+                    <Condition Property="IsEnabled" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="{StaticResource SUI.Brush.WarningSubtlePressed}" />
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SUI.Button.DangerSubtle"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.DangerSubtle}" />
+        <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Danger}" />
+        <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
+        <Style.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver" Value="True" />
+                    <Condition Property="IsEnabled" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="{StaticResource SUI.Brush.DangerSubtleHover}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsPressed" Value="True" />
+                    <Condition Property="IsEnabled" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="{StaticResource SUI.Brush.DangerSubtlePressed}" />
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SUI.Button.InfoSubtle.Compact"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource SUI.Button.InfoSubtle}">
+        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.Height.Compact}" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.ButtonPadding.Compact}" />
+    </Style>
+
+    <Style x:Key="SUI.Button.SuccessSubtle.Compact"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource SUI.Button.SuccessSubtle}">
+        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.Height.Compact}" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.ButtonPadding.Compact}" />
+    </Style>
+
+    <Style x:Key="SUI.Button.WarningSubtle.Compact"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource SUI.Button.WarningSubtle}">
+        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.Height.Compact}" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.ButtonPadding.Compact}" />
+    </Style>
+
+    <Style x:Key="SUI.Button.DangerSubtle.Compact"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource SUI.Button.DangerSubtle}">
+        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.Height.Compact}" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.ButtonPadding.Compact}" />
+    </Style>
+
     <!-- 纯图标方形按钮：适合工具栏、行尾操作与表格行内动作。 -->
     <Style x:Key="SUI.Button.Icon"
            TargetType="{x:Type Button}"
@@ -395,5 +524,14 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- 紧凑多选筛选药丸（24px 高）：适用于面板标题栏与紧凑工具栏。 -->
+    <Style x:Key="SUI.ToggleButton.Pill.Compact"
+           TargetType="{x:Type ToggleButton}"
+           BasedOn="{StaticResource SUI.ToggleButton.Pill}">
+        <Setter Property="MinHeight" Value="{StaticResource SUI.Control.PillHeight.Compact}" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.PillPadding.Compact}" />
+        <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
     </Style>
 </ResourceDictionary>

@@ -29,6 +29,7 @@
         <ResourceDictionary Source="/SUI;component/Styles/FileUploadStyles.xaml" />
         <ResourceDictionary Source="/SUI;component/Styles/StepperStyles.xaml" />
         <ResourceDictionary Source="/SUI;component/Styles/BadgeStyles.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/InfoBarStyles.xaml" />
         <ResourceDictionary Source="/SUI;component/Styles/CommonStyles.xaml" />
     </ResourceDictionary.MergedDictionaries>
 

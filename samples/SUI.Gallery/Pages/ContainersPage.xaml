@@ -57,7 +57,16 @@
                     </sui:SUIInfoBar>
                     <sui:SUIInfoBar Title="保存成功" Message="所有配置项已更新。" Severity="Success" IsClosable="False" Margin="0,0,0,8" />
                     <sui:SUIInfoBar Title="环境变量覆盖" Message="LOG_LEVEL 当前受环境变量控制，页面修改暂不生效。" Severity="Warning" IsClosable="False" Margin="0,0,0,8" />
-                    <sui:SUIInfoBar Title="校验失败" Message="保留天数必须在 1 到 365 之间。" Severity="Error" IsClosable="False" Margin="0,0,0,12" />
+                    <sui:SUIInfoBar Title="校验失败" Message="保留天数必须在 1 到 365 之间。" Severity="Error" IsClosable="False" Margin="0,0,0,8" />
+                    <sui:SUIInfoBar Style="{StaticResource SUI.InfoBar.Compact}"
+                                    Message="紧凑提示条（SUI.InfoBar.Compact）：检测到扩展包变体更匹配当前应答，适合行详情与弹出面板。"
+                                    Severity="Warning"
+                                    IsClosable="False"
+                                    Margin="0,0,0,12">
+                        <sui:SUIInfoBar.ActionContent>
+                            <Button Content="临时切换并重解" Style="{StaticResource SUI.Button.Primary.Compact}" />
+                        </sui:SUIInfoBar.ActionContent>
+                    </sui:SUIInfoBar>
                     <WrapPanel>
                         <Button Content="重新打开 InfoBar" Click="OnReopenInfoBar" Margin="0,0,8,8" />
                         <Button Content="成功 Toast" Tag="Success" Click="OnShowToast" Margin="0,0,8,8" />

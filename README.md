@@ -30,12 +30,12 @@ SUI 的体验重点是**界面好看、动画流畅**。通过排版、留白、
 
 | 模块 | 组件 | 关键词 |
 | --- | --- | --- |
-| 状态反馈 | `SUIBadge` | 胶囊 / 圆角矩形 · 五种语义颜色 · 状态绑定 · 自定义内容 |
-| 内容表达 | `SUICard` | 图标 · 标题 · 描述 · 依赖属性 |
-| 应用导航 | `SUINavigationView` / `SUINavigationItem` | 绑定 · 底部入口 · 统一选中 · 路由解耦 · 自定义模板 |
-| 视觉资源 | `SUIStyles.xaml` / `Styles/` / `Themes/` | 主题令牌 · Button · TextBox · ComboBox · CheckBox · Tab · ListBox · Menu · ToolTip · ProgressBar · DataGrid · GridSplitter · Switch · TreeView |
-| 数据转换 | `Converters/` | 可见性 · 颜色 · 多值比较 |
-| 交互基础 | `FileUpload` / `TimePicker` | WPF 控件骨架 · 持续迭代 |
+| 状态与反馈 | `SUIBadge` / `SUIInfoBar` / `SUIToastHost` / `SUIDialog` / `SUIStepper` | 胶囊 / 圆角徽标 · 提示条（含紧凑态） · Toast · 模态确认 · 步骤条 |
+| 内容与设置 | `SUICard` / `SUISettingsCard` | 图标 · 标题 · 描述 · 交互与扩展插槽 · 设置条目 |
+| 输入与选择 | `SUINumberBox` / `FileUpload` / `TimePicker` / `SUIDateTimePicker` | 数值步进校验 · 文件拖放与单行模式 · 日期时间联动选择 |
+| 应用导航 | `SUINavigationView` / `SUINavigationItem` | 窄栏 / 横向宽栏 · 底部入口 · 统一选中 · 路由解耦 |
+| 视觉资源 | `SUIStyles.xaml` / `Styles/` / `Themes/` | 主题令牌 · 隐式与紧凑皮肤 · Button（含 Subtle）· Pill · DataGrid（含表内按钮） |
+| 数据转换 | `Converters/` | 可见性 · 颜色 · 相等与多值比较 |
 
 ## ⟡ 设计语言
 

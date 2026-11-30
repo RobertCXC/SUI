@@ -43,16 +43,18 @@
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType={x:Type ScrollBar}}}" Value="Horizontal" />
-                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource TemplatedParent}}" Value="True" />
+                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
                             </MultiDataTrigger.Conditions>
+                            <Setter TargetName="ThumbSurface" Property="Width" Value="Auto" />
                             <Setter TargetName="ThumbSurface" Property="Height" Value="6" />
                             <Setter TargetName="ThumbSurface" Property="Background" Value="{StaticResource SUI.Brush.TextSecondary}" />
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType={x:Type ScrollBar}}}" Value="Horizontal" />
-                                <Condition Binding="{Binding IsDragging, RelativeSource={RelativeSource TemplatedParent}}" Value="True" />
+                                <Condition Binding="{Binding IsDragging, RelativeSource={RelativeSource Self}}" Value="True" />
                             </MultiDataTrigger.Conditions>
+                            <Setter TargetName="ThumbSurface" Property="Width" Value="Auto" />
                             <Setter TargetName="ThumbSurface" Property="Height" Value="6" />
                             <Setter TargetName="ThumbSurface" Property="Background" Value="{StaticResource SUI.Brush.TextSecondary}" />
                         </MultiDataTrigger>

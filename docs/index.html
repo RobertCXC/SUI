@@ -48,7 +48,7 @@
       <a href="#suinavigationview-导航控件"><span class="guide-icon" aria-hidden="true">▥</span><div><strong>搭建应用导航</strong><p>组织入口、选中状态与页面内容</p></div><span aria-hidden="true">↗</span></a>
       <a href="#主题令牌"><span class="guide-icon" aria-hidden="true">◈</span><div><strong>保持视觉一致</strong><p>复用颜色、字体、圆角与间距</p></div><span aria-hidden="true">↗</span></a>
     </div>
-    <aside class="note"><span class="note-icon" aria-hidden="true">i</span><p><strong>说明书与 Gallery，一起使用。</strong> 本页提供可复制的代码与 API；真实控件效果请运行 Gallery。<code>FileUpload</code> 与 <code>TimePicker</code> 仍为骨架，能力说明见<a href="#fileupload-与-timepicker">对应章节</a>。</p></aside>
+    <aside class="note"><span class="note-icon" aria-hidden="true">i</span><p><strong>说明书与 Gallery，一起使用。</strong> 本页提供可复制的代码与 API；真实控件效果请运行 Gallery。<code>FileUpload</code>、<code>TimePicker</code> 与 <code>SUIDateTimePicker</code> 的用法见<a href="#fileupload-与-timepicker">对应章节</a>。</p></aside>
     <article class="manual-content" aria-label="完整使用手册"><div class="manual-intro"><p>本文档对应当前仓库中的 SUI 实现，介绍项目接入方式、控件 API、样式资源和常见使用模式。</p>
 <p>SUI 是供 Windows 桌面应用使用的 WPF 控件与样式库，目标框架是 <code>net48</code>、<code>net8.0-windows</code>、<code>net10.0-windows</code>。推荐通过 <a href="https://www.nuget.org/packages/SUI">NuGet 包 SUI</a> 接入；需要修改库源码或联调时，也可以使用本地 <code>ProjectReference</code>。</p>
 <p>以下 NuGet 示例以当前已发布的 <code>0.1.1</code> 版本为例。手册正文按当前仓库主干源码编写，会在对应章节标明 <code>0.1.1 已提供</code> 与 <code>0.1.1 之后（主干源码）新增</code> 的能力边界；安装特定版本或使用尚未发版的新特性时，请核对对应版本的发布说明或改用本地源码引用。</p>
@@ -129,7 +129,7 @@
 <td><code>SUI.DataGrid.Compact</code>、<code>SUI.ProgressBar.*</code>、<code>SUI.Button.*</code> 与紧凑输入/校验增强</td>
 <td>暂不包含</td>
 <td>已包含</td>
-<td>新增 <code>SUI.Brush.InfoSubtle</code> / <code>NeutralSubtle</code> / <code>SuccessHover</code> / <code>SuccessPressed</code>；<code>DataGrid</code> 紧凑变体与表内勾选/编辑样式；<code>ProgressBar</code> 中型高度与语义色；<code>Button.Compact</code> / <code>Icon</code> / <code>Success</code>；<code>FileUpload</code> 紧凑单行模式；<code>SUIDialogOptions</code> 尺寸与校验拦截；<code>SUINumberBox</code> / <code>ComboBox</code> / <code>DatePicker</code> / <code>TimePicker</code> 紧凑对齐与校验红框。</td>
+<td>新增 <code>SUI.Brush.InfoSubtle</code> / <code>NeutralSubtle</code> / <code>SuccessHover</code> / <code>SuccessPressed</code> 及浅色交互态；<code>DataGrid</code> 紧凑变体与表内勾选/编辑/行内按钮样式（<code>SUI.DataGrid.Button*</code>）；<code>ProgressBar</code> 中型高度与语义色；<code>Button.Compact</code> / <code>Icon</code> / <code>Success</code> / <code>*Subtle(.Compact)</code>；<code>SUI.RadioButton.Pill.Compact</code> / <code>SUI.ToggleButton.Pill.Compact</code>；<code>SUI.InfoBar.Compact</code>（<code>IsCompact</code>）；<code>FileUpload</code> 紧凑单行模式；<code>SUIDialogOptions</code> 尺寸与校验拦截；<code>SUINumberBox</code> / <code>ComboBox</code> / <code>DatePicker</code> / <code>TimePicker</code> 紧凑对齐与校验红框。</td>
 </tr>
 </tbody>
 </table></div>
@@ -308,7 +308,7 @@
 <tr>
 <td><code>Info</code>（默认）</td>
 <td>常规提示、说明</td>
-<td><code>SUI.Brush.Selected</code> / <code>SUI.Brush.Info</code></td>
+<td><code>SUI.Brush.InfoSubtle</code> / <code>SUI.Brush.Info</code></td>
 <td><code>SUI.Brush.Info</code></td>
 </tr>
 <tr>
@@ -332,7 +332,7 @@
 </tbody>
 </table></div>
 <h3 id="suiinfobar-页面内嵌提示条"><code>SUIInfoBar</code> 页面内嵌提示条<a class="heading-link" href="#suiinfobar-页面内嵌提示条" aria-label="链接到：SUIInfoBar 页面内嵌提示条">#</a></h3>
-<p><code>SUIInfoBar</code> 是轻量 <code>ContentControl</code>，默认水平拉伸、自动换行。支持仅显示 <code>Message</code>、同时显示粗体 <code>Title</code> 与 <code>Message</code>、右侧放置操作控件（<code>ActionContent</code>），以及在下方通过 <code>Content</code> 放入自定义内容。</p>
+<p><code>SUIInfoBar</code> 是轻量 <code>ContentControl</code>，默认水平拉伸、自动换行。支持仅显示 <code>Message</code>、同时显示粗体 <code>Title</code> 与 <code>Message</code>、右侧放置操作控件（<code>ActionContent</code>），以及在下方通过 <code>Content</code> 放入自定义内容。对高密度区域（如表格行详情、弹出面板），可使用 <code>Style=&quot;{StaticResource SUI.InfoBar.Compact}&quot;</code> 或 <code>IsCompact=&quot;True&quot;</code> 切换为紧凑内边距（<code>10,6</code>）、<code>12px</code> 字号与 <code>4px</code> 圆角。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;!-- 1. 可关闭的提示横幅 + 右侧操作按钮（支持 MVVM 双向绑定 IsOpen） --&gt;
 &lt;sui:SUIInfoBar
     Title=&quot;环境变量覆盖&quot;
@@ -351,6 +351,17 @@
     Message=&quot;单文件大小上限必须在 1 到 1024 MiB 之间。&quot;
     Severity=&quot;Error&quot;
     IsClosable=&quot;False&quot; /&gt;
+
+&lt;!-- 3. 紧凑提示条（适合表格行详情与弹出浮层） --&gt;
+&lt;sui:SUIInfoBar
+    Style=&quot;{StaticResource SUI.InfoBar.Compact}&quot;
+    Severity=&quot;Warning&quot;
+    IsClosable=&quot;False&quot;
+    Message=&quot;检测到扩展包变体更匹配当前应答，可临时切换并重解。&quot;&gt;
+    &lt;sui:SUIInfoBar.ActionContent&gt;
+        &lt;Button Content=&quot;临时切换并重解&quot; Style=&quot;{StaticResource SUI.Button.Primary.Compact}&quot; Command=&quot;{Binding ApplyVariantCommand}&quot; /&gt;
+    &lt;/sui:SUIInfoBar.ActionContent&gt;
+&lt;/sui:SUIInfoBar&gt;
 </code></pre></div>
 <div class="table-scroll" role="region" aria-label="参考表格，可横向滚动" tabindex="0"><table>
 <thead>
@@ -405,6 +416,12 @@
 <td>是否显示横幅，支持双向绑定；设为 <code>false</code> 时控件 <code>Visibility</code> 变为 <code>Collapsed</code>。</td>
 </tr>
 <tr>
+<td><code>IsCompact</code></td>
+<td><code>bool</code></td>
+<td><code>false</code></td>
+<td>是否启用紧凑外观（<code>10,6</code> 内边距、<code>13px</code> 图标、<code>4px</code> 圆角）；<code>SUI.InfoBar.Compact</code> 默认开启。</td>
+</tr>
+<tr>
 <td><code>Closed</code></td>
 <td>路由事件</td>
 <td>—</td>
@@ -413,7 +430,7 @@
 </tbody>
 </table></div>
 <h3 id="suitoasthost-轻量非阻塞提示宿主"><code>SUIToastHost</code> 轻量非阻塞提示宿主<a class="heading-link" href="#suitoasthost-轻量非阻塞提示宿主" aria-label="链接到：SUIToastHost 轻量非阻塞提示宿主">#</a></h3>
-<p>将 <code>SUIToastHost</code> 放在页面或主窗口根 <code>Grid</code> 的最末子节点，默认靠右下角对齐（可通过 <code>HorizontalAlignment</code>、<code>VerticalAlignment</code>、<code>Margin</code> 调整位置）。无通知时容器不占用交互命中区域，不会拦截下方控件的鼠标点击。</p>
+<p>将 <code>SUIToastHost</code> 放在页面或主窗口根 <code>Grid</code> 的最末子节点，默认靠右下角对齐（可通过 <code>HorizontalAlignment</code>、<code>VerticalAlignment</code>、<code>Margin</code> 调整位置，例如 <code>HorizontalAlignment=&quot;Center&quot; Margin=&quot;0,0,0,16&quot;</code> 置于底部居中）。无通知时容器不占用交互命中区域，不会拦截下方控件的鼠标点击；当设置 <code>MaxItems=&quot;1&quot;</code> 或调用 <code>Dismiss</code> / <code>Clear</code> 时会自动停止对应旧通知的计时器。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;Grid&gt;
     &lt;!-- 主页面内容 --&gt;
     &lt;ScrollViewer&gt;
@@ -1362,7 +1379,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 <p><a href="https://github.com/RobertCXC/SUI/blob/main/SUIStyles.xaml"><code>SUIStyles.xaml</code></a> 按顺序合并 <code>Themes/Colors.xaml</code>（颜色与画刷）、<code>Themes/Metrics.xaml</code>（字体与尺寸，紧随 Colors）和 <code>Styles/</code> 下的原生控件样式文件。合并后分两类使用：</p>
 <ul>
 <li><strong>隐式样式</strong>：没有 <code>x:Key</code>，对应类型的控件自动生效，包括 <code>Button</code>、<code>ToggleButton</code>、<code>TextBox</code>、<code>PasswordBox</code>、<code>ComboBox</code>、<code>ComboBoxItem</code>、<code>CheckBox</code>、<code>RadioButton</code>、<code>TabControl</code>、<code>TabItem</code>、<code>ListBox</code>、<code>ListBoxItem</code>、<code>ScrollBar</code>、<code>ScrollViewer</code>、<code>Menu</code>、<code>ContextMenu</code>、<code>MenuItem</code>、<code>Separator</code>、<code>ToolTip</code>、<code>ProgressBar</code>、<code>DataGrid</code>、<code>TreeViewItem</code>、<code>GroupBox</code>、<code>Expander</code>、<code>DatePicker</code>、<code>DatePickerTextBox</code>、<code>Calendar</code>。</li>
-<li><strong>显式样式</strong>：需要 <code>Style=&quot;{StaticResource ...}&quot;</code> 指定，包括 <code>SUI.Button.Primary</code>、<code>SUI.Button.Success</code>、<code>SUI.Button.Ghost</code>、<code>SUI.Button.Danger</code>、<code>SUI.Button.Compact</code>、<code>SUI.Button.Primary.Compact</code>、<code>SUI.Button.Success.Compact</code>、<code>SUI.Button.Ghost.Compact</code>、<code>SUI.Button.Danger.Compact</code>、<code>SUI.Button.Icon</code>、<code>SUI.Button.Icon.Compact</code>、<code>SUI.Button.Icon.Ghost</code>、<code>SUI.Button.Icon.Ghost.Compact</code>、<code>SUI.ToggleButton.Pill</code>、<code>SUI.RadioButton.Pill</code>、<code>SUI.TextBox.Compact</code>、<code>SUI.PasswordBox.Compact</code>、<code>SUI.ComboBox.Compact</code>、<code>SUI.CheckBox.Compact</code>、<code>SUI.NumberBox.Compact</code>、<code>SUI.DatePicker.Compact</code>、<code>SUI.TimePicker.Compact</code>、<code>SUI.DateTimePicker.Compact</code>、<code>SUI.FileUpload.Compact</code>、<code>SUI.Border.Card</code>、<code>SUI.Expander.Plain</code>、<code>SwitchCheckBoxStyle</code>（别名 <code>SUI.Switch</code>）、<code>SUI.ListBox.Navigation</code>、<code>SUI.ListBoxItem.Navigation</code>、<code>SUI.Separator</code>、<code>SUI.Text.PageTitle</code>、<code>SUI.Text.SectionHeader</code>、<code>SUI.Text.Caption</code>、<code>SUI.ProgressBar.Medium</code>、<code>SUI.ProgressBar.Info</code> / <code>Success</code> / <code>Warning</code> / <code>Danger</code>、<code>SUI.ProgressBar.Medium.Info</code> / <code>Success</code> / <code>Warning</code> / <code>Danger</code>、<code>CustomGridSplitterStyle</code>、<code>SUI.GridSplitter.Horizontal</code>、<code>CommonDataGridStyle</code>、<code>SUI.DataGrid.Compact</code>、<code>SUI.DataGridColumnHeader.Compact</code>、<code>SUI.DataGridCell.Compact</code>、<code>SUI.DataGridRow.Compact</code>、<code>SUI.DataGrid.CheckBox</code>、<code>SUI.DataGrid.TextBox</code>、<code>SUI.DataGrid.ComboBox</code>、<code>SUITreeViewItemStyle</code>。</li>
+<li><strong>显式样式</strong>：需要 <code>Style=&quot;{StaticResource ...}&quot;</code> 指定，包括 <code>SUI.Button.Primary</code>、<code>SUI.Button.Success</code>、<code>SUI.Button.Ghost</code>、<code>SUI.Button.Danger</code>、<code>SUI.Button.InfoSubtle</code>、<code>SUI.Button.SuccessSubtle</code>、<code>SUI.Button.WarningSubtle</code>、<code>SUI.Button.DangerSubtle</code>、<code>SUI.Button.Compact</code>、<code>SUI.Button.Primary.Compact</code>、<code>SUI.Button.Success.Compact</code>、<code>SUI.Button.Ghost.Compact</code>、<code>SUI.Button.Danger.Compact</code>、<code>SUI.Button.InfoSubtle.Compact</code>、<code>SUI.Button.SuccessSubtle.Compact</code>、<code>SUI.Button.WarningSubtle.Compact</code>、<code>SUI.Button.DangerSubtle.Compact</code>、<code>SUI.Button.Icon</code>、<code>SUI.Button.Icon.Compact</code>、<code>SUI.Button.Icon.Ghost</code>、<code>SUI.Button.Icon.Ghost.Compact</code>、<code>SUI.ToggleButton.Pill</code>、<code>SUI.ToggleButton.Pill.Compact</code>、<code>SUI.RadioButton.Pill</code>、<code>SUI.RadioButton.Pill.Compact</code>、<code>SUI.Badge.Compact</code>、<code>SUI.InfoBar.Compact</code>、<code>SUI.TextBox.Compact</code>、<code>SUI.PasswordBox.Compact</code>、<code>SUI.ComboBox.Compact</code>、<code>SUI.CheckBox.Compact</code>、<code>SUI.NumberBox.Compact</code>、<code>SUI.DatePicker.Compact</code>、<code>SUI.TimePicker.Compact</code>、<code>SUI.DateTimePicker.Compact</code>、<code>SUI.FileUpload.Compact</code>、<code>SUI.Border.Card</code>、<code>SUI.Expander.Plain</code>、<code>SwitchCheckBoxStyle</code>（别名 <code>SUI.Switch</code>）、<code>SUI.ListBox.Navigation</code>、<code>SUI.ListBoxItem.Navigation</code>、<code>SUI.Separator</code>、<code>SUI.Text.PageTitle</code>、<code>SUI.Text.SectionHeader</code>、<code>SUI.Text.Caption</code>、<code>SUI.ProgressBar.Medium</code>、<code>SUI.ProgressBar.Info</code> / <code>Success</code> / <code>Warning</code> / <code>Danger</code>、<code>SUI.ProgressBar.Medium.Info</code> / <code>Success</code> / <code>Warning</code> / <code>Danger</code>、<code>CustomGridSplitterStyle</code>、<code>SUI.GridSplitter.Horizontal</code>、<code>CommonDataGridStyle</code>、<code>SUI.DataGrid.Compact</code>、<code>SUI.DataGridColumnHeader.Compact</code>、<code>SUI.DataGridCell.Compact</code>、<code>SUI.DataGridRow.Compact</code>、<code>SUI.DataGrid.CheckBox</code>、<code>SUI.DataGrid.TextBox</code>、<code>SUI.DataGrid.ComboBox</code>、<code>SUI.DataGrid.Button</code>、<code>SUI.DataGrid.Button.Primary</code>、<code>SUI.DataGrid.Button.Ghost</code>、<code>SUI.DataGrid.Button.InfoSubtle</code>、<code>SUI.DataGrid.Button.Danger</code>、<code>SUI.DataGrid.Button.Icon.Ghost</code>、<code>SUITreeViewItemStyle</code>。</li>
 </ul>
 <p>自己为控件写样式时，用 <code>BasedOn=&quot;{StaticResource {x:Type Button}}&quot;</code> 继承 SUI 的隐式样式，不会丢失原有外观：</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;Style x:Key=&quot;MyButton&quot; TargetType=&quot;Button&quot; BasedOn=&quot;{StaticResource {x:Type Button}}&quot;&gt;
@@ -1416,8 +1433,8 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </tr>
 <tr>
 <td>徽标/语义浅色背景</td>
-<td><code>SUI.Brush.SuccessSubtle</code> / <code>WarningSubtle</code> / <code>DangerSubtle</code> / <code>InfoSubtle</code> / <code>NeutralSubtle</code></td>
-<td>分别与成功、警告、危险、信息、中性语义文字配对，适用于 <code>SUIBadge</code>、<code>SUIInfoBar</code> 与表格状态高亮单元格。</td>
+<td><code>SUI.Brush.SuccessSubtle</code> / <code>WarningSubtle</code> / <code>DangerSubtle</code> / <code>InfoSubtle</code> / <code>NeutralSubtle</code>（及对应 <code>*SubtleHover</code> / <code>*SubtlePressed</code>）</td>
+<td>分别与成功、警告、危险、信息、中性语义文字配对，适用于 <code>SUIBadge</code>、<code>SUIInfoBar</code>、<code>SUI.Button.*Subtle</code> 与表格状态高亮单元格。</td>
 </tr>
 <tr>
 <td>语义色</td>
@@ -1426,18 +1443,18 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </tr>
 <tr>
 <td>字体</td>
-<td><code>SUI.Font.Family</code> / <code>Mono</code> / <code>Icon</code>，<code>SUI.Font.Size.Body</code>(13) / <code>Caption</code>(12) / <code>Title</code>(16)</td>
+<td><code>SUI.Font.Family</code> / <code>Mono</code> / <code>Icon</code>，<code>SUI.Font.Size.Body</code>(13) / <code>Caption</code>(12) / <code>Micro</code>(10) / <code>Title</code>(16)</td>
 <td>正文字体、等宽字体、图标字体与字号。</td>
 </tr>
 <tr>
 <td>圆角</td>
-<td><code>SUI.Radius.Control</code>(4) / <code>Panel</code>(8)</td>
-<td>控件圆角、面板圆角。</td>
+<td><code>SUI.Radius.Control</code>(4) / <code>Panel</code>(8) / <code>Pill</code>(14) / <code>Pill.Compact</code>(12)</td>
+<td>控件圆角、面板圆角与筛选药丸圆角。</td>
 </tr>
 <tr>
 <td>尺寸与间距</td>
-<td><code>SUI.Control.Height</code>(32)、<code>SUI.Control.Height.Compact</code>(28)、<code>SUI.Control.DataGridRowHeight.Compact</code>(28)、<code>SUI.Control.ProgressBarHeight.Medium</code>(8)、<code>SUI.Space.1</code>~<code>4</code>(4/8/12/16)</td>
-<td>控件标准/紧凑高度、紧凑表格行高、中型进度条高度与基础间距。</td>
+<td><code>SUI.Control.Height</code>(32)、<code>Height.Compact</code>(28)、<code>PillHeight</code>(28)、<code>PillHeight.Compact</code>(24)、<code>DataGridRowHeight.Compact</code>(28)、<code>DataGridControlHeight</code>(22)、<code>ProgressBarHeight.Medium</code>(8)、<code>SUI.Space.1</code>~<code>4</code>(4/8/12/16)</td>
+<td>控件标准/紧凑高度、药丸高度、表内控件高度、中型进度条高度与基础间距。</td>
 </tr>
 </tbody>
 </table></div>
@@ -1460,6 +1477,8 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 &lt;Button Content=&quot;执行升级&quot; Style=&quot;{StaticResource SUI.Button.Success}&quot; /&gt;
 &lt;Button Content=&quot;取消&quot; Style=&quot;{StaticResource SUI.Button.Ghost}&quot; /&gt;
 &lt;Button Content=&quot;删除&quot; Style=&quot;{StaticResource SUI.Button.Danger}&quot; /&gt;
+&lt;Button Content=&quot;加入读取&quot; Style=&quot;{StaticResource SUI.Button.InfoSubtle.Compact}&quot; /&gt;
+&lt;Button Content=&quot;已加入&quot; Style=&quot;{StaticResource SUI.Button.SuccessSubtle.Compact}&quot; /&gt;
 &lt;Button Content=&quot;读取&quot; Style=&quot;{StaticResource SUI.Button.Compact}&quot; /&gt;
 &lt;Button Style=&quot;{StaticResource SUI.Button.Icon}&quot; ToolTip=&quot;刷新&quot;&gt;
     &lt;TextBlock FontFamily=&quot;{StaticResource SUI.Font.Icon}&quot; Text=&quot;&amp;#xE72C;&quot; /&gt;
@@ -1501,7 +1520,12 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 <td>删除等不可恢复操作。</td>
 </tr>
 <tr>
-<td><code>SUI.Button.Compact</code> / <code>Primary.Compact</code> / <code>Success.Compact</code> / <code>Ghost.Compact</code> / <code>Danger.Compact</code></td>
+<td><code>SUI.Button.InfoSubtle</code> / <code>SuccessSubtle</code> / <code>WarningSubtle</code> / <code>DangerSubtle</code></td>
+<td>语义浅色底 + 对应语义文字与边框</td>
+<td>轻量强调按钮、分块状态格或成功反馈切换态（如「加入读取 / 已加入」）。</td>
+</tr>
+<tr>
+<td><code>SUI.Button.Compact</code> / <code>Primary.Compact</code> / <code>Success.Compact</code> / <code>Ghost.Compact</code> / <code>Danger.Compact</code> / <code>*Subtle.Compact</code></td>
 <td>28px 高、<code>8,0</code> 内边距</td>
 <td>与 <code>SUI.TextBox.Compact</code> 对齐的高密度表单行尾或工具栏按钮。</td>
 </tr>
@@ -1511,9 +1535,9 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 <td>工具栏、行尾刷新按钮、表格行内操作图标。</td>
 </tr>
 <tr>
-<td><code>SUI.ToggleButton.Pill</code></td>
-<td>胶囊圆角、28px 高，选中时 <code>Selected</code> 底 + <code>Accent</code> 边框与文字</td>
-<td>多条件标签筛选、状态过滤药丸。</td>
+<td><code>SUI.ToggleButton.Pill</code> / <code>Pill.Compact</code></td>
+<td>胶囊圆角、28px 或 24px 高，选中时 <code>Selected</code> 底 + <code>Accent</code> 边框与文字</td>
+<td>多条件标签筛选、状态过滤药丸（<code>Pill.Compact</code> 适合面板标题栏）。</td>
 </tr>
 </tbody>
 </table></div>
@@ -1553,12 +1577,18 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 &lt;RadioButton Content=&quot;选项 2&quot; GroupName=&quot;g&quot; /&gt;
 </code></pre></div>
 <p>键盘 Space 可切换。</p>
-<p>若需要分栏筛选药丸（单选互斥），可对 <code>RadioButton</code> 指定显式样式 <code>SUI.RadioButton.Pill</code>（高 28、胶囊圆角、选中态 <code>Selected</code> 底 + <code>Accent</code> 边框与文字），并可直接配合 <code>EqualityConverter</code> 双向绑定枚举或字符串属性：</p>
+<p>若需要分栏筛选药丸（单选互斥），可对 <code>RadioButton</code> 指定显式样式 <code>SUI.RadioButton.Pill</code>（高 28、胶囊圆角、选中态 <code>Selected</code> 底 + <code>Accent</code> 边框与文字）或高密度标题栏用的 <code>SUI.RadioButton.Pill.Compact</code>（高 24、<code>12px</code> 字号、<code>8,0</code> 内边距），并可直接配合 <code>EqualityConverter</code> 双向绑定枚举或字符串属性：</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;StackPanel Orientation=&quot;Horizontal&quot;&gt;
     &lt;RadioButton Content=&quot;全部&quot; GroupName=&quot;Filter&quot; Style=&quot;{StaticResource SUI.RadioButton.Pill}&quot;
                  IsChecked=&quot;{Binding Category, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=All}&quot; /&gt;
     &lt;RadioButton Content=&quot;纯本地&quot; GroupName=&quot;Filter&quot; Margin=&quot;8,0,0,0&quot; Style=&quot;{StaticResource SUI.RadioButton.Pill}&quot;
                  IsChecked=&quot;{Binding Category, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Local}&quot; /&gt;
+&lt;/StackPanel&gt;
+
+&lt;!-- 面板标题栏紧凑单选药丸 --&gt;
+&lt;StackPanel Orientation=&quot;Horizontal&quot;&gt;
+    &lt;RadioButton Content=&quot;全部&quot; GroupName=&quot;OadFilter&quot; Style=&quot;{StaticResource SUI.RadioButton.Pill.Compact}&quot; IsChecked=&quot;True&quot; /&gt;
+    &lt;RadioButton Content=&quot;可读&quot; GroupName=&quot;OadFilter&quot; Margin=&quot;4,0,0,0&quot; Style=&quot;{StaticResource SUI.RadioButton.Pill.Compact}&quot; /&gt;
 &lt;/StackPanel&gt;
 </code></pre></div>
 <h3 id="switch-开关">Switch 开关<a class="heading-link" href="#switch-开关" aria-label="链接到：Switch 开关">#</a></h3>
@@ -1787,7 +1817,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </code></pre></div>
 <h3 id="datagrid">DataGrid<a class="heading-link" href="#datagrid" aria-label="链接到：DataGrid">#</a></h3>
 <p>隐式样式已覆盖 <code>DataGrid</code>，也可使用显式键 <code>CommonDataGridStyle</code>。表头为 <code>SurfaceAlt</code> 底，并延伸到右侧垂直滚动条槽位，使表格顶边连续铺满；行有交替底色；悬停为 <code>Hover</code> 底；选中行为 <code>Selected</code> 底，窗口失焦后依然保持；单元格编辑态（<code>IsEditing</code>）自动呈强调色边框；表头支持排序箭头（升序/降序小三角）。保持了行虚拟化，大数据量滚动流畅，不要在行或单元格里使用 <code>Effect</code>。</p>
-<p>高密度场景可直接使用 <code>SUI.DataGrid.Compact</code>（行高 28、紧凑表头 <code>SUI.DataGridColumnHeader.Compact</code>、紧凑单元格 <code>SUI.DataGridCell.Compact</code>），并配套提供表内 <code>SUI.DataGrid.CheckBox</code>（无文字时自动水平居中且不撑高行高）、<code>SUI.DataGrid.TextBox</code> 与 <code>SUI.DataGrid.ComboBox</code>；状态高亮单元格可结合 <code>SUI.Brush.SuccessSubtle</code> / <code>WarningSubtle</code> / <code>DangerSubtle</code> / <code>InfoSubtle</code> / <code>NeutralSubtle</code> 浅色画刷使用。</p>
+<p>高密度场景可直接使用 <code>SUI.DataGrid.Compact</code>（行高 28、紧凑表头 <code>SUI.DataGridColumnHeader.Compact</code>、紧凑单元格 <code>SUI.DataGridCell.Compact</code>），并配套提供表内 <code>SUI.DataGrid.CheckBox</code>（无文字时自动水平居中且不撑高行高）、<code>SUI.DataGrid.TextBox</code>、<code>SUI.DataGrid.ComboBox</code> 与 <code>22px</code> 行内操作按钮（<code>SUI.DataGrid.Button</code>、<code>SUI.DataGrid.Button.Primary</code>、<code>SUI.DataGrid.Button.Ghost</code>、<code>SUI.DataGrid.Button.InfoSubtle</code>、<code>SUI.DataGrid.Button.Danger</code>、<code>SUI.DataGrid.Button.Icon.Ghost</code>）；状态高亮单元格可结合 <code>SUI.Brush.SuccessSubtle</code> / <code>WarningSubtle</code> / <code>DangerSubtle</code> / <code>InfoSubtle</code> / <code>NeutralSubtle</code> 浅色画刷使用。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;DataGrid ItemsSource=&quot;{Binding Rows}&quot;
           Style=&quot;{StaticResource SUI.DataGrid.Compact}&quot;
           AutoGenerateColumns=&quot;False&quot;
@@ -1803,6 +1833,16 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
                             Binding=&quot;{Binding Name}&quot;
                             EditingElementStyle=&quot;{StaticResource SUI.DataGrid.TextBox}&quot;
                             Width=&quot;*&quot; /&gt;
+        &lt;DataGridTemplateColumn Header=&quot;操作&quot; Width=&quot;88&quot;&gt;
+            &lt;DataGridTemplateColumn.CellTemplate&gt;
+                &lt;DataTemplate&gt;
+                    &lt;StackPanel Orientation=&quot;Horizontal&quot; VerticalAlignment=&quot;Center&quot;&gt;
+                        &lt;Button Content=&quot;读&quot; Style=&quot;{StaticResource SUI.DataGrid.Button.InfoSubtle}&quot; Margin=&quot;0,0,4,0&quot; /&gt;
+                        &lt;Button Content=&quot;设&quot; Style=&quot;{StaticResource SUI.DataGrid.Button}&quot; /&gt;
+                    &lt;/StackPanel&gt;
+                &lt;/DataTemplate&gt;
+            &lt;/DataGridTemplateColumn.CellTemplate&gt;
+        &lt;/DataGridTemplateColumn&gt;
     &lt;/DataGrid.Columns&gt;
 &lt;/DataGrid&gt;
 </code></pre></div>

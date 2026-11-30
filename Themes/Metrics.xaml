@@ -70,19 +70,26 @@
     <Thickness x:Key="SUI.Space.ButtonPadding.Compact">8,0</Thickness>
     <Thickness x:Key="SUI.Space.TextBox.Padding.Compact">6,0</Thickness>
     <sys:Double x:Key="SUI.Control.DataGridRowHeight.Compact">28</sys:Double>
+    <sys:Double x:Key="SUI.Control.DataGridControlHeight">22</sys:Double>
+    <Thickness x:Key="SUI.Space.DataGridButtonPadding">6,0</Thickness>
     <Thickness x:Key="SUI.Space.DataGridHeaderPadding.Compact">6,5</Thickness>
     <Thickness x:Key="SUI.Space.DataGridCellPadding.Compact">6,2</Thickness>
     <!-- 输入框占位文字相对 Padding 的额外缩进，对齐 TextBox 内部光标起点 -->
     <Thickness x:Key="SUI.Space.PlaceholderInset">2,0,2,0</Thickness>
 
-    <!-- 状态徽标 -->
+    <!-- 状态徽标与内嵌提示条 -->
     <Thickness x:Key="SUI.Space.BadgePadding">10,3</Thickness>
     <Thickness x:Key="SUI.Space.BadgePadding.Compact">6,1</Thickness>
+    <Thickness x:Key="SUI.Space.InfoBarPadding">14,10</Thickness>
+    <Thickness x:Key="SUI.Space.InfoBarPadding.Compact">10,6</Thickness>
 
     <!-- 筛选药丸 -->
     <sys:Double x:Key="SUI.Control.PillHeight">28</sys:Double>
+    <sys:Double x:Key="SUI.Control.PillHeight.Compact">24</sys:Double>
     <CornerRadius x:Key="SUI.Radius.Pill">14</CornerRadius>
+    <CornerRadius x:Key="SUI.Radius.Pill.Compact">12</CornerRadius>
     <Thickness x:Key="SUI.Space.PillPadding">12,0</Thickness>
+    <Thickness x:Key="SUI.Space.PillPadding.Compact">8,0</Thickness>
 
     <!-- 卡片、分组与折叠容器 -->
     <Thickness x:Key="SUI.Space.CardPadding">16</Thickness>

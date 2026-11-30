@@ -51,7 +51,7 @@
         <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
         <Setter Property="FontFamily" Value="{StaticResource SUI.Font.Family}" />
         <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Body}" />
-        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.InfoBarPadding}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="UseLayoutRounding" Value="True" />
         <Setter Property="Template">
@@ -149,6 +149,16 @@
                         <Trigger Property="IsClosable" Value="False">
                             <Setter TargetName="PART_CloseButton" Property="Visibility" Value="Collapsed" />
                         </Trigger>
+                        <Trigger Property="IsCompact" Value="True">
+                            <Setter TargetName="BarBorder" Property="CornerRadius" Value="{StaticResource SUI.Radius.Control}" />
+                            <Setter TargetName="SeverityIcon" Property="FontSize" Value="13" />
+                            <Setter TargetName="SeverityIcon" Property="Margin" Value="0,1,8,0" />
+                            <Setter TargetName="ExtraContent" Property="Margin" Value="0,4,0,0" />
+                            <Setter TargetName="ActionPresenter" Property="Margin" Value="8,0,0,0" />
+                            <Setter TargetName="PART_CloseButton" Property="Width" Value="{StaticResource SUI.Control.IconButtonSize.Compact}" />
+                            <Setter TargetName="PART_CloseButton" Property="Height" Value="{StaticResource SUI.Control.IconButtonSize.Compact}" />
+                            <Setter TargetName="PART_CloseButton" Property="Margin" Value="6,-1,-2,0" />
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -158,6 +168,15 @@
                 <Setter Property="Visibility" Value="Collapsed" />
             </Trigger>
         </Style.Triggers>
+    </Style>
+
+    <!-- 紧凑提示条：适用于表格行详情、弹出面板与高密度表单内部的局部提示。 -->
+    <Style x:Key="SUI.InfoBar.Compact"
+           TargetType="{x:Type local:SUIInfoBar}"
+           BasedOn="{StaticResource {x:Type local:SUIInfoBar}}">
+        <Setter Property="IsCompact" Value="True" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.InfoBarPadding.Compact}" />
+        <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
     </Style>
 
     <Style TargetType="{x:Type local:SUIToastHost}">

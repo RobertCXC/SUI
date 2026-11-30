@@ -99,19 +99,11 @@
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Button Content="执行"
-                                        Style="{StaticResource SUI.Button.Compact}"
-                                        Height="22"
-                                        MinHeight="22"
-                                        Padding="6,0"
-                                        FontSize="{StaticResource SUI.Font.Size.Caption}"
+                                        Style="{StaticResource SUI.DataGrid.Button.InfoSubtle}"
                                         Click="OnRunRowClick"
                                         Tag="{Binding}" />
                                 <Button Margin="4,0,0,0"
-                                        Style="{StaticResource SUI.Button.Icon.Ghost.Compact}"
-                                        Width="22"
-                                        Height="22"
-                                        MinWidth="22"
-                                        MinHeight="22"
+                                        Style="{StaticResource SUI.DataGrid.Button.Icon.Ghost}"
                                         ToolTip="查看详情"
                                         Click="OnInspectRowClick"
                                         Tag="{Binding}">

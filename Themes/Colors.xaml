@@ -50,4 +50,14 @@
     <SolidColorBrush x:Key="SUI.Brush.DangerSubtle" po:Freeze="True" Color="#FDE7E9" />
     <SolidColorBrush x:Key="SUI.Brush.InfoSubtle" po:Freeze="True" Color="#E5F1FB" />
     <SolidColorBrush x:Key="SUI.Brush.NeutralSubtle" po:Freeze="True" Color="#F0F0F0" />
+
+    <!-- 语义浅色交互态（Subtle 按钮悬停与按下） -->
+    <SolidColorBrush x:Key="SUI.Brush.InfoSubtleHover" po:Freeze="True" Color="#D3E7FA" />
+    <SolidColorBrush x:Key="SUI.Brush.InfoSubtlePressed" po:Freeze="True" Color="#C0DCF7" />
+    <SolidColorBrush x:Key="SUI.Brush.SuccessSubtleHover" po:Freeze="True" Color="#DCEFE0" />
+    <SolidColorBrush x:Key="SUI.Brush.SuccessSubtlePressed" po:Freeze="True" Color="#CBE6CE" />
+    <SolidColorBrush x:Key="SUI.Brush.WarningSubtleHover" po:Freeze="True" Color="#FDE8CC" />
+    <SolidColorBrush x:Key="SUI.Brush.WarningSubtlePressed" po:Freeze="True" Color="#FADBB0" />
+    <SolidColorBrush x:Key="SUI.Brush.DangerSubtleHover" po:Freeze="True" Color="#FAD4D8" />
+    <SolidColorBrush x:Key="SUI.Brush.DangerSubtlePressed" po:Freeze="True" Color="#F6BFC5" />
 </ResourceDictionary>

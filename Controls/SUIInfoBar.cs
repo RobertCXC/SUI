@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
@@ -15,6 +17,7 @@ public class SUIInfoBar : ContentControl
 {
     private const string CloseButtonPartName = "PART_CloseButton";
     private ButtonBase? _closeButton;
+    private object? _logicalActionContent;
 
     static SUIInfoBar()
     {
@@ -42,7 +45,47 @@ public class SUIInfoBar : ContentControl
     }
 
     public static readonly DependencyProperty ActionContentProperty = DependencyProperty.Register(
-        nameof(ActionContent), typeof(object), typeof(SUIInfoBar), new FrameworkPropertyMetadata(null));
+        nameof(ActionContent), typeof(object), typeof(SUIInfoBar),
+        new FrameworkPropertyMetadata(null, OnActionContentChanged));
+
+    private static void OnActionContentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is not SUIInfoBar bar)
+            return;
+
+        if (bar._logicalActionContent is not null)
+        {
+            bar.RemoveLogicalChild(bar._logicalActionContent);
+            bar._logicalActionContent = null;
+        }
+
+        if (e.NewValue is not null &&
+            (e.NewValue is not DependencyObject dep || LogicalTreeHelper.GetParent(dep) is null))
+        {
+            bar._logicalActionContent = e.NewValue;
+            bar.AddLogicalChild(e.NewValue);
+        }
+    }
+
+    protected override IEnumerator LogicalChildren
+    {
+        get
+        {
+            var baseChildren = base.LogicalChildren;
+            if (baseChildren is not null)
+            {
+                while (baseChildren.MoveNext())
+                {
+                    yield return baseChildren.Current;
+                }
+            }
+
+            if (_logicalActionContent is not null && !ReferenceEquals(_logicalActionContent, Content))
+            {
+                yield return _logicalActionContent;
+            }
+        }
+    }
 
     public object? ActionContent
     {
@@ -78,6 +121,15 @@ public class SUIInfoBar : ContentControl
     {
         get => (bool)GetValue(IsOpenProperty);
         set => SetValue(IsOpenProperty, value);
+    }
+
+    public static readonly DependencyProperty IsCompactProperty = DependencyProperty.Register(
+        nameof(IsCompact), typeof(bool), typeof(SUIInfoBar), new FrameworkPropertyMetadata(false));
+
+    public bool IsCompact
+    {
+        get => (bool)GetValue(IsCompactProperty);
+        set => SetValue(IsCompactProperty, value);
     }
 
     public static readonly RoutedEvent ClosedEvent = EventManager.RegisterRoutedEvent(
