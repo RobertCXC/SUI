@@ -75,6 +75,7 @@
                         <Button Content="普通 Toast" Tag="Info" Click="OnShowToast" Margin="0,0,8,8" />
                         <Button Content="确认弹窗" Click="OnOpenConfirmDialog" Margin="0,0,8,8" />
                         <Button Content="危险确认弹窗" Style="{StaticResource SUI.Button.Danger}" Click="OnOpenDangerDialog" Margin="0,0,8,8" />
+                        <Button Content="单行输入弹窗 (Prompt)" Click="OnOpenPromptDialog" Margin="0,0,8,8" />
                         <Button Content="表单校验弹窗（可缩放）" Style="{StaticResource SUI.Button.Primary}" Click="OnOpenFormDialog" Margin="0,0,0,8" />
                     </WrapPanel>
                 </StackPanel>
@@ -230,10 +231,15 @@
                             <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource SUI.TextBox.Compact}" Text="1500" />
                         </Grid>
                     </GroupBox>
-                    <Border Grid.Column="2" Style="{StaticResource SUI.Border.Card}">
+                    <Border Grid.Column="2" Style="{StaticResource SUI.Border.Card}" Padding="0">
                         <StackPanel>
-                            <TextBlock Text="通用表单卡片（SUI.Border.Card）" FontWeight="SemiBold" Margin="0,0,0,6" />
-                            <TextBlock Text="统一 Surface 底色、1px Border 边框、Panel 圆角与 16px 内边距，可替代各应用重复编写的卡片容器样板。" Style="{StaticResource SUI.Text.Caption}" />
+                            <Border Style="{StaticResource SUI.Border.CardHeader}">
+                                <TextBlock Text="带内嵌标题栏的卡片（SUI.Border.CardHeader）" Style="{StaticResource SUI.Text.CardHeader}" />
+                            </Border>
+                            <StackPanel Margin="16">
+                                <TextBlock Text="通用表单卡片（SUI.Border.Card）" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <TextBlock Text="配合 SUI.Border.CardHeader 与 SUI.Text.CardHeader，可快速搭建多栏工作台与分段弹出卡片。" Style="{StaticResource SUI.Text.Caption}" />
+                            </StackPanel>
                         </StackPanel>
                     </Border>
                 </Grid>

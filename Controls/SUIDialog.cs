@@ -599,6 +599,85 @@ public class SUIDialog : Window
         }
     }
 
+    /// <summary>显示单行文本输入弹窗，点击确认并校验通过后返回输入内容，取消返回 null。</summary>
+    public static string? Prompt(
+        string message,
+        string title = "请输入",
+        string? defaultValue = null,
+        string? placeholder = null,
+        string primaryText = "确定",
+        string cancelText = "取消",
+        bool allowEmpty = false,
+        string emptyErrorMessage = "输入内容不能为空。",
+        Func<string, string?>? validator = null,
+        Window? owner = null)
+    {
+        var input = new TextBox
+        {
+            MinWidth = 320,
+            Text = defaultValue ?? string.Empty,
+        };
+        if (!string.IsNullOrWhiteSpace(placeholder))
+        {
+            TextBoxAssist.SetPlaceholderText(input, placeholder);
+        }
+
+        input.Loaded += (_, _) =>
+        {
+            input.Focus();
+            input.SelectAll();
+        };
+
+        var panel = new StackPanel();
+        if (!string.IsNullOrWhiteSpace(message))
+        {
+            panel.Children.Add(new TextBlock
+            {
+                Text = message,
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(0, 0, 0, 8),
+            });
+        }
+        panel.Children.Add(input);
+
+        var result = Show(panel, new SUIDialogOptions
+        {
+            Title = title,
+            PrimaryText = primaryText,
+            CancelText = cancelText,
+            Owner = owner,
+            Closing = (_, args) =>
+            {
+                if (args.Result != SUIDialogResult.Primary)
+                {
+                    return;
+                }
+
+                var raw = input.Text ?? string.Empty;
+                var normalized = allowEmpty ? raw : raw.Trim();
+                if (!allowEmpty && string.IsNullOrWhiteSpace(normalized))
+                {
+                    args.Cancel = true;
+                    args.ErrorMessage = emptyErrorMessage;
+                    return;
+                }
+
+                if (validator is not null && validator(normalized) is { Length: > 0 } error)
+                {
+                    args.Cancel = true;
+                    args.ErrorMessage = error;
+                }
+            },
+        });
+
+        if (result != SUIDialogResult.Primary)
+        {
+            return null;
+        }
+
+        var textValue = input.Text ?? string.Empty;
+        return allowEmpty ? textValue : textValue.Trim();
+    }
     /// <summary>显示双按钮确认弹窗，点击主确认按钮返回 true，其余返回 false。</summary>
     public static bool Confirm(
         string message,

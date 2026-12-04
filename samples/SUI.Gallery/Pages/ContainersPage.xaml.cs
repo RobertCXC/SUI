@@ -74,6 +74,19 @@ public partial class ContainersPage : UserControl
         ToastHost.Show(ok ? "已执行日志清理。" : "已取消清理。", ok ? InfoSeverity.Warning : InfoSeverity.Info);
     }
 
+    private void OnOpenPromptDialog(object sender, RoutedEventArgs e)
+    {
+        var value = SUIDialog.Prompt(
+            message: "请输入新的分组名称：",
+            title: "重命名分组",
+            defaultValue: "扩展应用",
+            placeholder: "例如：专变计量",
+            owner: Window.GetWindow(this));
+        if (value is not null)
+        {
+            ToastHost.Show($"已输入名称「{value}」。", InfoSeverity.Success, "SUIDialog.Prompt");
+        }
+    }
     private void OnOpenFormDialog(object sender, RoutedEventArgs e)
     {
         var nameInput = new TextBox { Width = 360 };

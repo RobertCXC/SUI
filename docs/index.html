@@ -26,7 +26,7 @@
   <div class="mobile-bar"><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="sidebar" hidden>☰ 章节目录</button><a href="#概览">返回概览 ↑</a></div>
   <aside id="sidebar" class="sidebar" aria-label="手册章节">
     <div class="sidebar-heading">DOCUMENTATION <span>WPF</span></div>
-    <nav><a class="nav-link overview-link" href="#概览">概览<span>开始阅读</span></a><p class="nav-group">开始使用</p><a class="nav-link" href="#快速开始">快速开始</a><a class="nav-link" href="#接入项目">接入项目</a><p class="nav-group">控件与样式</p><a class="nav-link" href="#suibadge-状态徽标">SUIBadge 状态徽标</a><a class="nav-link" href="#suiinfobar-与-suitoasthost-提示控件">SUIInfoBar 与 SUIToastHost 提示控件</a><a class="nav-link" href="#suidialog-对话框">SUIDialog 对话框</a><a class="nav-link" href="#suinumberbox-数值输入框">SUINumberBox 数值输入框</a><a class="nav-link" href="#suicard-卡片控件">SUICard 卡片控件</a><a class="nav-link" href="#suisettingscard-设置卡片">SUISettingsCard 设置卡片</a><a class="nav-link" href="#suistepper-流程步骤条">SUIStepper 流程步骤条</a><a class="nav-link" href="#suidatetimepicker-日期时间选择器">SUIDateTimePicker 日期时间选择器</a><a class="nav-link" href="#suinavigationview-导航控件">SUINavigationView 导航控件</a><a class="nav-link" href="#样式资源">样式资源</a><a class="nav-link" href="#主题令牌">主题令牌</a><a class="nav-link" href="#原生控件样式">原生控件样式</a><a class="nav-link" href="#treestyles-树样式">TreeStyles 树样式</a><p class="nav-group">参考与支持</p><a class="nav-link" href="#转换器">转换器</a><a class="nav-link" href="#fileupload-与-timepicker">FileUpload 与 TimePicker</a><a class="nav-link" href="#构建与排查">构建与排查</a><a class="nav-link" href="#许可证">许可证</a></nav>
+    <nav><a class="nav-link overview-link" href="#概览">概览<span>开始阅读</span></a><p class="nav-group">开始使用</p><a class="nav-link" href="#快速开始">快速开始</a><a class="nav-link" href="#接入项目">接入项目</a><p class="nav-group">控件与样式</p><a class="nav-link" href="#suibadge-状态徽标">SUIBadge 状态徽标</a><a class="nav-link" href="#suiinfobar-与-suitoasthost-提示控件">SUIInfoBar 与 SUIToastHost 提示控件</a><a class="nav-link" href="#suidialog-对话框">SUIDialog 对话框</a><a class="nav-link" href="#suidropdownbutton-下拉面板按钮">SUIDropDownButton 下拉面板按钮</a><a class="nav-link" href="#suinumberbox-数值输入框">SUINumberBox 数值输入框</a><a class="nav-link" href="#suicard-卡片控件">SUICard 卡片控件</a><a class="nav-link" href="#suisettingscard-设置卡片">SUISettingsCard 设置卡片</a><a class="nav-link" href="#suistepper-流程步骤条">SUIStepper 流程步骤条</a><a class="nav-link" href="#suidatetimepicker-日期时间选择器">SUIDateTimePicker 日期时间选择器</a><a class="nav-link" href="#suinavigationview-导航控件">SUINavigationView 导航控件</a><a class="nav-link" href="#样式资源">样式资源</a><a class="nav-link" href="#主题令牌">主题令牌</a><a class="nav-link" href="#原生控件样式">原生控件样式</a><a class="nav-link" href="#treestyles-树样式">TreeStyles 树样式</a><p class="nav-group">参考与支持</p><a class="nav-link" href="#转换器">转换器</a><a class="nav-link" href="#fileupload-与-timepicker">FileUpload 与 TimePicker</a><a class="nav-link" href="#构建与排查">构建与排查</a><a class="nav-link" href="#许可证">许可证</a></nav>
     <div class="sidebar-footer"><span class="status-dot"></span>与仓库实现同步<span class="sidebar-tag">.NET 10</span></div>
   </aside>
   <main id="正文" tabindex="-1">
@@ -539,7 +539,18 @@ if (SUIDialog.Show(input, title: &quot;新建配置名称&quot;, primaryText: &q
     CreateProfile(input.Text);
 }
 
-// 5. 宽屏可拖拽缩放表单与关闭前校验拦截（SUIDialogOptions）
+// 5. 单行文本输入弹窗（返回 string?；取消返回 null）
+if (SUIDialog.Prompt(
+    message: &quot;请输入新的分组名称：&quot;,
+    title: &quot;重命名分组&quot;,
+    defaultValue: &quot;扩展应用&quot;,
+    placeholder: &quot;例如：专变计量&quot;,
+    owner: Window.GetWindow(this)) is { } newName)
+{
+    RenameGroup(newName);
+}
+
+// 6. 宽屏可拖拽缩放表单与关闭前校验拦截（SUIDialogOptions）
 var formInput = new TextBox { Width = 420 };
 var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 {
@@ -579,6 +590,11 @@ var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 <td>快捷双按钮确认；点击主确认按钮返回 <code>true</code>，其余返回 <code>false</code>。</td>
 </tr>
 <tr>
+<td><code>SUIDialog.Prompt(...)</code></td>
+<td><code>string? Prompt(string message, string title = &quot;请输入&quot;, string? defaultValue = null, string? placeholder = null, string primaryText = &quot;确定&quot;, string cancelText = &quot;取消&quot;, bool allowEmpty = false, string emptyErrorMessage = &quot;输入内容不能为空。&quot;, Func&lt;string, string?&gt;? validator = null, Window? owner = null)</code></td>
+<td>快捷单行文本输入弹窗；确认并通过校验返回输入文本，取消返回 <code>null</code>。</td>
+</tr>
+<tr>
 <td><code>SUIDialog.Show(...)</code></td>
 <td><code>SUIDialogResult Show(object content, string title = &quot;提示&quot;, string? primaryText = &quot;确定&quot;, string? secondaryText = null, string? cancelText = null, InfoSeverity severity = InfoSeverity.Info, bool isDanger = false, Window? owner = null)</code></td>
 <td>完整可配置模态框；传 <code>null</code> 或空字符串的按钮不会渲染。</td>
@@ -601,7 +617,82 @@ var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 <li><strong>校验拦截与命令</strong>：<code>Closing</code>（接收 <code>SUIDialogClosingEventArgs</code>，设 <code>e.Cancel = true</code> 阻止关闭，若同时设置 <code>e.ErrorMessage</code> 则自动在底部弹出红色 <code>SUIInfoBar</code> 原地提示；按回车/确定前自动转移焦点冲刷编辑器未失焦值）、<code>PrimaryCommand</code> / <code>PrimaryCommandParameter</code>（自动联动 <code>CanExecute</code> 禁用态，并仅在校验通过确认关闭前执行）与 <code>PrimaryEnabledBinding</code>。</li>
 </ul>
 </section>
-<section class="doc-section" aria-labelledby="suinumberbox-数值输入框"><div class="section-number">06 / SUI 手册</div><h2 id="suinumberbox-数值输入框"><code>SUINumberBox</code> 数值输入框<a class="heading-link" href="#suinumberbox-数值输入框" aria-label="链接到：SUINumberBox 数值输入框">#</a></h2>
+<section class="doc-section" aria-labelledby="suidropdownbutton-下拉面板按钮"><div class="section-number">06 / SUI 手册</div><h2 id="suidropdownbutton-下拉面板按钮"><code>SUIDropDownButton</code> 下拉面板按钮<a class="heading-link" href="#suidropdownbutton-下拉面板按钮" aria-label="链接到：SUIDropDownButton 下拉面板按钮">#</a></h2>
+<p><code>SUIDropDownButton</code> 用于承载顶部工具栏配置浮层、筛选条件面板或小型表单弹窗：按钮部分与原生 <code>ToggleButton</code> 视觉一致（带可选下拉箭头），弹出部分使用 <code>SUI.Border.Popup</code> 圆角轻阴影面板，支持点击外部自动关闭与按 <code>Esc</code> 收起并交还焦点。</p>
+<div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;sui:SUIDropDownButton Style=&quot;{StaticResource SUI.DropDownButton.Compact}&quot;
+                       DropDownPlacement=&quot;BottomRight&quot;
+                       DropDownWidth=&quot;320&quot;
+                       DropDownPadding=&quot;0&quot;
+                       DropDownOpened=&quot;OnConfigOpened&quot;
+                       DropDownClosed=&quot;OnConfigClosed&quot;&gt;
+    &lt;sui:SUIDropDownButton.Content&gt;
+        &lt;TextBlock Text=&quot;通信配置&quot; /&gt;
+    &lt;/sui:SUIDropDownButton.Content&gt;
+    &lt;sui:SUIDropDownButton.DropDownContent&gt;
+        &lt;StackPanel&gt;
+            &lt;Border Style=&quot;{StaticResource SUI.Border.CardHeader}&quot;&gt;
+                &lt;TextBlock Text=&quot;通信参数&quot; Style=&quot;{StaticResource SUI.Text.CardHeader}&quot; /&gt;
+            &lt;/Border&gt;
+            &lt;StackPanel Margin=&quot;16&quot;&gt;
+                &lt;!-- 表单内容 --&gt;
+            &lt;/StackPanel&gt;
+        &lt;/StackPanel&gt;
+    &lt;/sui:SUIDropDownButton.DropDownContent&gt;
+&lt;/sui:SUIDropDownButton&gt;
+</code></pre></div>
+<div class="table-scroll" role="region" aria-label="参考表格，可横向滚动" tabindex="0"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>类型 / 默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DropDownContent</code> / <code>DropDownContentTemplate</code></td>
+<td><code>object?</code> / <code>DataTemplate?</code></td>
+<td>弹出面板内部内容及其模板。</td>
+</tr>
+<tr>
+<td><code>IsDropDownOpen</code></td>
+<td><code>bool</code>（<code>false</code>，双向绑定）</td>
+<td>控制或监听弹出面板展开状态。</td>
+</tr>
+<tr>
+<td><code>ShowChevron</code></td>
+<td><code>bool</code>（<code>true</code>）</td>
+<td>是否在按钮内容右侧显示旋转箭头。</td>
+</tr>
+<tr>
+<td><code>DropDownPlacement</code></td>
+<td><code>DropDownPlacement</code>（<code>BottomLeft</code>）</td>
+<td>弹出面板相对按钮左对齐（<code>BottomLeft</code>）或右对齐（<code>BottomRight</code>），屏幕边缘不足时自动向上翻转。</td>
+</tr>
+<tr>
+<td><code>DropDownWidth</code> / <code>DropDownMinWidth</code> / <code>DropDownMaxHeight</code></td>
+<td><code>double</code>（<code>NaN</code> / <code>0</code> / <code>∞</code>）</td>
+<td>控制弹出面板尺寸约束。</td>
+</tr>
+<tr>
+<td><code>DropDownPadding</code></td>
+<td><code>Thickness</code>（<code>16</code>）</td>
+<td>弹出面板内边距；内置分段标题栏时可设为 <code>0</code>。</td>
+</tr>
+<tr>
+<td><code>DropDownOpened</code> / <code>DropDownClosed</code></td>
+<td><code>EventHandler</code></td>
+<td>弹出面板展开或关闭后触发。</td>
+</tr>
+<tr>
+<td><code>SUI.DropDownButton.Compact</code></td>
+<td><code>Style</code></td>
+<td>28px 高、<code>8,0</code> 内边距紧凑变体，适合顶部工具栏。</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="doc-section" aria-labelledby="suinumberbox-数值输入框"><div class="section-number">07 / SUI 手册</div><h2 id="suinumberbox-数值输入框"><code>SUINumberBox</code> 数值输入框<a class="heading-link" href="#suinumberbox-数值输入框" aria-label="链接到：SUINumberBox 数值输入框">#</a></h2>
 <p><code>SUINumberBox</code> 专为端口、单文件大小限制（MiB）、保留天数、超时毫秒与浮点阈值等数值参数设计，视觉与原生 <code>TextBox</code> 对齐（高 32、圆角 4、聚焦 2px 强调色底边）。</p>
 <h3 id="输入步进与校验行为">输入、步进与校验行为<a class="heading-link" href="#输入步进与校验行为" aria-label="链接到：输入、步进与校验行为">#</a></h3>
 <ul>
@@ -705,7 +796,7 @@ var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 </tbody>
 </table></div>
 </section>
-<section class="doc-section" aria-labelledby="suicard-卡片控件"><div class="section-number">07 / SUI 手册</div><h2 id="suicard-卡片控件"><code>SUICard</code> 卡片控件<a class="heading-link" href="#suicard-卡片控件" aria-label="链接到：SUICard 卡片控件">#</a></h2>
+<section class="doc-section" aria-labelledby="suicard-卡片控件"><div class="section-number">08 / SUI 手册</div><h2 id="suicard-卡片控件"><code>SUICard</code> 卡片控件<a class="heading-link" href="#suicard-卡片控件" aria-label="链接到：SUICard 卡片控件">#</a></h2>
 <p><code>SUICard</code> 是一个轻量信息与入口卡片控件，适合展示应用入口、状态摘要或功能概览。它继承自 <code>UserControl</code> 并实现 <code>ICommandSource</code>，既可作为静态信息卡片，也可开启点击交互（<code>IsInteractive=&quot;True&quot;</code> 或绑定 <code>Command</code>），同时支持标题自动换行、Fluent 字形图标、状态徽标插槽与右侧操作插槽。</p>
 <h3 id="基本用法">基本用法<a class="heading-link" href="#基本用法" aria-label="链接到：基本用法">#</a></h3>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;!-- 静态信息卡片 --&gt;
@@ -829,7 +920,7 @@ var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 </code></pre></div>
 <p>如果使用图片作为 <code>IconSource</code>，请确保图片格式和资源路径已被宿主 WPF 项目正确处理。SUI 不额外提供 SVG 渲染器。</p>
 </section>
-<section class="doc-section" aria-labelledby="suisettingscard-设置卡片"><div class="section-number">08 / SUI 手册</div><h2 id="suisettingscard-设置卡片"><code>SUISettingsCard</code> 设置卡片<a class="heading-link" href="#suisettingscard-设置卡片" aria-label="链接到：SUISettingsCard 设置卡片">#</a></h2>
+<section class="doc-section" aria-labelledby="suisettingscard-设置卡片"><div class="section-number">09 / SUI 手册</div><h2 id="suisettingscard-设置卡片"><code>SUISettingsCard</code> 设置卡片<a class="heading-link" href="#suisettingscard-设置卡片" aria-label="链接到：SUISettingsCard 设置卡片">#</a></h2>
 <p><code>SUISettingsCard</code> 继承自 <code>ContentControl</code>，专为设置页和配置面板设计：左侧展示可选图标、主标题与副标题，右侧通过 <code>Content</code> 直接放置任意操作控件（开关、下拉框、按钮或 <code>SUINumberBox</code>）。自身不抢占 Tab 焦点（<code>IsTabStop=&quot;False&quot;</code>），<code>Tab</code> 会直接落入右侧交互控件；<code>AutomationPeer</code> 在未设置 <code>AutomationProperties.Name</code> 时自动读取 <code>Title</code>。</p>
 <h3 id="设置页组合示例">设置页组合示例<a class="heading-link" href="#设置页组合示例" aria-label="链接到：设置页组合示例">#</a></h3>
 <p>通常与 <code>SUI.Text.SectionHeader</code> 分组标题、<code>SUI.Separator</code> 内容分隔线配合使用：</p>
@@ -897,7 +988,7 @@ var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 </tbody>
 </table></div>
 </section>
-<section class="doc-section" aria-labelledby="suistepper-流程步骤条"><div class="section-number">09 / SUI 手册</div><h2 id="suistepper-流程步骤条"><code>SUIStepper</code> 流程步骤条<a class="heading-link" href="#suistepper-流程步骤条" aria-label="链接到：SUIStepper 流程步骤条">#</a></h2>
+<section class="doc-section" aria-labelledby="suistepper-流程步骤条"><div class="section-number">10 / SUI 手册</div><h2 id="suistepper-流程步骤条"><code>SUIStepper</code> 流程步骤条<a class="heading-link" href="#suistepper-流程步骤条" aria-label="链接到：SUIStepper 流程步骤条">#</a></h2>
 <p><code>SUIStepper</code> 位于 <code>SUI</code> 命名空间，面向多阶段向导与任务流程（如固件远程升级、差分升级或初始化配置），支持步骤序号或 <code>IconGlyph</code> 图标、主标题与副标题，内置 <code>Pending</code> / <code>Active</code> / <code>Completed</code> / <code>Error</code> 四种语义状态、横向/纵向布局以及可选的「点击已完成步骤回看」能力。</p>
 <h3 id="用法与状态驱动模式">用法与状态驱动模式<a class="heading-link" href="#用法与状态驱动模式" aria-label="链接到：用法与状态驱动模式">#</a></h3>
 <p><code>SUIStepper</code> 支持两种状态驱动方式：</p>
@@ -984,7 +1075,7 @@ var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 </tbody>
 </table></div>
 </section>
-<section class="doc-section" aria-labelledby="suidatetimepicker-日期时间选择器"><div class="section-number">10 / SUI 手册</div><h2 id="suidatetimepicker-日期时间选择器"><code>SUIDateTimePicker</code> 日期时间选择器<a class="heading-link" href="#suidatetimepicker-日期时间选择器" aria-label="链接到：SUIDateTimePicker 日期时间选择器">#</a></h2>
+<section class="doc-section" aria-labelledby="suidatetimepicker-日期时间选择器"><div class="section-number">11 / SUI 手册</div><h2 id="suidatetimepicker-日期时间选择器"><code>SUIDateTimePicker</code> 日期时间选择器<a class="heading-link" href="#suidatetimepicker-日期时间选择器" aria-label="链接到：SUIDateTimePicker 日期时间选择器">#</a></h2>
 <p><code>SUIDateTimePicker</code> 将日期与时间（含秒）合二为一，外观与 <code>TextBox</code> / <code>DatePicker</code> 一致，默认显示格式为 <code>yyyy-MM-dd HH:mm:ss</code>（设 <code>ShowSeconds=&quot;False&quot;</code> 可切换为 <code>yyyy-MM-dd HH:mm</code>），支持直接键入（按 <code>Enter</code>、失焦或展开面板前自动提交，<code>Esc</code> 撤销）以及点击右侧日历图标展开「日历 + 时/分/秒分栏 + 此刻/今天/清除/确定」联合选择面板。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;!-- 默认含秒（yyyy-MM-dd HH:mm:ss） --&gt;
 &lt;sui:SUIDateTimePicker
@@ -1080,7 +1171,7 @@ var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 </table></div>
 <p>支持通过 <code>Style=&quot;{StaticResource SUI.DateTimePicker.Compact}&quot;</code> 切换为 28px 紧凑高度；绑定触发 <code>Validation.HasError</code> 时自动展示红色边框与 <code>ToolTip</code> 错误提示。</p>
 </section>
-<section class="doc-section" aria-labelledby="suinavigationview-导航控件"><div class="section-number">11 / SUI 手册</div><h2 id="suinavigationview-导航控件"><code>SUINavigationView</code> 导航控件<a class="heading-link" href="#suinavigationview-导航控件" aria-label="链接到：SUINavigationView 导航控件">#</a></h2>
+<section class="doc-section" aria-labelledby="suinavigationview-导航控件"><div class="section-number">12 / SUI 手册</div><h2 id="suinavigationview-导航控件"><code>SUINavigationView</code> 导航控件<a class="heading-link" href="#suinavigationview-导航控件" aria-label="链接到：SUINavigationView 导航控件">#</a></h2>
 <p><code>SUINavigationView</code> 是一个“图标在上、标题在下”的窄侧边导航壳。它只负责导航项目、选中状态和左右布局；右侧页面由宿主应用提供，因此不会反向依赖业务页面。</p>
 <h3 id="基本接入">基本接入<a class="heading-link" href="#基本接入" aria-label="链接到：基本接入">#</a></h3>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;suiNav:SUINavigationView
@@ -1374,7 +1465,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 <li>如果不需要前进/后退历史，建议使用 <code>ContentControl</code>，不必使用 <code>Frame</code>。</li>
 </ol>
 </section>
-<section class="doc-section" aria-labelledby="样式资源"><div class="section-number">12 / SUI 手册</div><h2 id="样式资源">样式资源<a class="heading-link" href="#样式资源" aria-label="链接到：样式资源">#</a></h2>
+<section class="doc-section" aria-labelledby="样式资源"><div class="section-number">13 / SUI 手册</div><h2 id="样式资源">样式资源<a class="heading-link" href="#样式资源" aria-label="链接到：样式资源">#</a></h2>
 <h3 id="总入口">总入口<a class="heading-link" href="#总入口" aria-label="链接到：总入口">#</a></h3>
 <p><a href="https://github.com/RobertCXC/SUI/blob/main/SUIStyles.xaml"><code>SUIStyles.xaml</code></a> 按顺序合并 <code>Themes/Colors.xaml</code>（颜色与画刷）、<code>Themes/Metrics.xaml</code>（字体与尺寸，紧随 Colors）和 <code>Styles/</code> 下的原生控件样式文件。合并后分两类使用：</p>
 <ul>
@@ -1389,7 +1480,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 <h3 id="默认主题">默认主题<a class="heading-link" href="#默认主题" aria-label="链接到：默认主题">#</a></h3>
 <p>导航控件默认主题和颜色资源位于 <a href="https://github.com/RobertCXC/SUI/blob/main/Themes/Generic.xaml"><code>Themes/Generic.xaml</code></a>。局部属性、<code>ItemTemplate</code> 和 <code>ItemContainerStyle</code> 的设置优先于默认样式，不需要直接修改库内主题文件。</p>
 </section>
-<section class="doc-section" aria-labelledby="主题令牌"><div class="section-number">13 / SUI 手册</div><h2 id="主题令牌">主题令牌<a class="heading-link" href="#主题令牌" aria-label="链接到：主题令牌">#</a></h2>
+<section class="doc-section" aria-labelledby="主题令牌"><div class="section-number">14 / SUI 手册</div><h2 id="主题令牌">主题令牌<a class="heading-link" href="#主题令牌" aria-label="链接到：主题令牌">#</a></h2>
 <h3 id="主题资源文件分工">主题资源文件分工<a class="heading-link" href="#主题资源文件分工" aria-label="链接到：主题资源文件分工">#</a></h3>
 <blockquote>
 <p>注：<code>Themes/Metrics.xaml</code> 的独立拆分及下拉紧凑令牌（<code>SUI.Space.ComboBoxItemPadding</code>、<code>SUI.Control.ComboBoxItemMinHeight</code>）提交于 <code>v0.0.9</code> 之后（提交 <code>cad9212</code>）；在 NuGet <code>0.0.9</code> 包中，尺寸与字号令牌仍合并在 <code>Themes/Colors.xaml</code> 中，且尚未包含上述下拉紧凑令牌。</p>
@@ -1468,7 +1559,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </code></pre></div>
 <p>要统一调整库的配色，可以修改 <code>Colors.xaml</code> 中的画刷值（保持键名不变）并重新构建。当前样式使用 <code>StaticResource</code>，不要将此理解为已提供运行时明暗主题切换 API。网页说明书的明暗切换仅作用于文档页面。</p>
 </section>
-<section class="doc-section" aria-labelledby="原生控件样式"><div class="section-number">14 / SUI 手册</div><h2 id="原生控件样式">原生控件样式<a class="heading-link" href="#原生控件样式" aria-label="链接到：原生控件样式">#</a></h2>
+<section class="doc-section" aria-labelledby="原生控件样式"><div class="section-number">15 / SUI 手册</div><h2 id="原生控件样式">原生控件样式<a class="heading-link" href="#原生控件样式" aria-label="链接到：原生控件样式">#</a></h2>
 <p>以下原生控件样式由 <code>SUIStyles.xaml</code> 统一加载。其中 <code>Switch</code> 和 <code>GridSplitter</code> 需要显式指定样式，其余按下文说明使用隐式样式。交互控件按适用场景提供悬停、按下、键盘焦点和禁用反馈，具体状态以对应控件实现为准。</p>
 <h3 id="button-与-togglebutton">Button 与 ToggleButton<a class="heading-link" href="#button-与-togglebutton" aria-label="链接到：Button 与 ToggleButton">#</a></h3>
 <p>默认按钮：<code>Surface</code> 底、1px 边框、圆角 4、最小高度 32，内边距 <code>12,0</code>。<code>ToggleButton</code> 选中时显示 <code>Selected</code> 底和强调色边框。</p>
@@ -1533,6 +1624,11 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 <td><code>SUI.Button.Icon</code> / <code>Icon.Compact</code> / <code>Icon.Ghost</code> / <code>Icon.Ghost.Compact</code></td>
 <td>32×32 或 28×28 正方形纯图标按钮</td>
 <td>工具栏、行尾刷新按钮、表格行内操作图标。</td>
+</tr>
+<tr>
+<td><code>SUI.ToggleButton.Compact</code></td>
+<td>28px 高、<code>8,0</code> 内边距、4px 圆角矩形，选中时 <code>Selected</code> 底 + <code>Accent</code> 边框与文字</td>
+<td>工具栏中与 <code>SUI.Button.*.Compact</code> 并排的开关按钮。</td>
 </tr>
 <tr>
 <td><code>SUI.ToggleButton.Pill</code> / <code>Pill.Compact</code></td>
@@ -1676,7 +1772,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </tbody>
 </table></div>
 <h3 id="groupboxexpander-与卡片容器">GroupBox、Expander 与卡片容器<a class="heading-link" href="#groupboxexpander-与卡片容器" aria-label="链接到：GroupBox、Expander 与卡片容器">#</a></h3>
-<p><code>GroupBox</code> 默认提供隐式样式，渲染为 <code>Surface</code> 底、1px <code>Border</code> 边框、<code>SUI.Radius.Panel</code> 圆角与顶部标题分隔栏的分组卡片；当 <code>Header</code> 为 <code>null</code> 或空字符串时标题栏自动折叠。不需要标题栏的轻量表单/信息卡片可直接对 <code>Border</code> 使用 <code>SUI.Border.Card</code>。</p>
+<p><code>GroupBox</code> 默认提供隐式样式，渲染为 <code>Surface</code> 底、1px <code>Border</code> 边框、<code>SUI.Radius.Panel</code> 圆角与顶部标题分隔栏的分组卡片；当 <code>Header</code> 为 <code>null</code> 或空字符串时标题栏自动折叠。不需要标题栏的轻量表单/信息卡片可直接对 <code>Border</code> 使用 <code>SUI.Border.Card</code>；需要在卡片或弹出层顶部铺满 <code>SurfaceAlt</code> 标题栏时，配合 <code>SUI.Border.CardHeader</code>（含顶圆角与底部分割线）和 <code>SUI.Text.CardHeader</code> 使用。若在原生 <code>Popup</code> 中承载自定义浮层内容，可使用带轻阴影与阴影边距的 <code>SUI.Border.Popup</code>。</p>
 <p><code>Expander</code> 默认提供隐式样式，渲染为带 Fluent 展开箭头与展开分隔线的可折叠卡片容器（支持 <code>Down</code>/<code>Up</code>/<code>Left</code>/<code>Right</code> 四个展开方向）；若需要嵌套在已有 <code>GroupBox</code> 或 <code>SUI.Border.Card</code> 内部，可使用 <code>SUI.Expander.Plain</code> 去掉外层背景与边框。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;GroupBox Header=&quot;串口连接参数&quot;&gt;
     &lt;StackPanel&gt;
@@ -1720,6 +1816,20 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
                 &lt;TextBlock Grid.Column=&quot;1&quot; Text=&quot;{Binding Name}&quot; VerticalAlignment=&quot;Center&quot; /&gt;
                 &lt;sui:SUIBadge Grid.Column=&quot;2&quot; Content=&quot;{Binding Badge}&quot; Variant=&quot;Warning&quot; Padding=&quot;6,1&quot; /&gt;
             &lt;/Grid&gt;
+        &lt;/DataTemplate&gt;
+    &lt;/ListBox.ItemTemplate&gt;
+&lt;/ListBox&gt;
+</code></pre></div>
+<p>若需要呈现可悬停/选中的独立卡片流列表（白底 1px 边框、6px 圆角、悬停微亮、选中 <code>Selected</code> 底与 <code>Accent</code> 边框），可使用 <code>SUI.ListBox.Card</code>（容器样式为 <code>SUI.ListBoxItem.Card</code>）：</p>
+<div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;ListBox Style=&quot;{StaticResource SUI.ListBox.Card}&quot;
+         ItemsSource=&quot;{Binding Cards}&quot;
+         SelectedItem=&quot;{Binding CurrentCard}&quot;&gt;
+    &lt;ListBox.ItemTemplate&gt;
+        &lt;DataTemplate&gt;
+            &lt;StackPanel&gt;
+                &lt;TextBlock Text=&quot;{Binding Title}&quot; FontWeight=&quot;SemiBold&quot; /&gt;
+                &lt;TextBlock Text=&quot;{Binding Summary}&quot; Style=&quot;{StaticResource SUI.Text.Caption}&quot; /&gt;
+            &lt;/StackPanel&gt;
         &lt;/DataTemplate&gt;
     &lt;/ListBox.ItemTemplate&gt;
 &lt;/ListBox&gt;
@@ -1858,7 +1968,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </code></pre></div>
 <p>两种样式都预设 <code>ShowsPreview=&quot;True&quot;</code>。拖动时显示强调色细线与中央短握柄作为位置预览，松开鼠标后再调整布局；横向与竖向样式分别提供对应的预览样式。</p>
 </section>
-<section class="doc-section" aria-labelledby="treestyles-树样式"><div class="section-number">15 / SUI 手册</div><h2 id="treestyles-树样式"><code>TreeStyles</code> 树样式<a class="heading-link" href="#treestyles-树样式" aria-label="链接到：TreeStyles 树样式">#</a></h2>
+<section class="doc-section" aria-labelledby="treestyles-树样式"><div class="section-number">16 / SUI 手册</div><h2 id="treestyles-树样式"><code>TreeStyles</code> 树样式<a class="heading-link" href="#treestyles-树样式" aria-label="链接到：TreeStyles 树样式">#</a></h2>
 <p><code>TreeStyles</code> 为 WPF 原生 <code>TreeViewItem</code> 提供展开箭头、文件夹和叶子节点图标、层级引导线、悬停、选中、键盘焦点和禁用状态。合并 <code>SUIStyles.xaml</code> 后，普通 <code>TreeView</code> 的条目会自动使用该样式；需要显式指定时仍可使用 <code>SUITreeViewItemStyle</code>。</p>
 <p>节点模型和显示模板由宿主应用决定。SUI 不定义 <code>ItemsSource</code> 的数据字段，也不提供固定的节点 <code>DataTemplate</code>。</p>
 <h3 id="基本用法-1">基本用法<a class="heading-link" href="#基本用法-1" aria-label="链接到：基本用法">#</a></h3>
@@ -1918,7 +2028,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </table></div>
 <p>悬停、选中、焦点、禁用状态和图标颜色由 <code>Colors.xaml</code> 统一提供，不需要在 <code>TreeView</code> 上配置颜色附加属性。</p>
 </section>
-<section class="doc-section" aria-labelledby="转换器"><div class="section-number">16 / SUI 手册</div><h2 id="转换器">转换器<a class="heading-link" href="#转换器" aria-label="链接到：转换器">#</a></h2>
+<section class="doc-section" aria-labelledby="转换器"><div class="section-number">17 / SUI 手册</div><h2 id="转换器">转换器<a class="heading-link" href="#转换器" aria-label="链接到：转换器">#</a></h2>
 <p>命名空间：</p>
 <div class="code-block"><div class="code-toolbar"><span>csharp</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="csharp 代码示例"><code class="language-csharp">using SUI.Converters;
 </code></pre></div>
@@ -1955,7 +2065,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
     IsChecked=&quot;{Binding DisplayMode, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Hex}&quot; /&gt;
 </code></pre></div>
 </section>
-<section class="doc-section" aria-labelledby="fileupload-与-timepicker"><div class="section-number">17 / SUI 手册</div><h2 id="fileupload-与-timepicker"><code>FileUpload</code> 与 <code>TimePicker</code><a class="heading-link" href="#fileupload-与-timepicker" aria-label="链接到：FileUpload 与 TimePicker">#</a></h2>
+<section class="doc-section" aria-labelledby="fileupload-与-timepicker"><div class="section-number">18 / SUI 手册</div><h2 id="fileupload-与-timepicker"><code>FileUpload</code> 与 <code>TimePicker</code><a class="heading-link" href="#fileupload-与-timepicker" aria-label="链接到：FileUpload 与 TimePicker">#</a></h2>
 <h3 id="fileupload-本地文件选择与拖放"><code>FileUpload</code> 本地文件选择与拖放<a class="heading-link" href="#fileupload-本地文件选择与拖放" aria-label="链接到：FileUpload 本地文件选择与拖放">#</a></h3>
 <p><code>FileUpload</code> 封装了 Win32 <code>OpenFileDialog</code> 扩展名过滤、单选/多选与资源管理器拖放校验，并内置已选文件列表、逐项移除与一键清空，无需在各页面重复编写文件对话框样板代码。除了默认的拖放卡片形态，还支持两种单行形态：<code>IsCompact=&quot;True&quot;</code> 保持标准 <code>32px</code> 高度，而 <code>Style=&quot;{StaticResource SUI.FileUpload.Compact}&quot;</code> 同步切换至 <code>28px</code> 高度（与 <code>SUI.TextBox.Compact</code> / <code>SUI.Button.Compact</code> 齐平），均保留拖放高亮、清空图标按钮、浏览按钮及 <code>Validation.HasError</code> 校验边框。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;!-- 标准拖放卡片模式 --&gt;
@@ -2151,7 +2261,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </tbody>
 </table></div>
 </section>
-<section class="doc-section" aria-labelledby="构建与排查"><div class="section-number">18 / SUI 手册</div><h2 id="构建与排查">构建与排查<a class="heading-link" href="#构建与排查" aria-label="链接到：构建与排查">#</a></h2>
+<section class="doc-section" aria-labelledby="构建与排查"><div class="section-number">19 / SUI 手册</div><h2 id="构建与排查">构建与排查<a class="heading-link" href="#构建与排查" aria-label="链接到：构建与排查">#</a></h2>
 <h3 id="构建命令">构建命令<a class="heading-link" href="#构建命令" aria-label="链接到：构建命令">#</a></h3>
 <p>在仓库根目录执行：</p>
 <div class="code-block"><div class="code-toolbar"><span>powershell</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="powershell 代码示例"><code class="language-powershell">dotnet build SUI.slnx
@@ -2171,7 +2281,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 <p><strong><code>SUI.Switch</code> 初始 <code>IsChecked=&quot;True&quot;</code> 首帧显示为关闭态（<code>0.0.9</code> 及更早版本）</strong></p>
 <p><code>0.0.9</code> 及更早版本的 <code>SwitchCheckBoxStyle</code> 使用 <code>Trigger.EnterActions</code> 驱动动画，首次加载已勾选开关时会先渲染关闭态再播放 200ms 动画。当前主干源码已改为 <code>VisualStateManager</code>，首帧直接落位到开启态。</p>
 </section>
-<section class="doc-section" aria-labelledby="许可证"><div class="section-number">19 / SUI 手册</div><h2 id="许可证">许可证<a class="heading-link" href="#许可证" aria-label="链接到：许可证">#</a></h2>
+<section class="doc-section" aria-labelledby="许可证"><div class="section-number">20 / SUI 手册</div><h2 id="许可证">许可证<a class="heading-link" href="#许可证" aria-label="链接到：许可证">#</a></h2>
 <p>完整授权条款见 <a href="https://github.com/RobertCXC/SUI/blob/main/LICENSE"><code>../LICENSE</code></a>。SUI 使用自定义的 <strong>SUI UI License 1.0</strong>，商业收入门槛和一次性授权费规则以许可证正文为准。</p>
 </section></article>
     <footer class="page-footer"><a class="footer-brand" href="#概览">SUI <span>Keep it small. Make it sharp.</span></a><p>正文来自仓库使用手册 · 以当前源码与 LICENSE 为准</p><a href="#概览">回到顶部 ↑</a></footer>

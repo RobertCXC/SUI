@@ -132,6 +132,14 @@
     <sys:Double x:Key="SUI.Control.IconButtonSize">24</sys:Double>
     <sys:Double x:Key="SUI.Control.IconButtonSize.Compact">20</sys:Double>
 
+    <!-- 列表项、卡片与弹出层间距 -->
+    <CornerRadius x:Key="SUI.Radius.CardItem">6</CornerRadius>
+    <Thickness x:Key="SUI.Space.ListBoxCardPadding">10,8</Thickness>
+    <Thickness x:Key="SUI.Space.ListBoxCardMargin">0,0,0,4</Thickness>
+    <Thickness x:Key="SUI.Space.CardHeaderBarPadding">12,8</Thickness>
+    <Thickness x:Key="SUI.Space.PopupPadding">16</Thickness>
+    <Thickness x:Key="SUI.Space.PopupMargin">10,4,10,12</Thickness>
+
     <!-- 间距 -->
     <sys:Double x:Key="SUI.Space.1">4</sys:Double>
     <sys:Double x:Key="SUI.Space.2">8</sys:Double>

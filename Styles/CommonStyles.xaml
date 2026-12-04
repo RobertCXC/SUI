@@ -56,4 +56,43 @@
         <Setter Property="Padding" Value="{StaticResource SUI.Space.CardPadding}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>
+
+    <!-- 卡片内嵌标题栏与标题文字（配合 SUI.Border.Card Padding="0" 的多栏工作台使用） -->
+    <Style x:Key="SUI.Border.CardHeader" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.SurfaceAlt}" />
+        <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Down}" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.CardHeaderBarPadding}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style x:Key="SUI.Text.CardHeader" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{StaticResource SUI.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!-- 弹出层面板容器（用于 Popup 浮层，预留阴影边距避免透明窗口裁切阴影） -->
+    <Style x:Key="SUI.Border.Popup" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+        <Setter Property="BorderThickness" Value="{StaticResource SUI.Border.Thickness}" />
+        <Setter Property="CornerRadius" Value="{StaticResource SUI.Radius.Panel}" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.PopupPadding}" />
+        <Setter Property="Margin" Value="{StaticResource SUI.Space.PopupMargin}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="14"
+                                  Direction="270"
+                                  ShadowDepth="3"
+                                  Opacity="0.14"
+                                  Color="#000000" />
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>

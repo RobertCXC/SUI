@@ -170,4 +170,74 @@
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource SUI.ListBoxItem.Navigation}" />
     </Style>
+
+    <!-- 卡片式列表项：带圆角边框、悬停微亮与选中强调边框，适合对象列表与任务卡片流。 -->
+    <Style x:Key="SUI.ListBoxItem.Card" TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+        <Setter Property="BorderThickness" Value="{StaticResource SUI.Border.Thickness}" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Padding" Value="{StaticResource SUI.Space.ListBoxCardPadding}" />
+        <Setter Property="Margin" Value="{StaticResource SUI.Space.ListBoxCardMargin}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                    <Border x:Name="ItemBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{StaticResource SUI.Radius.CardItem}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                                          RecognizesAccessKey="True"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True" />
+                                <Condition Property="IsSelected" Value="False" />
+                                <Condition Property="IsEnabled" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource SUI.Brush.SurfaceAlt}" />
+                            <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderHover}" />
+                        </MultiTrigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+                            <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource SUI.Brush.Selected}" />
+                            <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource SUI.Brush.Accent}" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsKeyboardFocused" Value="True" />
+                                <Condition Property="IsSelected" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource SUI.Brush.Focus}" />
+                        </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
+                            <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
+                            <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SUI.ListBox.Card" TargetType="{x:Type ListBox}" BasedOn="{StaticResource {x:Type ListBox}}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource SUI.ListBoxItem.Card}" />
+    </Style>
 </ResourceDictionary>

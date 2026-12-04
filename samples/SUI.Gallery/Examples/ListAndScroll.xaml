@@ -50,7 +50,35 @@
             x:Name="SelectionSummary"
             Text="已选择 1 个角色"
             Style="{StaticResource Example.Muted}"
-            Margin="0,8,0,16" />
+            Margin="0,8,0,12" />
+        <TextBlock
+            Text="卡片式列表（SUI.ListBox.Card / SUI.ListBoxItem.Card）"
+            FontWeight="SemiBold"
+            Margin="0,0,0,6" />
+        <ListBox
+            Style="{StaticResource SUI.ListBox.Card}"
+            SelectedIndex="0"
+            Margin="0,0,0,12"
+            AutomationProperties.Name="对象卡片列表">
+            <ListBoxItem>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="4 成员" Style="{StaticResource Example.Muted}" VerticalAlignment="Center" />
+                    <StackPanel>
+                        <TextBlock Text="4001 · 通信地址" FontWeight="SemiBold" />
+                        <TextBlock Text="基本配置参数 · 内置目录" Style="{StaticResource Example.Muted}" />
+                    </StackPanel>
+                </DockPanel>
+            </ListBoxItem>
+            <ListBoxItem>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="2 成员" Style="{StaticResource Example.Muted}" VerticalAlignment="Center" />
+                    <StackPanel>
+                        <TextBlock Text="0010 · 正向有功电能" FontWeight="SemiBold" />
+                        <TextBlock Text="电能量类 · 悬停与选中显示卡片边框反馈" Style="{StaticResource Example.Muted}" />
+                    </StackPanel>
+                </DockPanel>
+            </ListBoxItem>
+        </ListBox>
         <ScrollViewer
             HorizontalScrollBarVisibility="Auto"
             VerticalScrollBarVisibility="Disabled"

@@ -7,22 +7,40 @@
     Foreground="{StaticResource SUI.Brush.Text}"
     UseLayoutRounding="True"
     SnapsToDevicePixels="True">
-    <WrapPanel>
-        <ToggleButton
-            Content="置顶"
-            IsChecked="True"
-            Margin="0,0,12,8" />
-        <ToggleButton
-            Content="自动换行"
-            Margin="0,0,12,8" />
-        <ToggleButton
-            Content="不可用"
-            IsEnabled="False"
-            Margin="0,0,12,8" />
-        <ToggleButton
-            Content="已锁定"
-            IsChecked="True"
-            IsEnabled="False"
-            Margin="0,0,12,8" />
-    </WrapPanel>
+    <StackPanel>
+        <WrapPanel Margin="0,0,0,8">
+            <ToggleButton
+                Content="置顶"
+                IsChecked="True"
+                Margin="0,0,12,8" />
+            <ToggleButton
+                Content="自动换行"
+                Margin="0,0,12,8" />
+            <ToggleButton
+                Content="不可用"
+                IsEnabled="False"
+                Margin="0,0,12,8" />
+            <ToggleButton
+                Content="已锁定"
+                IsChecked="True"
+                IsEnabled="False"
+                Margin="0,0,12,8" />
+        </WrapPanel>
+        <WrapPanel>
+            <ToggleButton
+                Content="分组树 (Compact)"
+                Style="{StaticResource SUI.ToggleButton.Compact}"
+                IsChecked="True"
+                Margin="0,0,8,4" />
+            <ToggleButton
+                Content="对象列表 (Compact)"
+                Style="{StaticResource SUI.ToggleButton.Compact}"
+                Margin="0,0,8,4" />
+            <ToggleButton
+                Content="筛选药丸 (Pill)"
+                Style="{StaticResource SUI.ToggleButton.Pill.Compact}"
+                IsChecked="True"
+                Margin="0,0,8,4" />
+        </WrapPanel>
+    </StackPanel>
 </UserControl>
