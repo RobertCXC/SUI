@@ -1,25 +1,38 @@
 # SUI 项目协作规则
 
-## 网页说明书与文档同步
+## 本地 Debug 构建与交付
 
-- 文档维护遵循 `doc/网页说明书维护规范.md`。`doc/使用手册.md` 是说明书正文的唯一内容源，`docs/index.html` 是生成结果，不直接编辑。
-- 每次准备提交前，都要核对本批改动与 `doc/使用手册.md`，确保手册准确反映当前已实现能力、公开 API 和使用方式；发现不一致时，必须在本次提交中修正文档。核对后确认无需改动手册时，在提交说明中简要写明原因。
-- 每次提交前，都要运行 `pwsh -File scripts/Build-Docs.ps1` 生成 `docs/index.html`，再运行 `pwsh -File scripts/Build-Docs.ps1 -Check` 验证生成结果，并将更新后的生成文件与对应源文档一并提交。禁止直接编辑 `docs/index.html`。
-- 网页交互变化时，在浏览器检查目录、搜索、代码复制和窄屏布局。
-- 文档必须区分已实现能力与控件骨架；HTML 示意不能作为 WPF 实际渲染效果的证明。
-- commit 使用中文，详细说明变更目的、主要内容及验证结果。
+- 本仓库有改动时，交付前必须从仓库根目录使用固定 .NET SDK 10.0.302 构建 `SUI.slnx` 的 Debug 版本。该解决方案包含 `SUI.csproj` 和 `samples/SUI.Gallery/SUI.Gallery.csproj`，一次构建两个项目的所有现有目标框架。
+- 先确认固定版本的 `MSBuild.exe` 存在。缺失时停止构建并报告。不要直接使用默认 SDK 的 `dotnet build`、`dotnet pack`、`dotnet test`，也不要用默认 SDK 的 `dotnet run` 隐式重建。不要擅自升级 SDK、修改 `TargetFramework` / `TargetFrameworks`，或创建、修改 `global.json`。
 
-## 样式与 Gallery 同步
+```powershell
+$suiMsbuild = 'C:\Program Files\dotnet\sdk\10.0.302\MSBuild.exe'
+if (-not (Test-Path -LiteralPath $suiMsbuild -PathType Leaf)) {
+    throw '找不到 .NET SDK 10.0.302 的 MSBuild.exe'
+}
+& $suiMsbuild .\SUI.slnx /restore /t:Build /p:Configuration=Debug
+if ($LASTEXITCODE -ne 0) {
+    throw "SUI Debug 构建失败，退出码 $LASTEXITCODE"
+}
+```
 
-- 每次涉及 SUI 控件、功能、样式、主题、资源或交互实现的改动，都必须检查 `samples/SUI.Gallery/Pages/` 中的展示是否与当前实现一致；本批改动影响展示内容时，必须在同一批改动中同步更新对应页面。
-- 修改会影响界面外观或交互的样式、主题、控件模板或资源入口时，必须在同一批改动中更新 `samples/SUI.Gallery/Pages/` 下对应的展示页，让 Gallery 反映最新实现。
-- Gallery 展示应覆盖本次修改涉及的控件、变体、状态或交互；如果现有页面没有合适的展示区域，就在对应页面补充。不要只改样式文件而让 Gallery 保留过时效果或占位内容。
-- 新增控件或样式时，为其增加或更新对应的 Gallery 展示；如果变更不影响 Gallery 可见的外观和交互，在完成说明中简要说明原因。
-- 视觉或交互行为有变化时，运行 `samples/SUI.Gallery/SUI.Gallery.csproj` 并检查对应页面，确认展示与实现一致。
-- 样式实现和验收细节遵循 `doc/样式开发任务单.md`；如果该文档与本规则对 Gallery 同步的要求有冲突，以本规则为准。
+- 检查构建退出码、库的 `bin/Debug/<目标框架>/SUI.dll`，以及 Gallery 的 `samples/SUI.Gallery/bin/Debug/<目标框架>/SUI.Gallery.exe` 和同目录的 `SUI.dll`。本机已有桌面 Gallery 快捷方式时，确认它指向本次构建的 Debug EXE，工作目录与 EXE 所在目录一致。
+- 验收默认从 `samples/SUI.Gallery/bin/Debug/net10.0-windows/SUI.Gallery.exe` 直接启动。涉及特定框架时，启动对应框架的 Debug 产物。交付时说明实际运行和检查过的内容。构建受 SDK 缺失、文件占用等条件阻碍时，报告具体原因及产物是否已更新。
+
+## 控件与 Gallery 同步
+
+- 涉及控件、功能、样式、主题、资源或交互实现时，检查 `samples/SUI.Gallery/Pages/` 中的对应展示页及其引用的 `Examples/` 示例。新增控件、样式，或改变外观、交互、展示内容时，在同一批改动中更新对应展示页及受影响的示例。
+- 使用真实控件和资源覆盖本次改动涉及的变体、状态与操作，现有示例覆盖不足时在对应页面补充。视觉或交互有变化时，从 Debug Gallery 进入对应页面实际检查。无需修改 Gallery 时，在交付说明中简要说明原因。
+- `doc/样式开发任务单.md` 的通用样式和验收要求继续适用。各任务条目记录了当时的实现范围，维护已有控件时先核对当前源码、使用手册和 Gallery。与本文件的 Gallery 同步要求冲突时，以本文件为准。
 
 ## 主题资源分工
 
-- `Themes/Colors.xaml` 只定义颜色和画刷；`Themes/Metrics.xaml` 定义字体、字号、高度、边框厚度、圆角与间距。新增资源按职责归类，不把尺寸写入 Colors。
-- 保留已有资源键名；样式通过 `StaticResource` 引用。资源入口先合并 Colors、再合并 Metrics，最后合并控件样式；可独立使用的样式字典也要加载所需基础字典。
-- C#/WPF 构建固定使用 `C:\Program Files\dotnet\sdk\10.0.302\MSBuild.exe`，先确认文件存在；不直接运行默认 SDK 的 dotnet build/pack/test，不修改目标框架或 global.json。
+- `Themes/Colors.xaml` 仅定义颜色和画刷。`Themes/Metrics.xaml` 定义字体、字号、高度、边框厚度、圆角与间距。保留已有资源键，样式通过 `StaticResource` 引用。
+- `SUIStyles.xaml` 是宿主合并的样式入口。`Themes/Generic.xaml` 提供自定义控件的默认样式及其依赖。两个入口均先合并 Colors、再合并 Metrics，最后合并所需控件样式。可独立使用的样式字典也要加载所需基础字典。
+
+## 网页说明书与 Git 提交
+
+- 文档维护遵循 `doc/网页说明书维护规范.md`。`doc/使用手册.md` 是说明书正文的唯一内容源。`docs/index.html` 由脚本生成，禁止直接编辑。说明书要明确已实现的能力和控件骨架，WPF 实际效果以运行 Gallery 的结果为准。
+- 每次提交前，核对本批改动涉及的已实现能力、公开 API 和使用方式是否与手册一致。有差异时同步更新手册并提交。无需修改手册时，在提交说明中简要说明原因。
+- 每次提交前，先运行 `pwsh -File scripts/Build-Docs.ps1` 生成网页，再运行 `pwsh -File scripts/Build-Docs.ps1 -Check`。将变更后的生成结果与对应源文件一并提交。网页交互有变化时，在浏览器检查目录、搜索、代码复制和窄屏布局。
+- Git 提交标题和正文使用中文，写清变更目的、主要内容和实际验证结果。提交前检查完整提交信息，标题和正文均不得出现 `HL5000` 字样（不区分大小写）。
