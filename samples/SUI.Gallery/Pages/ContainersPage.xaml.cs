@@ -49,6 +49,12 @@ public partial class ContainersPage : UserControl
 
     private void OnReopenInfoBar(object sender, RoutedEventArgs e) => InteractiveInfoBar.IsOpen = true;
 
+    private void OnInfoBarDetails(object sender, RoutedEventArgs e) =>
+        ToastHost.Show("演示状态：已启用自动保存，Gallery 不会写入业务配置。", InfoSeverity.Info, "自动保存");
+
+    private void OnCompactInfoBarAction(object sender, RoutedEventArgs e) =>
+        ToastHost.Show("已模拟切换变体并重新解析。", InfoSeverity.Success, "紧凑提示条");
+
     private void OnShowToast(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement { Tag: string kind }) return;

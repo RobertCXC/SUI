@@ -1,6 +1,12 @@
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
+using SUI.Gallery.Controls;
 using SUI.Gallery.Pages;
 using SUI.Navigation;
 
@@ -8,39 +14,31 @@ namespace SUI.Gallery;
 
 public partial class MainWindow : Window
 {
+    private const string ManualUrl = "https://robertcxc.github.io/SUI/";
     private readonly Dictionary<string, UserControl> _cache = new();
-    private readonly (string Key, string Title, string Glyph, string Keywords, Func<UserControl> Create)[] _catalog =
+    private readonly (string Key, string Title, string Glyph, Func<UserControl> Create)[] _catalog =
     [
-        ("home", "概览", "\uE80F", "首页 overview 开始", () => new HomePage()),
-        ("buttons", "按钮与命令", "\uE8A7", "Button ToggleButton Primary Success Ghost Danger Compact Icon 按钮 命令 紧凑 图标 成功", () => new ButtonsPage()),
-        ("inputs", "输入与选择", "\uE70F", "TextBox PasswordBox TextBoxAssist PlaceholderText Compact SUINumberBox NumberBox ComboBox CheckBox RadioButton Pill ToggleButton Switch DatePicker Calendar TimePicker SUIDateTimePicker DateTimePicker FileUpload SUI.FileUpload.Compact ListBox ScrollViewer 输入 占位提示 紧凑 数值 步进 密码 下拉 复选 单选 药丸 筛选 开关 日期 时间 文件上传 拖放 列表 滚动 验证", () => new InputsPage()),
-        ("data", "数据与布局", "\uE80A", "DataGrid SUI.DataGrid.Compact TreeView GridSplitter 数据 表格 紧凑 树 分隔 布局", () => new DataPage()),
-        ("containers", "容器与反馈", "\uE737", "SUIBadge Badge ContentStringFormat SUIInfoBar InfoBar SUIToastHost Toast SUIDialog SUIDialogOptions CanResize SUI.Badge.Compact Dialog MessageBox SUICard SUISettingsCard SettingsCard GroupBox Expander SUIStepper Stepper SUI.Border.Card ProgressBar SUI.ProgressBar.Medium TabControlAssist IsClosable IsHeaderScrollable SUI.Separator SUI.Text.SectionHeader EqualityConverter 徽标 状态 胶囊 提示条 横幅 轻提示 弹窗 对话框 交互卡片 卡片 分组容器 折叠 步骤条 向导 设置卡片 分隔线 可关闭标签 横向滚动 标签 菜单 提示 进度", () => new ContainersPage()),
-        ("navigation", "应用导航", "\uE700", "SUINavigationView SUINavigationItem PaneLayout Horizontal SUI.ListBox.Navigation 应用 导航 横向 二级导航 菜单", () => new NavigationPage()),
-        ("tokens", "设计基础", "\uE790", "Colors Brush Font InfoSubtle NeutralSubtle SuccessSubtle WarningSubtle DangerSubtle 主题 颜色 字体 令牌 圆角 间距 设计", () => new TokensPage()),
+        ("home", "概览", "\uE80F", () => new HomePage()),
+        ("buttons", "按钮与命令", "\uE8A7", () => new ButtonsPage()),
+        ("inputs", "输入与选择", "\uE70F", () => new InputsPage()),
+        ("data", "数据与布局", "\uE80A", () => new DataPage()),
+        ("containers", "容器与反馈", "\uE737", () => new ContainersPage()),
+        ("navigation", "应用导航", "\uE700", () => new NavigationPage()),
+        ("tokens", "设计基础", "\uE790", () => new TokensPage()),
     ];
-    private List<SUINavigationItem> _items = [];
+    private readonly List<SUINavigationItem> _items;
+    private List<SearchEntry>? _searchIndex;
 
     public MainWindow()
     {
         InitializeComponent();
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);
-        _items = _catalog.Select(p => new SUINavigationItem
+        _items = _catalog.Select(page => new SUINavigationItem
         {
-            Key = p.Key,
-            Title = p.Title,
-            IconGlyph = p.Glyph,
-            ToolTip = p.Key switch
-            {
-                "home" => "探索组件与运行效果",
-                "buttons" => "按钮变体、状态与交互试验台",
-                "inputs" => "文本输入、校验与偏好设置",
-                "data" => "表格、树与可调整工作区",
-                "containers" => "卡片、标签、菜单与任务反馈",
-                "navigation" => "侧栏布局、选中与入口状态",
-                _ => "颜色、字体与布局令牌",
-            },
+            Key = page.Key,
+            Title = page.Title,
+            IconGlyph = page.Glyph,
         }).ToList();
         Navigation.ItemsSource = _items;
         Navigate("home");
@@ -49,58 +47,165 @@ public partial class MainWindow : Window
     private void Navigate(string key)
     {
         Search.Clear();
-        Navigation.SelectedItem = _items.First(i => i.Key == key);
+        Navigation.SelectedItem = _items.First(item => item.Key == key);
+    }
+
+    private UserControl GetPage(string key)
+    {
+        if (!_cache.TryGetValue(key, out var page))
+        {
+            page = _catalog.First(entry => entry.Key == key).Create();
+            _cache.Add(key, page);
+        }
+        return page;
     }
 
     private void OnNavigationSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (!ReferenceEquals(e.OriginalSource, Navigation)) return;
         if (e.AddedItems.Count != 1 || e.AddedItems[0] is not SUINavigationItem item) return;
-        if (!_cache.TryGetValue(item.Key, out var page))
+        Search.Clear();
+        PageHost.Content = GetPage(item.Key);
+        Status.Text = $"{item.Title} · 切换分类后仍保留示例状态";
+    }
+
+    private List<SearchEntry> BuildSearchIndex() => _catalog.SelectMany(page =>
+        FindExamples(GetPage(page.Key)).Select(example => new SearchEntry(page.Key, page.Title, example))).ToList();
+
+    private static IEnumerable<Example> FindExamples(DependencyObject root)
+    {
+        foreach (var child in LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>())
         {
-            page = _catalog.First(p => p.Key == item.Key).Create();
-            _cache.Add(item.Key, page);
+            if (child is Example example)
+                yield return example;
+            else
+                foreach (var descendant in FindExamples(child)) yield return descendant;
         }
-        PageHost.Content = page;
-        Status.Text = $"{item.Title} · 示例状态会在切换页面后保留";
     }
 
     private void OnSearchChanged(object sender, TextChangedEventArgs e)
     {
-        if (_items.Count == 0) return;
-        var query = Search.Text.Trim();
-        foreach (var item in _items)
+        var terms = Search.Text.Normalize(NormalizationForm.FormKC)
+            .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        if (terms.Length == 0)
         {
-            var entry = _catalog.First(p => p.Key == item.Key);
-            item.IsVisible = $"{entry.Title} {entry.Keywords}".IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+            SearchPanel.Visibility = Visibility.Collapsed;
+            PageHost.Visibility = Visibility.Visible;
+            SearchResults.ItemsSource = null;
+            return;
         }
-        SearchEmpty.Visibility = _items.Any(i => i.IsVisible) ? Visibility.Collapsed : Visibility.Visible;
+
+        _searchIndex ??= BuildSearchIndex();
+        var matches = _searchIndex.Where(entry => terms.All(term => Contains(entry.Text, term)))
+            .OrderByDescending(entry => terms.Count(term => Contains(entry.Title, term)))
+            .ThenByDescending(entry => terms.Count(term => Contains(entry.Example.SearchKeywords, term)))
+            .ToList();
+
+        PageHost.Visibility = Visibility.Hidden;
+        SearchPanel.Visibility = Visibility.Visible;
+        SearchResults.ItemsSource = matches;
+        SearchResults.Visibility = matches.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+        SearchResults.SelectedIndex = matches.Count == 0 ? -1 : 0;
+        if (matches.Count > 0) SearchResults.ScrollIntoView(matches[0]);
+        SearchSummary.Text = matches.Count == 0
+            ? "没有匹配的示例。试试「数值框」「弹窗」或「SUI.DataGrid.Compact」。"
+            : $"找到 {matches.Count} 个示例。按 ↑ / ↓ 选择，Enter 打开，Esc 返回。";
     }
+
+    private static bool Contains(string text, string term) => text.IndexOf(term, StringComparison.OrdinalIgnoreCase) >= 0;
 
     private void OnPreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.K && Keyboard.Modifiers == ModifierKeys.Control)
         {
-            Search.Focus(); Search.SelectAll(); e.Handled = true;
+            Search.Focus();
+            Search.SelectAll();
+            e.Handled = true;
         }
-        else if (e.Key == Key.Escape && Search.IsKeyboardFocused)
+        else if (e.Key == Key.Escape && SearchPanel.IsVisible)
         {
-            Search.Clear(); e.Handled = true;
+            Search.Focus();
+            Search.Clear();
+            e.Handled = true;
         }
-        else if (e.Key == Key.Enter && Search.IsKeyboardFocused)
+        else if (SearchPanel.IsVisible && (Search.IsKeyboardFocused || SearchResults.IsKeyboardFocusWithin))
         {
-            var item = _items.FirstOrDefault(i => i.IsVisible);
-            if (item is not null)
+            if (e.Key == Key.Enter && SearchResults.SelectedItem is SearchEntry entry)
             {
-                Navigate(item.Key);
-                PageHost.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+                OpenSearchResult(entry);
+                e.Handled = true;
+            }
+            else if (Search.IsKeyboardFocused && (e.Key == Key.Up || e.Key == Key.Down) && SearchResults.Items.Count > 0)
+            {
+                var step = e.Key == Key.Down ? 1 : -1;
+                SearchResults.SelectedIndex = (SearchResults.SelectedIndex + step + SearchResults.Items.Count) % SearchResults.Items.Count;
+                SearchResults.ScrollIntoView(SearchResults.SelectedItem);
+                e.Handled = true;
+            }
+        }
+    }
+
+    private void OnSearchResultClick(object sender, MouseButtonEventArgs e)
+    {
+        if (e.OriginalSource is DependencyObject source &&
+            ItemsControl.ContainerFromElement(SearchResults, source) is ListBoxItem { Content: SearchEntry entry })
+        {
+            OpenSearchResult(entry);
+            e.Handled = true;
+        }
+    }
+
+    private void OpenSearchResult(SearchEntry entry)
+    {
+        Navigate(entry.PageKey);
+        Status.Text = $"{entry.Category} / {entry.Title}";
+        Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(() =>
+        {
+            var example = entry.Example;
+            if (!example.IsVisible) return;
+            example.Focus();
+
+            // Nested tabs can request scrolling during Loaded. Position the example after layout settles.
+            var ancestor = VisualTreeHelper.GetParent(example);
+            while (ancestor is not null && ancestor is not ScrollViewer)
+                ancestor = VisualTreeHelper.GetParent(ancestor);
+
+            if (ancestor is ScrollViewer scrollViewer)
+            {
+                var top = example.TranslatePoint(new Point(), scrollViewer).Y;
+                scrollViewer.ScrollToVerticalOffset(Math.Max(0, scrollViewer.VerticalOffset + top - 12));
+            }
+        }));
+    }
+
+    private void OnPageAction(object sender, RoutedEventArgs e)
+    {
+        if (e.OriginalSource is not Button { Tag: string tag } button) return;
+        if (_catalog.Any(page => page.Key == tag))
+        {
+            Navigate(tag);
+        }
+        else if (tag == "manual" || button.TemplatedParent is Example)
+        {
+            var url = tag == "manual" ? ManualUrl : ManualUrl + "#" + Uri.EscapeDataString(tag);
+            try
+            {
+                Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+            }
+            catch (Win32Exception)
+            {
+                Status.Text = "无法打开浏览器。可访问 robertcxc.github.io/SUI/ 查看使用手册。";
             }
             e.Handled = true;
         }
     }
 
-    private void OnPageAction(object sender, RoutedEventArgs e)
+    private sealed class SearchEntry(string pageKey, string category, Example example)
     {
-        if (e.OriginalSource is Button { Tag: string tag } && _catalog.Any(p => p.Key == tag)) Navigate(tag);
+        public string PageKey { get; } = pageKey;
+        public string Category { get; } = category;
+        public Example Example { get; } = example;
+        public string Title => Example.Title;
+        public string Text { get; } = $"{category} {example.Title} {example.SearchKeywords} {example.Description} {example.Hint}".Normalize(NormalizationForm.FormKC);
     }
 }

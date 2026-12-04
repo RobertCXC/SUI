@@ -2,9 +2,9 @@ name: Documentation
 
 on:
   push:
-    paths: ['doc/**', 'docs/**', 'scripts/Build-Docs.ps1', 'scripts/docs/**', '.github/workflows/docs.yml']
+    paths: ['doc/**', 'docs/**', 'scripts/Build-Docs.ps1', 'scripts/docs/**', 'samples/SUI.Gallery/Pages/*.xaml', '.github/workflows/docs.yml']
   pull_request:
-    paths: ['doc/**', 'docs/**', 'scripts/Build-Docs.ps1', 'scripts/docs/**', '.github/workflows/docs.yml']
+    paths: ['doc/**', 'docs/**', 'scripts/Build-Docs.ps1', 'scripts/docs/**', 'samples/SUI.Gallery/Pages/*.xaml', '.github/workflows/docs.yml']
   workflow_dispatch:
 
 permissions:

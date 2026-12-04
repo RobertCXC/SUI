@@ -2,15 +2,15 @@
 
 Gallery 用于展示控件的实际外观、状态与交互效果。使用说明和 API 参考统一放在仓库的 `doc/使用手册.md` 中。
 
-在仓库根目录运行：
+在仓库根目录按[手册中的构建命令](../../doc/使用手册.md#构建命令)使用固定 .NET SDK 10.0.302 构建 Debug 解决方案，再运行：
 
 ```powershell
-dotnet run --project .\samples\SUI.Gallery\SUI.Gallery.csproj -f net10.0-windows
+& .\samples\SUI.Gallery\bin\Debug\net10.0-windows\SUI.Gallery.exe
 ```
 
 ## 展示约定
 
-Gallery 与库同时面向 `net48`、`net8.0-windows`、`net10.0-windows`。运行时必须用 `-f` 选择目标；首页显示当前编译目标。`net48` 使用 Framework 4.8 / 4.8.1，现代目标使用对应的 Desktop Runtime。主要验收系统为 Windows 10 / 11。
+Gallery 与库同时面向 `net48`、`net8.0-windows`、`net10.0-windows`。运行时打开对应目标目录的 Debug EXE；首页显示当前编译目标。`net48` 使用 Framework 4.8 / 4.8.1，现代目标使用对应的 Desktop Runtime。主要验收系统为 Windows 10 / 11。
 
 - 使用真实库控件与主题资源，保持预览与实际实现一致。
 - `Examples/` 放置可操作的展示控件；页面使用 `Controls/Example` 组织标题、效果预览与操作提示。
@@ -21,13 +21,13 @@ Gallery 与库同时面向 `net48`、`net8.0-windows`、`net10.0-windows`。运�
 - 颜色来自 `SUI.Brush.*`。Gallery 自己的标题与留白在 `App.xaml` 中集中维护，不能修改库样式来迁就展示页。
 - `MainWindow` 管理分类目录、搜索和页面缓存；嵌套导航事件必须检查来源，避免触发外层路由。
 - 页面缓存保留输入、滚动与选择状态。后台计时和动画必须在页面不可见时停止。
-- `FileUpload` 与 `TimePicker` 是控件骨架，不以虚构预览暗示已完成的能力。
+- `FileUpload` 演示本地文件选择、过滤、拖放与移除；`TimePicker` 演示时间输入与弹出选择。
 
 ## 验收
 
-1. `dotnet build SUI.slnx`：0 错误、0 警告。
-2. 首页入口能打开对应分类；Ctrl+K 支持中英文搜索，Enter 跳转，Esc 清空；无结果时显示明确提示。
-3. 每组展示只包含运行效果与操作提示，不出现代码面板或源码复制入口；按钮试验台的文字、变体和禁用选项能即时改变预览。
+1. 用固定 SDK 构建 `SUI.slnx` Debug 的全部目标，再启动当前目标的 Gallery EXE。
+2. 首页入口打开对应分类；用 Ctrl+K 搜索中英文名称、样式键或多个词，按方向键、Enter 或点击结果直接滚动到示例。无结果时有提示，Esc 返回当前分类。
+3. 示例的「查看用法」打开对应在线章节。按钮试验台即时更新预览。下拉面板按钮用 Space 打开后应进入表单，用 Esc 收起后焦点应返回触发器。
 4. 输入页校验无效名称、修正并保存；检查下拉键盘操作、复选与单选摘要、多选列表和滚动条。
 5. 数据页检查 200 行数据、搜索、空结果、树筛选、表头排序、多选、Ctrl+C、横竖分隔线与失焦后的选中效果。
 6. 反馈页检查徽标的五种语义颜色、胶囊与圆角矩形、禁用态、自定义内容，并切换下拉选项验证文字和颜色同步更新；胶囊两端为半圆、上下平直。继续检查卡片换行、标签切换、菜单与子菜单、右键菜单、ToolTip、任务开始 / 暂停 / 完成 / 重置；运行中离开再返回应保持暂停。

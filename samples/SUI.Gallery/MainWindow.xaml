@@ -67,22 +67,22 @@
                 </StackPanel>
                 <TextBlock
                     Grid.Column="1"
-                    Text="设计细节，亲手体验。"
+                    Text="WPF 控件与样式示例"
                     VerticalAlignment="Center"
                     Style="{StaticResource Gallery.Muted}" />
                 <StackPanel
                     Grid.Column="2"
                     VerticalAlignment="Center">
                     <TextBlock
-                        Text="查找控件 / Ctrl+K"
+                        Text="搜索示例 / Ctrl+K"
                         Style="{StaticResource Gallery.Label}"
                         Margin="0,0,0,4" />
                     <TextBox
                         x:Name="Search"
-                        sui:TextBoxAssist.PlaceholderText="搜索控件、样式或关键词..."
+                        sui:TextBoxAssist.PlaceholderText="例如：SUIDialog、紧凑表格"
                         TextChanged="OnSearchChanged"
-                        AutomationProperties.Name="查找控件"
-                        ToolTip="支持中文、控件名称和样式名称，如 Button、开关、DataGrid" />
+                        AutomationProperties.Name="搜索示例"
+                        ToolTip="支持控件名、样式键或多个关键词。按 Enter 打开，Esc 清空。" />
                 </StackPanel>
             </Grid>
         </Border>
@@ -119,20 +119,35 @@
                     x:Name="PageHost"
                     Focusable="False"
                     Button.Click="OnPageAction" />
-                <Border
-                    x:Name="SearchEmpty"
+                <Grid
+                    x:Name="SearchPanel"
                     Visibility="Collapsed"
                     Background="{StaticResource SUI.Brush.Background}"
-                    Padding="32">
-                    <StackPanel>
-                        <TextBlock
-                            Text="没有找到匹配的控件"
-                            Style="{StaticResource Gallery.SectionTitle}" />
-                        <TextBlock
-                            Text="试试 Button、输入、导航或主题；清空搜索可返回全部分类。"
-                            Style="{StaticResource Gallery.Muted}" />
-                    </StackPanel>
-                </Border>
+                    Margin="32,28,32,24">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="搜索结果" Style="{StaticResource Gallery.SectionTitle}" />
+                    <TextBlock x:Name="SearchSummary" Grid.Row="1"
+                               Style="{StaticResource Gallery.SectionDesc}"
+                               AutomationProperties.LiveSetting="Polite" />
+                    <ListBox x:Name="SearchResults" Grid.Row="2"
+                             AutomationProperties.Name="匹配的示例"
+                             VerticalAlignment="Top"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             PreviewMouseLeftButtonUp="OnSearchResultClick">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="8,6">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Category}" Style="{StaticResource Gallery.Muted}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
             </Grid>
         </nav:SUINavigationView>
         <Border

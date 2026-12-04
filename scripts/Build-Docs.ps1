@@ -80,10 +80,20 @@ foreach ($match in [regex]::Matches($result, '\sid="([^"]+)"')) {
     if ($ids.ContainsKey($id)) { throw "HTML 包含重复 id：$id" }
     $ids[$id] = $true
 }
+$galleryPages = Join-Path $repo 'samples/SUI.Gallery/Pages'
+foreach ($page in Get-ChildItem -LiteralPath $galleryPages -Filter '*.xaml' -File) {
+    foreach ($match in [regex]::Matches([IO.File]::ReadAllText($page.FullName), '\bManualSection="([^"]+)"')) {
+        $anchor = [Net.WebUtility]::HtmlDecode($match.Groups[1].Value)
+        if (!$headings.Exists({ param($heading) $heading.Id -ceq $anchor })) {
+            throw "Gallery 用法链接缺少对应章节：$($page.Name) → $anchor"
+        }
+    }
+}
 foreach ($match in [regex]::Matches($result, '(?:href|src)="([^"]+)"')) {
     $value = [Net.WebUtility]::HtmlDecode($match.Groups[1].Value)
     if ($value.StartsWith('#')) {
-        if (!$ids.ContainsKey($value.Substring(1))) { throw "章节链接不存在：$value" }
+        $anchor = [Uri]::UnescapeDataString($value.Substring(1))
+        if (!$ids.ContainsKey($anchor)) { throw "章节链接不存在：$value" }
     } elseif ($value -notmatch '^[a-z]+:') {
         $path = Join-Path (Split-Path $outputPath -Parent) $value
         if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "本地资源不存在：$value" }

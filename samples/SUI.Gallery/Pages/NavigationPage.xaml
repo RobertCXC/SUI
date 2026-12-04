@@ -20,18 +20,21 @@
                 Text="体验紧凑侧栏与横向图文两种布局，帮助和设置等入口可以固定在侧栏底部。"
                 Style="{StaticResource Gallery.PageSubtitle}" />
             <g:Example
+                ManualSection="固定在底部的导航入口" SearchKeywords="SUINavigationView SUINavigationItem Footer 底部导航"
                 Title="紧凑导航与底部入口"
                 Description="上方菜单可独立滚动，帮助和设置固定靠下。点击任意一组入口，右侧内容随之切换。"
                 Hint="两组菜单共用一个选中状态；Tab 可在分组间移动，方向键切换组内入口。">
                 <demo:CompactNavigation />
             </g:Example>
             <g:Example
+                ManualSection="横向二级导航horizontal-模式" SearchKeywords="SUINavigationView SUINavigationItem PaneLayout Horizontal 二级导航"
                 Title="横向图文与入口状态"
                 Description="上方和底部入口共用横向图文布局。试试开关，隐藏底部帮助或启用底部设置。"
                 Hint="禁用入口不能通过点击选中；示例会在当前入口被隐藏或禁用时回到总览。">
                 <demo:CustomNavigation />
             </g:Example>
             <g:Example
+                ManualSection="listbox" SearchKeywords="二级导航"
                 Title="独立二级导航列表（SUI.ListBox.Navigation）"
                 Description="无需 SUINavigationView 壳时，可直接给 ListBox 指定 SUI.ListBox.Navigation 样式获得无外框、带左侧 3px Accent 选中条的分类菜单。"
                 Hint="适合设置页或局部面板内部的二级分类列表，可自由组合图标与 SUIBadge。">

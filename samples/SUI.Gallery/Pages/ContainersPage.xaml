@@ -19,7 +19,8 @@
             <TextBlock
                 Text="组织内容，也传达状态。用卡片承载摘要，用标签页建立层次，用及时反馈串联操作。"
                 Style="{StaticResource Gallery.PageSubtitle}" />
-            <g:Example Title="状态徽标 Badge" Description="按参考图展示浅色胶囊：两端半圆，上下平直；支持语义颜色、圆角矩形及 ContentStringFormat 格式化。" Hint="切换下拉选项检查状态绑定更新。">
+            <g:Example ManualSection="suibadge-状态徽标" SearchKeywords="SUIBadge SUI.Badge.Compact 徽章"
+                Title="状态徽标 Badge" Description="按参考图展示浅色胶囊：两端半圆，上下平直；支持语义颜色、圆角矩形及 ContentStringFormat 格式化。" Hint="切换下拉选项检查状态绑定更新。">
                 <StackPanel>
                     <WrapPanel>
                         <sui:SUIBadge Content="已连接" Variant="Success" Margin="0,0,12,12" />
@@ -48,11 +49,12 @@
                     </StackPanel>
                 </StackPanel>
             </g:Example>
-            <g:Example Title="内嵌提示条 InfoBar 与轻提示 Toast" Description="用于保存结果、参数校验失败或环境变量覆盖告警；Toast 支持自动消失与手动关闭。" Hint="点击下方轻提示按钮可在页面右下角弹出 SUIToastHost 通知。">
+            <g:Example ManualSection="suiinfobar-与-suitoasthost-提示控件" SearchKeywords="SUIInfoBar SUI.InfoBar.Compact"
+                Title="内嵌提示条 InfoBar 与轻提示 Toast" Description="用于保存结果、参数校验失败或环境变量覆盖告警；Toast 支持自动消失与手动关闭。" Hint="点击下方轻提示按钮可在页面右下角弹出 SUIToastHost 通知。">
                 <StackPanel>
                     <sui:SUIInfoBar x:Name="InteractiveInfoBar" Title="提示" Message="已启用自动保存，修改会同步到本地配置。" Severity="Info" Margin="0,0,0,8">
                         <sui:SUIInfoBar.ActionContent>
-                            <Button Content="查看详情" />
+                            <Button Content="查看详情" Click="OnInfoBarDetails" />
                         </sui:SUIInfoBar.ActionContent>
                     </sui:SUIInfoBar>
                     <sui:SUIInfoBar Title="保存成功" Message="所有配置项已更新。" Severity="Success" IsClosable="False" Margin="0,0,0,8" />
@@ -64,7 +66,7 @@
                                     IsClosable="False"
                                     Margin="0,0,0,12">
                         <sui:SUIInfoBar.ActionContent>
-                            <Button Content="临时切换并重解" Style="{StaticResource SUI.Button.Primary.Compact}" />
+                            <Button Content="临时切换并重解" Style="{StaticResource SUI.Button.Primary.Compact}" Click="OnCompactInfoBarAction" />
                         </sui:SUIInfoBar.ActionContent>
                     </sui:SUIInfoBar>
                     <WrapPanel>
@@ -73,14 +75,23 @@
                         <Button Content="告警 Toast" Tag="Warning" Click="OnShowToast" Margin="0,0,8,8" />
                         <Button Content="错误 Toast" Tag="Error" Click="OnShowToast" Margin="0,0,8,8" />
                         <Button Content="普通 Toast" Tag="Info" Click="OnShowToast" Margin="0,0,8,8" />
-                        <Button Content="确认弹窗" Click="OnOpenConfirmDialog" Margin="0,0,8,8" />
-                        <Button Content="危险确认弹窗" Style="{StaticResource SUI.Button.Danger}" Click="OnOpenDangerDialog" Margin="0,0,8,8" />
-                        <Button Content="单行输入弹窗 (Prompt)" Click="OnOpenPromptDialog" Margin="0,0,8,8" />
-                        <Button Content="表单校验弹窗（可缩放）" Style="{StaticResource SUI.Button.Primary}" Click="OnOpenFormDialog" Margin="0,0,0,8" />
                     </WrapPanel>
                 </StackPanel>
             </g:Example>
+            <g:Example Title="对话框（SUIDialog）"
+                       Description="比较普通确认、危险确认、单行输入与可缩放的表单对话框。"
+                       Hint="在表单中提交空名称或 default 可触发校验；输入其他名称后可完成演示。"
+                       SearchKeywords="Dialog Prompt Confirm CanResize MessageBox 模态弹窗"
+                       ManualSection="suidialog-对话框">
+                <WrapPanel>
+                    <Button Content="确认弹窗" Click="OnOpenConfirmDialog" Margin="0,0,8,8" />
+                    <Button Content="危险确认弹窗" Style="{StaticResource SUI.Button.Danger}" Click="OnOpenDangerDialog" Margin="0,0,8,8" />
+                    <Button Content="单行输入弹窗" Click="OnOpenPromptDialog" Margin="0,0,8,8" />
+                    <Button Content="表单校验弹窗（可缩放）" Style="{StaticResource SUI.Button.Primary}" Click="OnOpenFormDialog" Margin="0,0,0,8" />
+                </WrapPanel>
+            </g:Example>
             <g:Example
+                ManualSection="suistepper-流程步骤条" SearchKeywords="Stepper 向导"
                 Title="流程步骤条（SUIStepper）"
                 Description="支持步骤序号或图标、标题、副标题，清晰区分 Completed / Active / Pending / Error 四态，支持横向/纵向布局与点击已完成步骤回看。"
                 Hint="点击「上一步 / 下一步 / 切换异常态」观察状态流转；开启回看后可直接点击已完成的步骤序号回跳。">
@@ -122,6 +133,7 @@
                 </StackPanel>
             </g:Example>
             <g:Example
+                ManualSection="groupboxexpander-与卡片容器" SearchKeywords="手风琴"
                 Title="可折叠分组（Expander）"
                 Description="Expander 默认渲染为 SUI 圆角卡片与 Fluent 展开箭头；也可通过 SUI.Expander.Plain 嵌入已有卡片容器内，避免双重边框。"
                 Hint="点击标题栏或使用键盘 Space / Enter 展开收起次要高级参数。">
@@ -153,12 +165,14 @@
                 </StackPanel>
             </g:Example>
             <g:Example
+                ManualSection="suicard-卡片控件" SearchKeywords="SUICard 静态卡片"
                 Title="信息卡片"
                 Description="图标、标题与描述组成清晰的信息摘要，适应不同宽度的内容区域。"
                 Hint="查看双列卡片与长描述卡片，比较不同内容的展示效果。">
                 <demo:InformationCards />
             </g:Example>
             <g:Example
+                ManualSection="suicard-卡片控件" SearchKeywords="ActionContent"
                 Title="交互式卡片与扩展插槽（SUICard）"
                 Description="支持 IsInteractive / Command / Click 交互状态、IconGlyph 字形图标、标题自动换行、BadgeContent 状态徽标与 ActionContent 操作插槽。"
                 Hint="点击卡片触发 Click 事件；点击右侧操作按钮不会误触发卡片点击；Tab 聚焦后可用 Enter / Space 触发。">
@@ -203,6 +217,7 @@
                 </UniformGrid>
             </g:Example>
             <g:Example
+                ManualSection="groupboxexpander-与卡片容器" SearchKeywords="分组框"
                 Title="分组容器（GroupBox 与 SUI.Border.Card）"
                 Description="GroupBox 默认渲染为带标题栏的圆角卡片容器，适合组织多字段表单；轻量场景可直接使用 SUI.Border.Card。"
                 Hint="当 GroupBox.Header 为空时标题栏自动折叠。">
@@ -245,6 +260,7 @@
                 </Grid>
             </g:Example>
             <g:Example
+                ManualSection="suisettingscard-设置卡片" SearchKeywords="设置页"
                 Title="设置卡片、分组标题与分隔线"
                 Description="SUISettingsCard 统一左标题/副标题、右操作控件布局；配合 SUI.Text.SectionHeader 与 SUI.Separator 快速组织设置页。"
                 Hint="当未设置 Description 或 IconGlyph 时对应区域会自动折叠。">
@@ -272,12 +288,14 @@
                 </StackPanel>
             </g:Example>
             <g:Example
+                ManualSection="tabcontrol" SearchKeywords="TabControl 标签页 选项卡"
                 Title="分组内容"
                 Description="用标签页组织同级信息，点击切换；禁用标签不会接收输入。"
                 Hint="选中标签以强调色下划线标识。Tab 与方向键可用于键盘操作。">
                 <demo:ContentTabs />
             </g:Example>
             <g:Example
+                ManualSection="tabcontrol" SearchKeywords="SUI.TabControl IsHeaderScrollable"
                 Title="可关闭文档页与横向滚动溢出（TabControlAssist）"
                 Description="通过 sui:TabControlAssist.IsClosable 开启关闭按钮（支持中键和 Ctrl+F4），通过 IsHeaderScrollable 在多标签溢出时提供左右滚动与全部标签下拉菜单。"
                 Hint="点击「新建标签页」增加标签观察溢出控制；首页标签已设置 IsClosable=False 保持常驻。">
@@ -315,6 +333,7 @@
                 </StackPanel>
             </g:Example>
             <g:Example
+                ManualSection="tabcontrol" SearchKeywords="TabItem ContentTabItem 布局"
                 Title="Tab 页面默认填充"
                 Description="真实 WPF 示例：星号行表格占据剩余空间，底部操作栏保持在内容区底部。TabItem 无需显式 Stretch。"
                 Hint="切换普通 Grid、简单文本和显式居中页；缩放窗口，检查标题图标、焦点、禁用态与底部指示线。示例容器高度只用于在滚动展示页中提供有限布局空间。">
@@ -356,12 +375,14 @@
                 </TabControl>
             </g:Example>
             <g:Example
+                ManualSection="menucontextmenumenuitemseparator" SearchKeywords="Menu ContextMenu MenuItem ToolTip 菜单 右键菜单"
                 Title="命令、上下文与提示"
                 Description="展开菜单或右键按钮，尝试子菜单、选中项与禁用项。悬停按钮查看两种 ToolTip。"
                 Hint="焦点位于本页时，也可使用 Ctrl+N / Ctrl+S 体验新建和保存的操作反馈。">
                 <demo:MenusAndTooltips />
             </g:Example>
             <g:Example
+                ManualSection="progressbar" SearchKeywords="ProgressBar SUI.ProgressBar.Medium 进度条"
                 Title="任务进度"
                 Description="启动模拟任务，体验确定进度、暂停与完成。没有可计算的进度时，使用不确定状态。"
                 Hint="模拟任务只更新本页状态；切换页面会暂停计时，隐藏后的不确定进度条停止动画。">

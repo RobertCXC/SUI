@@ -135,22 +135,28 @@ public class SUIDropDownButton : ContentControl
     {
         base.OnApplyTemplate();
 
+        if (_toggleButton is not null)
+            _toggleButton.PreviewKeyDown -= OnDropDownPreviewKeyDown;
+
         if (_popup is not null)
         {
             _popup.Opened -= OnPopupOpened;
             _popup.Closed -= OnPopupClosed;
-            _popup.PreviewKeyDown -= OnPopupPreviewKeyDown;
+            _popup.PreviewKeyDown -= OnDropDownPreviewKeyDown;
             _popup.CustomPopupPlacementCallback = null;
         }
 
         _toggleButton = GetTemplateChild(ToggleButtonPartName) as ToggleButton;
         _popup = GetTemplateChild(PopupPartName) as Popup;
 
+        if (_toggleButton is not null)
+            _toggleButton.PreviewKeyDown += OnDropDownPreviewKeyDown;
+
         if (_popup is not null)
         {
             _popup.Opened += OnPopupOpened;
             _popup.Closed += OnPopupClosed;
-            _popup.PreviewKeyDown += OnPopupPreviewKeyDown;
+            _popup.PreviewKeyDown += OnDropDownPreviewKeyDown;
             _popup.CustomPopupPlacementCallback = PlacePopup;
         }
     }
@@ -170,16 +176,22 @@ public class SUIDropDownButton : ContentControl
         ];
     }
 
-    private void OnPopupOpened(object? sender, EventArgs e) => DropDownOpened?.Invoke(this, EventArgs.Empty);
+    private void OnPopupOpened(object? sender, EventArgs e)
+    {
+        if (_toggleButton?.IsKeyboardFocusWithin == true && _popup?.Child is FrameworkElement content)
+            content.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+
+        DropDownOpened?.Invoke(this, EventArgs.Empty);
+    }
 
     private void OnPopupClosed(object? sender, EventArgs e) => DropDownClosed?.Invoke(this, EventArgs.Empty);
 
-    private void OnPopupPreviewKeyDown(object sender, KeyEventArgs e)
+    private void OnDropDownPreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key != Key.Escape)
+        if (e.Key != Key.Escape || !IsDropDownOpen)
             return;
 
-        IsDropDownOpen = false;
+        SetCurrentValue(IsDropDownOpenProperty, false);
         e.Handled = true;
         _toggleButton?.Focus();
     }

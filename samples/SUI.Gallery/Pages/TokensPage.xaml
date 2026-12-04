@@ -19,18 +19,21 @@
                 Text="Colors.xaml 管理颜色，Metrics.xaml 管理字体与尺寸。在这里查看界面使用的色彩与尺寸。"
                 Style="{StaticResource Gallery.PageSubtitle}" />
             <g:Example
+                ManualSection="主题令牌" SearchKeywords="Colors SUI.Brush 颜色 主题 画刷"
                 Title="语义色板"
                 Description="查看主要操作、背景、文字与状态的色彩搭配。"
                 Hint="色板与所有控件使用相同的主题颜色。">
                 <demo:ThemePalette />
             </g:Example>
             <g:Example
+                ManualSection="主题令牌" SearchKeywords="SUI.Font 字号 排版"
                 Title="字体层次"
                 Description="用字重与字号建立阅读顺序。正文保持舒适，辅助信息保持清晰。"
                 Hint="比较标题、正文、辅助说明与数字信息的阅读效果。">
                 <demo:Typography />
             </g:Example>
             <g:Example
+                ManualSection="主题令牌" SearchKeywords="Metrics SUI.Radius SUI.Space 令牌 圆角 间距"
                 Title="形状与节奏"
                 Description="4 px 基础间距、轻量边框与两级圆角，构成界面中稳定的秩序。"
                 Hint="控件默认高度为 32 px。Gallery 展示区的留白服务于阅读，不改变组件本身的尺寸。">

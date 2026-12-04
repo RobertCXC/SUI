@@ -10,10 +10,13 @@ public class Example : ContentControl
     public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(nameof(Title), typeof(string), typeof(Example));
     public static readonly DependencyProperty DescriptionProperty = DependencyProperty.Register(nameof(Description), typeof(string), typeof(Example));
     public static readonly DependencyProperty HintProperty = DependencyProperty.Register(nameof(Hint), typeof(string), typeof(Example));
+    public static readonly DependencyProperty ManualSectionProperty = DependencyProperty.Register(nameof(ManualSection), typeof(string), typeof(Example));
 
     public string Title { get => (string)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
     public string Description { get => (string)GetValue(DescriptionProperty); set => SetValue(DescriptionProperty, value); }
     public string Hint { get => (string)GetValue(HintProperty); set => SetValue(HintProperty, value); }
+    public string ManualSection { get => (string)GetValue(ManualSectionProperty); set => SetValue(ManualSectionProperty, value); }
+    public string SearchKeywords { get; set; } = string.Empty;
 
     protected override AutomationPeer OnCreateAutomationPeer() => new ExampleAutomationPeer(this);
 }

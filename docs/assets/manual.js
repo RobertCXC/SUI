@@ -123,6 +123,7 @@
   const summary = $('#search-summary');
   let selectedIndex = 0;
   let returnFocus;
+  let selectedHeading;
   const searchEntries = [];
   $$('.doc-section').forEach(section => {
     const chapter = titleOf($('h2', section));
@@ -135,7 +136,7 @@
       }
       const title = titleOf(heading);
       const text = parts.join(' ').replace(/\s+/g, ' ').trim();
-      searchEntries.push({ id: heading.id, title, chapter, text, titleKey: normalize(title), key: normalize(`${chapter} ${title} ${text}`) });
+      searchEntries.push({ id: heading.id, title, chapter, text, titleKey: normalize(title), bodyKey: normalize(text), chapterKey: normalize(chapter) });
     });
   });
 
@@ -157,12 +158,19 @@
     links.forEach((link, i) => link.classList.toggle('is-selected', i === selectedIndex));
     if (scroll) links[selectedIndex].scrollIntoView({ block: 'nearest' });
   }
+  function rankSearch(entry, query, terms) {
+    const { titleKey, bodyKey, chapterKey } = entry;
+    if (!terms.every(term => titleKey.includes(term) || bodyKey.includes(term) || chapterKey.includes(term))) return 0;
+    const titleHits = terms.filter(term => titleKey.includes(term)).length;
+    const bodyHits = terms.filter(term => bodyKey.includes(term)).length;
+    return 1 + titleHits * 8 + bodyHits * 2 + (titleKey.includes(query) ? 16 : 0);
+  }
   function renderSearch() {
     const query = normalize(input.value).slice(0, 200);
-    const terms = query.split(' ').filter(Boolean);
-    const matches = terms.length ? searchEntries.filter(entry => terms.every(term => entry.key.includes(term)))
-      .sort((a, b) => Number(b.titleKey.includes(query)) - Number(a.titleKey.includes(query))) :
-      searchEntries.filter(entry => ['快速开始', 'suicard-卡片控件', 'suinavigationview-导航控件', '主题令牌', '常见问题'].includes(entry.id));
+    const terms = [...new Set(query.split(' ').filter(Boolean))];
+    const matches = terms.length ? searchEntries.map(entry => ({ entry, score: rankSearch(entry, query, terms) }))
+      .filter(hit => hit.score > 0).sort((a, b) => b.score - a.score).map(hit => hit.entry) :
+      searchEntries.filter(entry => ['快速开始', '按任务找控件', '按版本选择功能', '4-运行控件示例', '常见问题'].includes(entry.id));
     summary.textContent = terms.length ? (matches.length ? `找到 ${matches.length} 个结果${matches.length > 40 ? '，显示前 40 个；可增加关键词缩小范围' : ''}` : '没有找到匹配内容') : '从常用章节开始，或搜索全部正文与代码';
     results.replaceChildren();
     matches.slice(0, 40).forEach(entry => {
@@ -174,20 +182,17 @@
       const title = document.createElement('strong');
       markText(title, entry.title, terms);
       const snippet = document.createElement('p');
-      const hitIndex = terms.length ? normalize(entry.text).indexOf(terms[0]) : 0;
+      const firstBodyTerm = terms.find(term => entry.bodyKey.includes(term));
+      const hitIndex = firstBodyTerm ? entry.bodyKey.indexOf(firstBodyTerm) : 0;
       const start = Math.max(0, hitIndex - 30);
       const excerpt = (start > 0 ? '…' : '') + entry.text.slice(start, start + 130) + (entry.text.length > start + 130 ? '…' : '');
       markText(snippet, excerpt, terms);
       link.append(chapter, title, snippet);
-      link.addEventListener('click', () => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        selectedHeading = document.getElementById(entry.id);
         dialog.close();
         closeMenu();
-        requestAnimationFrame(() => {
-          const heading = document.getElementById(entry.id);
-          heading.setAttribute('tabindex', '-1');
-          heading.focus({ preventScroll: true });
-          heading.scrollIntoView({ block: 'start' });
-        });
       });
       results.append(link);
     });
@@ -215,7 +220,11 @@
   input.addEventListener('input', renderSearch);
   input.addEventListener('keydown', event => {
     if (event.isComposing) return;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      dialog.close();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       selectResult(selectedIndex + (event.key === 'ArrowDown' ? 1 : -1), true);
     } else if (event.key === 'Enter') {
@@ -228,7 +237,16 @@
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => { returnFocus?.focus({ preventScroll: true }); });
+  dialog.addEventListener('close', () => {
+    if (selectedHeading) {
+      selectedHeading.setAttribute('tabindex', '-1');
+      selectedHeading.focus({ preventScroll: true });
+      selectedHeading.scrollIntoView({ block: 'start' });
+      selectedHeading = undefined;
+    } else {
+      returnFocus?.focus({ preventScroll: true });
+    }
+  });
   document.addEventListener('keydown', event => {
     if (event.isComposing) return;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {

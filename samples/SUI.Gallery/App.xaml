@@ -169,6 +169,8 @@
             </Style>
             <Style
                 TargetType="gallery:Example">
+                <Setter Property="Focusable" Value="True" />
+                <Setter Property="IsTabStop" Value="False" />
                 <Setter
                     Property="AutomationProperties.Name"
                     Value="{Binding Title, RelativeSource={RelativeSource Self}}" />
@@ -184,9 +186,17 @@
                         <ControlTemplate
                             TargetType="gallery:Example">
                             <StackPanel>
-                                <TextBlock
-                                    Text="{TemplateBinding Title}"
-                                    Style="{StaticResource Gallery.SectionTitle}" />
+                                <DockPanel LastChildFill="True">
+                                    <Button x:Name="ManualLink"
+                                            DockPanel.Dock="Right"
+                                            Margin="12,0,0,0"
+                                            VerticalAlignment="Top"
+                                            Content="查看用法 ↗"
+                                            AutomationProperties.Name="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, StringFormat='查看{0}的使用手册'}"
+                                            Tag="{TemplateBinding ManualSection}"
+                                            Style="{StaticResource SUI.Button.Ghost.Compact}" />
+                                    <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource Gallery.SectionTitle}" />
+                                </DockPanel>
                                 <TextBlock
                                     Text="{TemplateBinding Description}"
                                     Style="{StaticResource Gallery.SectionDesc}" />
@@ -204,6 +214,11 @@
                                     Style="{StaticResource Gallery.Muted}"
                                     Margin="2,8,0,0" />
                             </StackPanel>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="ManualSection" Value="{x:Null}">
+                                    <Setter TargetName="ManualLink" Property="Visibility" Value="Collapsed" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>

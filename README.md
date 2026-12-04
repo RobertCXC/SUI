@@ -57,7 +57,7 @@ SUI 的体验重点是**界面好看、动画流畅**。通过排版、留白、
 
 推荐通过 [NuGet 包 SUI](https://www.nuget.org/packages/SUI) 接入现有 WPF 应用。需要修改库源码或联调时，也可以使用本地项目引用。
 
-SUI 面向 Windows 上的 WPF 应用，项目目标框架为 `net48`、`net8.0-windows`、`net10.0-windows`。当前仓库示例通过 `ProjectReference` 引用 SUI。主要面向 Windows 10 / 11；一个 NuGet 包包含三个目标的 DLL，自动匹配 Framework 4.8 / 4.8.1、.NET 8 / 9、.NET 10。此能力需使用包含本次改动的新版本，旧包不会自动获得支持。运行用户无需安装 SDK；运行 Gallery 时可用 `-f net48` 或 `-f net8.0-windows` 切换目标。
+SUI 面向 Windows 10 / 11 上的 WPF 应用。一个 NuGet 包包含 `net48`、`net8.0-windows`、`net10.0-windows` 三个目标的 DLL，分别供 Framework 4.8 / 4.8.1、.NET 8 / 9 和 .NET 10 使用。仓库中的 Gallery 通过 `ProjectReference` 引用 SUI；运行时打开对应目标目录的 EXE 即可。
 
 ### 1. 通过 NuGet 安装
 
@@ -70,7 +70,7 @@ dotnet add package SUI
 需要固定版本时，可指定已发布版本，例如：
 
 ```powershell
-dotnet add package SUI --version 0.1.1
+dotnet add package SUI --version 0.1.3
 ```
 
 NuGet 会通过 `PackageReference` 管理包内的 `SUI.dll` 引用。安装后继续合并样式、添加 XAML 命名空间即可。
@@ -125,10 +125,10 @@ NuGet 会通过 `PackageReference` 管理包内的 `SUI.dll` 引用。安装后�
 
 默认是两端半圆、上下平直的浅色胶囊；支持 Neutral、Success、Warning、Danger、Info 五种语义颜色。连接状态由宿主绑定，控件不负责连接设备。完整属性和限制见使用手册的“SUIBadge 状态徽标”章节。
 
-想先查看完整控件效果，可以在仓库根目录运行示例程序：
+想试用控件，可以下载 [Gallery ZIP](https://github.com/RobertCXC/SUI/releases/latest)。也可以按下方命令完成 Debug 构建，再从仓库根目录运行：
 
 ```powershell
-dotnet run --project .\samples\SUI.Gallery\SUI.Gallery.csproj -f net10.0-windows
+& .\samples\SUI.Gallery\bin\Debug\net10.0-windows\SUI.Gallery.exe
 ```
 
 <div align="center">
@@ -203,12 +203,19 @@ SUI/
 构建全部目标框架：
 
 ```powershell
-dotnet build SUI.slnx -c Release
+$suiMsbuild = 'C:\Program Files\dotnet\sdk\10.0.302\MSBuild.exe'
+if (-not (Test-Path -LiteralPath $suiMsbuild -PathType Leaf)) {
+    throw '找不到 .NET SDK 10.0.302 的 MSBuild.exe'
+}
+& $suiMsbuild .\SUI.slnx /restore /t:Build /p:Configuration=Debug
+if ($LASTEXITCODE -ne 0) {
+    throw "SUI Debug 构建失败，退出码 $LASTEXITCODE"
+}
 ```
 
 ## 📍 项目状态
 
-SUI 目前处于持续迭代阶段。`SUIBadge`、`SUICard`、`SUINavigationView`、`SUISettingsCard`、`SUIInfoBar`、`SUIToastHost`、`SUIDialog`、`SUINumberBox`、`TimePicker`、`FileUpload` 以及 `TabControlAssist`、`TextBoxAssist`、`GroupBox`、`DatePicker` / `Calendar` 等已在 `0.1.1` 提供；`SUIStepper`、`SUIDateTimePicker`、`Expander`、`SUI.DataGrid.Compact` 与紧凑工作台变体均已在当前主干源码中提供。
+接入前可查阅[版本能力对照](https://robertcxc.github.io/SUI/#按版本选择功能)和 [发布说明](https://github.com/RobertCXC/SUI/releases)。
 
 ## ⚖️ 许可证
 

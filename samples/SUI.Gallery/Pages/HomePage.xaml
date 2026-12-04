@@ -10,20 +10,17 @@
         <StackPanel
             Style="{StaticResource Gallery.Page}">
             <TextBlock
-                Text="THE SUI COLLECTION / 控件体验馆"
-                Style="{StaticResource Gallery.Eyebrow}" />
-            <TextBlock
-                Text="从一个好用的控件，&#xA;开始一个好看的应用。"
+                Text="WPF 控件体验馆"
                 FontSize="36"
                 FontWeight="SemiBold"
                 LineHeight="48" />
             <TextBlock
-                Text="原生 WPF 的熟悉手感，统一而克制的视觉语言。&#xA;在这里查看真实效果，亲手体验控件的每一种状态。"
+                Text="按分类试用控件，或按 Ctrl+K 用控件名、样式键直接找到示例。"
                 Style="{StaticResource Gallery.PageSubtitle}" />
             <WrapPanel
                 Margin="0,0,0,28">
                 <Button
-                    Content="开始探索 →"
+                    Content="试用按钮"
                     Tag="buttons"
                     Style="{StaticResource SUI.Button.Primary}"
                     Margin="0,0,12,8" />
@@ -31,21 +28,17 @@
                     Content="查看设计基础"
                     Tag="tokens"
                     Margin="0,0,12,8" />
-                <TextBlock
-                    Text="原生手感 · 统一视觉 · 即时反馈"
-                    Style="{StaticResource Gallery.Muted}"
-                    VerticalAlignment="Center"
-                    Margin="0,0,0,8" />
+                <Button
+                    Content="在线使用手册 ↗"
+                    Tag="manual"
+                    Margin="0,0,12,8" />
             </WrapPanel>
             <TextBlock
                 x:Name="RuntimeInfo"
                 Style="{StaticResource Gallery.SectionDesc}" />
             <TextBlock
-                Text="找到适合你的组件"
+                Text="按分类浏览"
                 Style="{StaticResource Gallery.SectionTitle}" />
-            <TextBlock
-                Text="按使用场景探索。每个分类都能直接操作，感受控件的外观、状态与反馈。"
-                Style="{StaticResource Gallery.SectionDesc}" />
             <UniformGrid
                 Columns="2"
                 Margin="0,0,-12,16">
@@ -53,9 +46,6 @@
                     Tag="buttons"
                     Style="{StaticResource Gallery.Tile}">
                     <StackPanel>
-                        <TextBlock
-                            Text="01 / ACTION"
-                            Style="{StaticResource Gallery.Eyebrow}" />
                         <TextBlock
                             Text="按钮与命令 →"
                             Style="{StaticResource Gallery.SectionTitle}" />
@@ -69,9 +59,6 @@
                     Style="{StaticResource Gallery.Tile}">
                     <StackPanel>
                         <TextBlock
-                            Text="02 / INPUT"
-                            Style="{StaticResource Gallery.Eyebrow}" />
-                        <TextBlock
                             Text="输入与选择 →"
                             Style="{StaticResource Gallery.SectionTitle}" />
                         <TextBlock
@@ -83,9 +70,6 @@
                     Tag="data"
                     Style="{StaticResource Gallery.Tile}">
                     <StackPanel>
-                        <TextBlock
-                            Text="03 / DATA"
-                            Style="{StaticResource Gallery.Eyebrow}" />
                         <TextBlock
                             Text="数据与布局 →"
                             Style="{StaticResource Gallery.SectionTitle}" />
@@ -99,9 +83,6 @@
                     Style="{StaticResource Gallery.Tile}">
                     <StackPanel>
                         <TextBlock
-                            Text="04 / FEEDBACK"
-                            Style="{StaticResource Gallery.Eyebrow}" />
-                        <TextBlock
                             Text="容器与反馈 →"
                             Style="{StaticResource Gallery.SectionTitle}" />
                         <TextBlock
@@ -113,9 +94,6 @@
                     Tag="navigation"
                     Style="{StaticResource Gallery.Tile}">
                     <StackPanel>
-                        <TextBlock
-                            Text="05 / NAVIGATION"
-                            Style="{StaticResource Gallery.Eyebrow}" />
                         <TextBlock
                             Text="应用导航 →"
                             Style="{StaticResource Gallery.SectionTitle}" />
@@ -129,9 +107,6 @@
                     Style="{StaticResource Gallery.Tile}">
                     <StackPanel>
                         <TextBlock
-                            Text="06 / FOUNDATION"
-                            Style="{StaticResource Gallery.Eyebrow}" />
-                        <TextBlock
                             Text="设计基础 →"
                             Style="{StaticResource Gallery.SectionTitle}" />
                         <TextBlock
@@ -141,23 +116,11 @@
                 </Button>
             </UniformGrid>
             <g:Example
-                Title="卡片预览"
+                Title="卡片预览" ManualSection="suicard-卡片控件"
                 Description="图标、标题和描述组合成简洁的信息卡片，适合展示工作空间或项目摘要。"
                 Hint="继续探索各个分类，体验更多控件与组合效果。">
                 <demo:GettingStarted />
             </g:Example>
-            <Border
-                Style="{StaticResource Gallery.Note}">
-                <StackPanel>
-                    <TextBlock
-                        Text="关于组件范围"
-                        FontWeight="SemiBold"
-                        Margin="0,0,0,6" />
-                    <TextBlock
-                        Text="当前 Gallery 展示了 SUI 全部已实现控件与原生样式（包括交互式 SUICard、可关闭滚动 TabControl、DatePicker、TimePicker、FileUpload、GroupBox 与筛选药丸），具体公开 API 与使用方式以使用手册为准。"
-                        TextWrapping="Wrap" />
-                </StackPanel>
-            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

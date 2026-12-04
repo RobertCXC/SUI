@@ -20,27 +20,31 @@
                 Text="让操作的主次一目了然。选择合适的视觉权重，用清晰反馈完成一次交互。"
                 Style="{StaticResource Gallery.PageSubtitle}" />
             <g:Example
+                ManualSection="button-与-togglebutton" SearchKeywords="Button Primary Success Ghost Danger Subtle Compact Icon 按钮 权重"
                 Title="四种权重，一个操作语言"
                 Description="点击任意可用按钮查看反馈；悬停、按住或使用 Tab 键，检查真实控件状态。"
                 Hint="一个操作区域建议只保留一个 Primary。Danger 用于需要特别注意的操作。">
                 <demo:ButtonVariants />
             </g:Example>
             <g:Example
+                ManualSection="button-与-togglebutton" SearchKeywords="Button 按钮 试玩 禁用"
                 Title="交互试验台"
                 Description="换一段文字、切换变体或禁用按钮，观察同一个控件如何响应。"
                 Hint="修改按钮文字、切换视觉变体或禁用按钮，直接观察外观与交互变化。">
                 <demo:ButtonPlayground />
             </g:Example>
             <g:Example
+                ManualSection="button-与-togglebutton" SearchKeywords="切换按钮 工具栏"
                 Title="有状态的操作"
                 Description="ToggleButton 保留选择状态，适合视图选项和工具栏；支持 28px 紧凑矩形（SUI.ToggleButton.Compact）与胶囊药丸（SUI.ToggleButton.Pill.Compact）。"
                 Hint="Tab 移动焦点；Space 切换状态。选中与禁用可以独立组合。">
                 <demo:ToggleStates />
             </g:Example>
             <g:Example
+                ManualSection="suidropdownbutton-下拉面板按钮" SearchKeywords="IsDropDownOpen 下拉面板"
                 Title="下拉弹出面板按钮（SUIDropDownButton）"
                 Description="点击按钮展开带圆角与轻阴影的 Popup 浮层，支持 DropDownPlacement 左右对齐、SUI.DropDownButton.Compact 紧凑变体、点击外部自动关闭与 Esc 收起。"
-                Hint="适合顶部连接配置、通信参数或筛选条件等轻量表单弹层。">
+                Hint="Tab 聚焦触发按钮，按 Space 打开并进入表单，Esc 收起并返回按钮。也可点击外部关闭。">
                 <WrapPanel>
                     <sui:SUIDropDownButton Content="连接参数配置" DropDownWidth="260" Margin="0,0,12,8">
                         <sui:SUIDropDownButton.DropDownContent>
