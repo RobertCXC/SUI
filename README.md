@@ -1,93 +1,34 @@
-<div align="center">
-
 # SUI
 
-### Small UI. Sharp Experience.
+**Small UI. Sharp Experience.**
 
-轻量、原生、可组合的 WPF UI 基础组件库
+轻量、原生、可组合的 WPF UI 基础组件库，面向 Windows 10 / 11 桌面应用。SUI 提供适合在 MVVM 项目中使用的控件、主题资源、样式字典和转换器。页面路由、数据状态和文件流程由宿主应用管理。
 
-`WPF` · `.NET Framework 4.8 / .NET 8 / .NET 10` · `XAML` · `MVVM-friendly`
+[在线使用手册](https://robertcxc.github.io/SUI/) · [下载 Gallery 示例](https://github.com/RobertCXC/SUI/releases/latest) · [NuGet 包](https://www.nuget.org/packages/SUI) · [GitHub 仓库](https://github.com/RobertCXC/SUI)
 
-[GitHub 项目](https://github.com/RobertCXC/SUI) · [在线网页说明书](https://robertcxc.github.io/SUI/) · [NuGet 包](https://www.nuget.org/packages/SUI)
+## 快速开始
 
-[Markdown 手册](https://github.com/RobertCXC/SUI/blob/main/manual/使用手册.md) · [许可证](https://github.com/RobertCXC/SUI/blob/main/LICENSE)
+同一个 NuGet 包支持以下 WPF 项目。使用具体控件前，可查阅[版本能力对照](https://robertcxc.github.io/SUI/#按版本选择功能)。
 
-</div>
+| 项目使用的框架 | 包内目标框架 |
+| --- | --- |
+| .NET Framework 4.8 / 4.8.1 | `net48` |
+| .NET 8 / 9 | `net8.0-windows` |
+| .NET 10 | `net10.0-windows` |
 
----
+### 1. 安装 NuGet 包
 
-> 用小而可靠的组件，做出好看、顺手、动效流畅的桌面体验。
-
-## ✦ SUI 是什么
-
-SUI 是一套为 Windows 桌面应用准备的 WPF UI 基础设施。它把常用控件、主题资源、样式字典和转换器收拢到一个简洁的项目中，让界面可以快速成型，也让视觉规范能够持续沉淀。
-
-SUI 不接管你的业务。页面路由、数据状态、文件流程和应用结构仍然属于宿主项目；SUI 专注于把控件做好、把边界留清楚、把组合变简单。
-
-SUI 的体验重点是**界面好看、动画流畅**。通过排版、留白、颜色层次和控件细节形成清爽耐看的界面；动效用来辅助状态反馈和操作衔接，保持自然、连贯、克制，不追求炫技效果。
-
-## ◈ 组件矩阵
-
-| 模块 | 组件 | 关键词 |
-| --- | --- | --- |
-| 状态与反馈 | `SUIBadge` / `SUIInfoBar` / `SUIToastHost` / `SUIDialog` / `SUIStepper` | 胶囊 / 圆角徽标 · 提示条（含紧凑态） · ClearType Toast · 模态确认 · 步骤条 |
-| 内容与设置 | `SUICard` / `SUISettingsCard` / `Expander` / `GroupBox` | 图标 · 标题 · 描述 · 交互与扩展插槽 · 四方向折叠 · 设置条目 |
-| 输入与选择 | `TextBox` / `PasswordBox` / `SUINumberBox` / `FileUpload` / `TimePicker` / `SUIDateTimePicker` | 占位提示 · 密码小眼睛明文切换 · 数值步进 · 文件拖放与单行模式 · 日期时间联动 |
-| 应用导航 | `SUINavigationView` / `SUINavigationItem` / `TabControlAssist` | 窄栏 / 横向宽栏 · 底部入口 · 统一选中 · 可关闭与横向滚动页签 |
-| 视觉资源 | `SUIStyles.xaml` / `Styles/` / `Themes/` | Fluent 3 设计令牌 · 隐式与紧凑皮肤 · Button（含 Subtle）· Pill · DataGrid（含表内按钮） |
-| 数据转换 | `Converters/` | 可见性 · 颜色 · 相等与多值比较 |
-
-## ⟡ 设计语言
-
-> **Native First**  
-> 使用 WPF 原生控件、依赖属性、模板和资源字典，保持熟悉的开发体验。
-
-> **Low Coupling**  
-> 控件只关心自身的状态和表达，不绑定任何业务页面或产品流程。
-
-> **Composable**  
-> 控件、样式和主题各自独立，可以从一个小卡片逐步扩展成完整桌面界面。
-
-> **Built to Evolve**  
-> 先把基础体验做稳，再以清晰 API 持续扩展组件能力。
-
-> **Polished, not flashy:** 美感来自统一的视觉细节，动效服务于理解与反馈；不添加只为吸睛的装饰。
-
-## 🚀 开始使用
-
-推荐通过 [NuGet 包 SUI](https://www.nuget.org/packages/SUI) 接入现有 WPF 应用。需要修改库源码或联调时，也可以使用本地项目引用。
-
-SUI 面向 Windows 10 / 11 上的 WPF 应用。一个 NuGet 包包含 `net48`、`net8.0-windows`、`net10.0-windows` 三个目标的 DLL，分别供 Framework 4.8 / 4.8.1、.NET 8 / 9 和 .NET 10 使用。仓库中的 Gallery 通过 `ProjectReference` 引用 SUI；运行时打开对应目标目录的 EXE 即可。
-
-### 1. 通过 NuGet 安装
-
-在你的 WPF 项目 `.csproj` 所在目录执行，安装最新稳定版：
+在 WPF 项目的 `.csproj` 所在目录执行以下命令，安装最新稳定版。
 
 ```powershell
 dotnet add package SUI
 ```
 
-需要固定版本时，可指定已发布版本，例如：
+NuGet 通过 `PackageReference` 管理 `SUI.dll` 引用。如需固定版本，可在命令末尾指定版本号，例如 `dotnet add package SUI --version 0.1.3`。
 
-```powershell
-dotnet add package SUI --version 0.1.3
-```
+### 2. 在 App.xaml 中加载样式
 
-NuGet 会通过 `PackageReference` 管理包内的 `SUI.dll` 引用。安装后继续合并样式、添加 XAML 命名空间即可。
-
-源码开发时，可改用本地项目引用，并按实际目录调整相对路径：
-
-```xml
-<ItemGroup>
-    <ProjectReference Include="..\SUI\src\SUI\SUI.csproj" />
-</ItemGroup>
-```
-
-同一宿主项目选择 NuGet 包引用或本地项目引用中的一种。完整 API 说明按仓库当前源码编写；使用 NuGet 时请核对安装版本是否包含所用功能。
-
-### 2. 在应用中加载样式
-
-将 SUI 样式字典合并到 `App.xaml`。合并后，常用 WPF 原生控件会自动使用 SUI 样式：
+将 `SUIStyles.xaml` 合并到应用资源字典。合并后，常用 WPF 原生控件会自动使用 SUI 样式。
 
 ```xml
 <Application.Resources>
@@ -100,6 +41,8 @@ NuGet 会通过 `PackageReference` 管理包内的 `SUI.dll` 引用。安装后�
 ```
 
 ### 3. 在 XAML 中使用控件
+
+在窗口上声明 `sui` 命名空间，即可在同一个布局中使用 WPF 按钮和 SUI 卡片。
 
 ```xml
 <Window
@@ -117,88 +60,54 @@ NuGet 会通过 `PackageReference` 管理包内的 `SUI.dll` 引用。安装后�
 </Window>
 ```
 
-状态徽标示例（需要包含 SUIBadge 的版本）：
+如果安装的版本包含 `SUIBadge`，也可以用徽标展示由宿主绑定的连接状态。
 
 ```xml
 <sui:SUIBadge Content="已连接" Variant="Success" Shape="Pill" />
 ```
 
-默认是两端半圆、上下平直的浅色胶囊；支持 Neutral、Success、Warning、Danger、Info 五种语义颜色。连接状态由宿主绑定，控件不负责连接设备。完整属性和限制见使用手册的“SUIBadge 状态徽标”章节。
+徽标默认使用浅色胶囊样式，支持 `Neutral`、`Success`、`Warning`、`Danger` 和 `Info` 五种语义颜色。属性和使用限制见[状态徽标手册](https://robertcxc.github.io/SUI/#suibadge-状态徽标)。
 
-想试用控件，可以下载 [Gallery ZIP](https://github.com/RobertCXC/SUI/releases/latest)。也可以按下方命令完成 Debug 构建，再从仓库根目录运行：
+## 组件一览
 
-```powershell
-& .\samples\SUI.Gallery\bin\Debug\net10.0-windows\SUI.Gallery.exe
-```
-
-<div align="center">
-
-### [→ 在线阅读完整使用手册](https://robertcxc.github.io/SUI/)
-
-</div>
-
-手册包含命名空间、控件属性、导航接入、主题资源和常见问题。Markdown 正文位于 [GitHub 上的 `manual/使用手册.md`](https://github.com/RobertCXC/SUI/blob/main/manual/使用手册.md)，在线网页由默认分支上的 GitHub Actions 自动部署。
-
-网页说明书支持章节目录、本地全文搜索、代码复制和文档明暗主题，无需安装前端依赖。克隆仓库后也可以直接打开 `docs/index.html` 离线阅读；该文件由 Markdown 手册生成，请勿手工编辑。
-
-修改手册后，在仓库根目录用 PowerShell 7 重新生成并检查网页：
-
-```powershell
-pwsh -File scripts/Build-Docs.ps1
-pwsh -File scripts/Build-Docs.ps1 -Check
-```
-
-## 🧭 文档导航
-
-- [在线网页说明书](https://robertcxc.github.io/SUI/) —— GitHub Pages 上的在线版本；克隆后也可打开 `docs/index.html` 离线阅读。
-- [使用手册](https://github.com/RobertCXC/SUI/blob/main/manual/使用手册.md) —— 完整接入流程、设计令牌与控件 API（唯一正文源）。
-- [网页说明书维护规范](https://github.com/RobertCXC/SUI/blob/main/manual/网页说明书维护规范.md) —— 生成脚本、链接校验与验收规范。
-- [Gallery 示例指南](https://github.com/RobertCXC/SUI/blob/main/samples/SUI.Gallery/README.md) —— 10 个分类专页与本地交互验收清单。
-- [许可证](https://github.com/RobertCXC/SUI/blob/main/LICENSE) —— SUI UI License 1.0 自定义授权条款。
-
-## 🗂️ 项目结构
-
-```text
-SUI/
-├─ .github/workflows/   # 文档站部署与版本发布流程
-├─ docs/                # 自动生成的网页说明书及静态资源
-├─ manual/              # Markdown 使用手册与维护规范
-├─ samples/
-│  └─ SUI.Gallery/      # 按控件职责分区的 10 专题展示程序（Controls / Pages / Examples）
-├─ scripts/             # 文档生成脚本与 Release Notes 脚本
-├─ src/
-│  └─ SUI/
-│     ├─ Assist/        # 附加行为与辅助类（TextBoxAssist / ComboBoxAssist / TabControlAssist / TreeStyles）
-│     ├─ Controls/      # 自定义与复合控件（SUICard / FileUpload / TimePicker / SUIBadge / SUIDialog 等）
-│     ├─ Converters/    # WPF 值转换器
-│     ├─ Navigation/    # SUINavigationView 与 SUINavigationItem
-│     ├─ Styles/        # WPF 原生与自定义控件样式字典（含 NavigationViewStyles.xaml）
-│     ├─ Themes/        # Colors.xaml（颜色画刷）、Metrics.xaml（字体/圆角/间距/尺寸）与 Generic.xaml
-│     ├─ SUIStyles.xaml # 宿主应用统一样式入口
-│     └─ SUI.csproj     # WPF 控件库项目
-├─ tests/
-│  └─ SUI.TabLayoutChecks/ # Tab 布局 NuGet 回归校验工具
-└─ SUI.slnx             # 控件库与 Gallery 解决方案
-```
-
-## 📦 发布与交付
-
-- **源码**：在 GitHub 仓库中持续维护。
-- **NuGet**：推送 `v*.*.*` 版本标签后，Release 工作流构建并发布 SUI 包。
-- **变动日志**：Release 自动收录上一个标签到本次标签之间的全部提交（含合并提交），按从旧到新展示标题、完整正文和提交哈希，不筛选或摘要。上一个标签通过当前标签提交的第一父提交向历史查找最近的可达标签；首个标签收录截至该标签的全部提交。可在仓库根目录运行 `pwsh -File scripts/Build-ReleaseNotes.ps1 -Tag v0.0.7 -OutputPath release-notes.md` 本地预览；新流程不会自动修改已发布的 Release。
-- **Gallery**：同一版本流程为三个目标分别编译 Gallery，并将带框架名称的 ZIP 附加到 GitHub Release；现代 .NET 版本需对应的 Desktop Runtime。
-- **网页说明书**：文档相关改动合并到默认分支并通过检查后，自动部署到 [GitHub Pages](https://robertcxc.github.io/SUI/)。
-
-## ⚙️ 工程信息
-
-| 项目 | 配置 |
+| 模块 | 控件与资源 |
 | --- | --- |
-| 平台 | Windows 10 / 11 |
-| UI 框架 | WPF |
-| Target Framework | `net48`、`net8.0-windows`、`net10.0-windows` |
-| 构建工具 | .NET 10 SDK，Framework 4.8 目标包；C# 12 |
+| 状态与反馈 | `SUIBadge` 胶囊与圆角徽标、`SUIInfoBar` 提示条（含紧凑态）、`SUIToastHost` ClearType Toast、`SUIDialog` 模态确认、`SUIStepper` 步骤条 |
+| 内容与设置 | `SUICard` 与 `SUISettingsCard` 组合图标、标题、描述和交互插槽，`Expander` 支持四方向折叠，`GroupBox` 用于内容分组 |
+| 输入与选择 | `TextBox` 占位提示、`PasswordBox` 密码显隐、`SUINumberBox` 数值步进、`FileUpload` 文件拖放与单行模式、`TimePicker` 时间选择、`SUIDateTimePicker` 日期时间联动 |
+| 应用导航 | `SUINavigationView` 与 `SUINavigationItem` 支持窄栏、横向宽栏、底部入口与统一选中状态，`TabControlAssist` 提供页签关闭与横向滚动 |
+| 视觉资源 | `SUIStyles.xaml` 统一加载 `Styles/` 和 `Themes/` 中的 Fluent 3 设计令牌、隐式与紧凑样式，涵盖 Button（含 Subtle）、Pill 和 DataGrid（含表内按钮） |
+| 数据转换 | `Converters/` 提供可见性、颜色、相等与多值比较转换器 |
 
-构建全部目标框架：
+## 设计语言
+
+- **Native First** — 使用 WPF 原生控件、依赖属性、模板和资源字典，保持熟悉的开发体验。
+- **Low Coupling** — 控件只关心自身的状态和表达，业务页面与产品流程由宿主管理。
+- **Composable** — 控件、样式和主题各自独立，可以从一个小卡片逐步扩展成完整桌面界面。
+- **Built to Evolve** — 先把基础体验做稳，再以清晰的 API 扩展组件能力。
+- **Polished, not flashy** — 通过排版、留白和颜色层次统一视觉细节，用动效辅助状态反馈和操作衔接。
+
+## 使用手册与示例
+
+- [在线使用手册](https://robertcxc.github.io/SUI/)支持章节导航、全文搜索、代码复制和明暗主题。克隆仓库后，直接打开 `docs/index.html` 即可离线阅读。
+- [Markdown 使用手册](https://github.com/RobertCXC/SUI/blob/main/manual/使用手册.md)按当前仓库源码编写，包含接入流程、控件 API、导航、主题资源和常见问题。
+- [Gallery 示例指南](https://github.com/RobertCXC/SUI/blob/main/samples/SUI.Gallery/README.md)介绍 10 个分类示例页，并附有本地交互验收清单。[从发布页下载对应框架的 ZIP](https://github.com/RobertCXC/SUI/releases/latest)，解压后运行 `SUI.Gallery.exe` 即可试用。.NET 8 和 .NET 10 版本需安装对应的 Desktop Runtime。
+
+## 本地开发
+
+### 从源码引用 SUI
+
+需要修改库源码或联调时，可在宿主项目中使用 `ProjectReference`，按实际目录调整相对路径。仓库中的 Gallery 也采用这种方式。每个宿主项目在 NuGet 包引用和本地项目引用中选择一种即可。
+
+```xml
+<ItemGroup>
+    <ProjectReference Include="..\SUI\src\SUI\SUI.csproj" />
+</ItemGroup>
+```
+
+### 构建并运行 Gallery
+
+构建环境为 .NET 10 SDK、.NET Framework 4.8 目标包和 C# 12。在仓库根目录执行以下 PowerShell 命令，可构建所有目标框架的 Debug 版本。
 
 ```powershell
 $suiMsbuild = Get-ChildItem 'C:\Program Files\dotnet\sdk\10.0.*\MSBuild.exe' -ErrorAction SilentlyContinue |
@@ -213,16 +122,64 @@ if ($LASTEXITCODE -ne 0) {
 }
 ```
 
-## 📍 项目状态
+构建完成后，从仓库根目录启动对应框架的 Gallery。以下命令启动 .NET 10 版本。
 
-接入前可查阅[版本能力对照](https://robertcxc.github.io/SUI/#按版本选择功能)和 [发布说明](https://github.com/RobertCXC/SUI/releases)。
+```powershell
+& .\samples\SUI.Gallery\bin\Debug\net10.0-windows\SUI.Gallery.exe
+```
 
-## ⚖️ 许可证
+### 项目结构
 
-SUI 使用 [SUI UI License 1.0](https://github.com/RobertCXC/SUI/blob/main/LICENSE)。个人、学习、研究和非商业使用可免费进行；商业项目可以使用、修改、集成和分发。当某个商业项目或产品累计取得人民币 10,000 元或以上的等值商业收入时，需要向作者支付一次性人民币 500 元授权费。完整条款以 `LICENSE` 为准。
+```text
+SUI/
+├─ .github/workflows/         # 文档部署与版本发布
+├─ docs/                      # 生成的网页说明书及静态资源
+├─ manual/                    # Markdown 手册与维护规范
+├─ samples/SUI.Gallery/       # Gallery 展示程序
+├─ scripts/                   # 文档生成与发布说明脚本
+├─ src/SUI/
+│  ├─ Assist/                 # 附加行为与辅助类
+│  ├─ Controls/               # 自定义与复合控件
+│  ├─ Converters/             # WPF 值转换器
+│  ├─ Navigation/             # 导航视图与导航项
+│  ├─ Styles/                 # WPF 原生与自定义控件样式字典
+│  ├─ Themes/                 # 颜色画刷、尺寸令牌与默认主题
+│  ├─ SUIStyles.xaml          # 宿主应用的统一样式入口
+│  └─ SUI.csproj              # WPF 控件库项目
+├─ tests/SUI.TabLayoutChecks/ # Tab 布局的 NuGet 回归校验
+└─ SUI.slnx                   # 控件库与 Gallery 解决方案
+```
 
-<div align="center">
+### 维护网页说明书
 
-**SUI · Keep it small. Make it sharp.**
+`manual/使用手册.md` 是网页正文的唯一来源。修改手册后，在仓库根目录用 PowerShell 7 生成并检查 `docs/index.html`，无需安装前端依赖。
 
-</div>
+```powershell
+pwsh -File scripts/Build-Docs.ps1
+pwsh -File scripts/Build-Docs.ps1 -Check
+```
+
+文档改动合并到默认分支并通过检查后，GitHub Actions 会自动部署网页。生成流程、链接校验与验收要求见[网页说明书维护规范](https://github.com/RobertCXC/SUI/blob/main/manual/网页说明书维护规范.md)。
+
+### 发布与变更记录
+
+推送 `v*.*.*` 版本标签会触发 Release 工作流，发布 SUI NuGet 包，并将三个目标框架的 Gallery 分别打包为 ZIP，附到对应的 [GitHub Release](https://github.com/RobertCXC/SUI/releases)。
+
+**变更记录范围** — 从当前标签提交的第一父提交向历史查找最近的可达标签，收录两次标签之间的全部提交（含合并提交）。首个标签收录截至该标签的全部提交。
+
+**展示顺序** — 从旧到新列出每次提交的标题、完整正文和哈希。已发布的 Release 保留原有记录。
+
+在仓库根目录可预览指定标签的发布说明。
+
+```powershell
+pwsh -File scripts/Build-ReleaseNotes.ps1 -Tag v0.0.7 -OutputPath release-notes.md
+```
+
+## 许可证
+
+SUI 使用 [SUI UI License 1.0](https://github.com/RobertCXC/SUI/blob/main/LICENSE)。
+
+- 个人、学习、研究和非商业使用可免费进行。
+- 商业项目可以使用、修改、集成和分发。当某个商业项目或产品因使用 SUI 而累计取得人民币 **10,000 元或以上**的等值商业收入时，需要向作者支付一次性人民币 **500 元**授权费。
+
+完整条款以 `LICENSE` 为准。
