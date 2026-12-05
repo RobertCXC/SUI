@@ -8,97 +8,76 @@
     UseLayoutRounding="True"
     SnapsToDevicePixels="True">
     <UserControl.Resources>
-        <Style
-            x:Key="Example.Muted"
-            TargetType="TextBlock">
-            <Setter
-                Property="Foreground"
-                Value="{StaticResource SUI.Brush.TextSecondary}" />
-            <Setter
-                Property="FontSize"
-                Value="{StaticResource SUI.Font.Size.Caption}" />
-            <Setter
-                Property="TextWrapping"
-                Value="Wrap" />
+        <Style x:Key="Example.Muted" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextSecondary}" />
+            <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
-        <Style
-            x:Key="Example.Label"
-            TargetType="TextBlock"
-            BasedOn="{StaticResource Example.Muted}">
-            <Setter
-                Property="Margin"
-                Value="0,0,0,8" />
+        <Style x:Key="Example.Label" TargetType="TextBlock" BasedOn="{StaticResource Example.Muted}">
+            <Setter Property="Margin" Value="0,0,0,6" />
         </Style>
     </UserControl.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition
-                Width="*" />
-            <ColumnDefinition
-                Width="24" />
-            <ColumnDefinition
-                Width="240" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="24" />
+            <ColumnDefinition Width="250" />
         </Grid.ColumnDefinitions>
-        <Border
-            Background="{StaticResource SUI.Brush.SurfaceAlt}"
-            CornerRadius="8"
-            MinHeight="180">
-            <Button
-                x:Name="Preview"
-                Content="创建项目"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Click="OnPreviewClick" />
+        <Border Background="{StaticResource SUI.Brush.SurfaceAlt}"
+                BorderBrush="{StaticResource SUI.Brush.BorderSubtle}"
+                BorderThickness="1"
+                CornerRadius="{StaticResource SUI.Radius.CardItem}"
+                MinHeight="200">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Button x:Name="Preview"
+                        Content="创建项目"
+                        HorizontalAlignment="Center"
+                        Click="OnPreviewClick" />
+                <TextBlock x:Name="AppliedStyleKey"
+                           Text="Style: 默认 (Default)"
+                           FontFamily="{StaticResource SUI.Font.Mono}"
+                           FontSize="11"
+                           Foreground="{StaticResource SUI.Brush.TextSecondary}"
+                           HorizontalAlignment="Center"
+                           Margin="0,14,0,0" />
+            </StackPanel>
         </Border>
-        <StackPanel
-            Grid.Column="2">
-            <TextBlock
-                Text="按钮文字"
-                Style="{StaticResource Example.Label}" />
-            <TextBox
-                x:Name="ButtonText"
-                Text="创建项目"
-                TextChanged="OnPlaygroundChanged"
-                Margin="0,0,0,12"
-                AutomationProperties.Name="按钮文字" />
-            <TextBlock
-                Text="视觉变体"
-                Style="{StaticResource Example.Label}" />
-            <ComboBox
-                x:Name="Variant"
-                SelectedIndex="1"
-                SelectionChanged="OnPlaygroundChanged"
-                Margin="0,0,0,12"
-                AutomationProperties.Name="按钮变体">
-                <ComboBoxItem
-                    Content="Default" />
-                <ComboBoxItem
-                    Content="Primary" />
-                <ComboBoxItem
-                    Content="Success" />
-                <ComboBoxItem
-                    Content="InfoSubtle" />
-                <ComboBoxItem
-                    Content="SuccessSubtle" />
-                <ComboBoxItem
-                    Content="WarningSubtle" />
-                <ComboBoxItem
-                    Content="DangerSubtle" />
-                <ComboBoxItem
-                    Content="Ghost" />
-                <ComboBoxItem
-                    Content="Danger" />
+        <StackPanel Grid.Column="2">
+            <TextBlock Text="按钮文字" Style="{StaticResource Example.Label}" />
+            <TextBox x:Name="ButtonText"
+                     Text="创建项目"
+                     TextChanged="OnPlaygroundChanged"
+                     Margin="0,0,0,12"
+                     AutomationProperties.Name="按钮文字" />
+            <TextBlock Text="视觉变体" Style="{StaticResource Example.Label}" />
+            <ComboBox x:Name="Variant"
+                      SelectedIndex="1"
+                      SelectionChanged="OnPlaygroundChanged"
+                      Margin="0,0,0,12"
+                      AutomationProperties.Name="按钮变体">
+                <ComboBoxItem Content="Default" />
+                <ComboBoxItem Content="Primary" />
+                <ComboBoxItem Content="Success" />
+                <ComboBoxItem Content="Ghost" />
+                <ComboBoxItem Content="Danger" />
+                <ComboBoxItem Content="InfoSubtle" />
+                <ComboBoxItem Content="SuccessSubtle" />
+                <ComboBoxItem Content="WarningSubtle" />
+                <ComboBoxItem Content="DangerSubtle" />
             </ComboBox>
-            <CheckBox
-                x:Name="DisablePreview"
-                Content="禁用预览按钮"
-                Checked="OnPlaygroundChanged"
-                Unchecked="OnPlaygroundChanged" />
-            <TextBlock
-                x:Name="PreviewResult"
-                Text="已点击 0 次"
-                Margin="0,12,0,0"
-                Style="{StaticResource Example.Muted}" />
+            <CheckBox x:Name="CompactPreview"
+                      Content="紧凑尺寸 (Compact · 28px)"
+                      Checked="OnPlaygroundChanged"
+                      Unchecked="OnPlaygroundChanged"
+                      Margin="0,0,0,8" />
+            <CheckBox x:Name="DisablePreview"
+                      Content="禁用预览按钮"
+                      Checked="OnPlaygroundChanged"
+                      Unchecked="OnPlaygroundChanged" />
+            <TextBlock x:Name="PreviewResult"
+                       Text="已点击 0 次"
+                       Margin="0,12,0,0"
+                       Style="{StaticResource Example.Muted}" />
         </StackPanel>
     </Grid>
 </UserControl>

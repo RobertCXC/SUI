@@ -12,45 +12,50 @@
     <sys:Double x:Key="SUI.Font.Size.Body">13</sys:Double>
     <sys:Double x:Key="SUI.Font.Size.Caption">12</sys:Double>
     <sys:Double x:Key="SUI.Font.Size.Micro">10</sys:Double>
+    <sys:Double x:Key="SUI.Font.Size.Subtitle">14</sys:Double>
     <sys:Double x:Key="SUI.Font.Size.Title">16</sys:Double>
+    <sys:Double x:Key="SUI.Font.Size.PageTitle">22</sys:Double>
+    <sys:Double x:Key="SUI.Font.Size.Display">28</sys:Double>
 
     <!-- 圆角 -->
-    <CornerRadius x:Key="SUI.Radius.Control">4</CornerRadius>
-    <CornerRadius x:Key="SUI.Radius.Panel">8</CornerRadius>
-    <CornerRadius x:Key="SUI.Radius.PanelInner">7</CornerRadius>
-    <CornerRadius x:Key="SUI.Radius.ExpanderHeader.Down">7,7,0,0</CornerRadius>
-    <CornerRadius x:Key="SUI.Radius.ExpanderHeader.Up">0,0,7,7</CornerRadius>
-    <CornerRadius x:Key="SUI.Radius.ExpanderHeader.Left">7,0,0,7</CornerRadius>
-    <CornerRadius x:Key="SUI.Radius.ExpanderHeader.Right">0,7,7,0</CornerRadius>
+    <CornerRadius x:Key="SUI.Radius.Control">6</CornerRadius>
+    <CornerRadius x:Key="SUI.Radius.CheckBox">4</CornerRadius>
+    <CornerRadius x:Key="SUI.Radius.Panel">10</CornerRadius>
+    <CornerRadius x:Key="SUI.Radius.PanelInner">9</CornerRadius>
+    <CornerRadius x:Key="SUI.Radius.ExpanderHeader.Down">9,9,0,0</CornerRadius>
+    <CornerRadius x:Key="SUI.Radius.ExpanderHeader.Up">0,0,9,9</CornerRadius>
+    <CornerRadius x:Key="SUI.Radius.ExpanderHeader.Left">9,0,0,9</CornerRadius>
+    <CornerRadius x:Key="SUI.Radius.ExpanderHeader.Right">0,9,9,0</CornerRadius>
     <CornerRadius x:Key="SUI.Radius.ScrollBarThumb">3</CornerRadius>
+    <CornerRadius x:Key="SUI.Radius.TabIndicator">1.5</CornerRadius>
 
     <!-- 边框与尺寸 -->
     <Thickness x:Key="SUI.Border.Thickness">1</Thickness>
     <sys:Double x:Key="SUI.Control.Height">32</sys:Double>
     <sys:Double x:Key="SUI.Control.ScrollBarSize">10</sys:Double>
-    <Thickness x:Key="SUI.Space.ButtonPadding">12,0</Thickness>
+    <Thickness x:Key="SUI.Space.ButtonPadding">14,0</Thickness>
     <Thickness x:Key="SUI.Space.TextBox.Padding">10,0</Thickness>
-    <Thickness x:Key="SUI.Space.TextBox.Padding.Multiline">10,6</Thickness>
+    <Thickness x:Key="SUI.Space.TextBox.Padding.Multiline">10,8</Thickness>
     <Thickness x:Key="SUI.Space.ComboBoxPopupPadding">4</Thickness>
-    <Thickness x:Key="SUI.Space.ComboBoxItemPadding">6,0</Thickness>
-    <sys:Double x:Key="SUI.Control.ComboBoxItemMinHeight">28</sys:Double>
+    <Thickness x:Key="SUI.Space.ComboBoxItemPadding">8,0</Thickness>
+    <sys:Double x:Key="SUI.Control.ComboBoxItemMinHeight">30</sys:Double>
     <Thickness x:Key="SUI.Space.CheckRadioContent">8,0,0,0</Thickness>
     <sys:Double x:Key="SUI.Control.CheckRadioSize">18</sys:Double>
     <sys:Double x:Key="SUI.Border.StrokeThickness">1</sys:Double>
-    <Thickness x:Key="SUI.Space.TabPadding">12,0</Thickness>
-    <sys:Double x:Key="SUI.Control.TabHeight">36</sys:Double>
-    <sys:Double x:Key="SUI.Control.TabIndicatorThickness">2</sys:Double>
+    <Thickness x:Key="SUI.Space.TabPadding">14,0</Thickness>
+    <sys:Double x:Key="SUI.Control.TabHeight">38</sys:Double>
+    <sys:Double x:Key="SUI.Control.TabIndicatorThickness">2.5</sys:Double>
     <Thickness x:Key="SUI.Space.ListBoxItemPadding">10,0</Thickness>
-    <Thickness x:Key="SUI.Space.ListBoxItemMargin">2</Thickness>
+    <Thickness x:Key="SUI.Space.ListBoxItemMargin">3,1.5</Thickness>
     <Thickness x:Key="SUI.Space.MenuPanelPadding">4</Thickness>
-    <Thickness x:Key="SUI.Space.MenuItemPadding">8,0</Thickness>
-    <Thickness x:Key="SUI.Space.MenuGestureMargin">12,0,8,0</Thickness>
+    <Thickness x:Key="SUI.Space.MenuItemPadding">10,0</Thickness>
+    <Thickness x:Key="SUI.Space.MenuGestureMargin">16,0,8,0</Thickness>
     <Thickness x:Key="SUI.Space.MenuArrowMargin">8,0,2,0</Thickness>
-    <Thickness x:Key="SUI.Space.MenuSeparatorMargin">0,4</Thickness>
-    <Thickness x:Key="SUI.Space.ToolTipPadding">8,4</Thickness>
+    <Thickness x:Key="SUI.Space.MenuSeparatorMargin">6,4</Thickness>
+    <Thickness x:Key="SUI.Space.ToolTipPadding">10,6</Thickness>
     <Thickness x:Key="SUI.Space.DataGridHeaderPadding">10,8</Thickness>
-    <Thickness x:Key="SUI.Space.DataGridCellPadding">10,5</Thickness>
-    <Thickness x:Key="SUI.Space.DataGridSortArrowMargin">4,0,4,0</Thickness>
+    <Thickness x:Key="SUI.Space.DataGridCellPadding">10,6</Thickness>
+    <Thickness x:Key="SUI.Space.DataGridSortArrowMargin">6,0,2,0</Thickness>
     <Thickness x:Key="SUI.Border.FocusThickness">2</Thickness>
     <sys:Double x:Key="SUI.Control.MenuIconColumnWidth">20</sys:Double>
     <CornerRadius x:Key="SUI.Radius.ProgressBar">2</CornerRadius>
@@ -67,13 +72,13 @@
 
     <!-- 紧凑输入与表格（参数网格、高密度表格等） -->
     <sys:Double x:Key="SUI.Control.Height.Compact">28</sys:Double>
-    <Thickness x:Key="SUI.Space.ButtonPadding.Compact">8,0</Thickness>
-    <Thickness x:Key="SUI.Space.TextBox.Padding.Compact">6,0</Thickness>
+    <Thickness x:Key="SUI.Space.ButtonPadding.Compact">10,0</Thickness>
+    <Thickness x:Key="SUI.Space.TextBox.Padding.Compact">8,0</Thickness>
     <sys:Double x:Key="SUI.Control.DataGridRowHeight.Compact">28</sys:Double>
     <sys:Double x:Key="SUI.Control.DataGridControlHeight">22</sys:Double>
     <Thickness x:Key="SUI.Space.DataGridButtonPadding">6,0</Thickness>
-    <Thickness x:Key="SUI.Space.DataGridHeaderPadding.Compact">6,5</Thickness>
-    <Thickness x:Key="SUI.Space.DataGridCellPadding.Compact">6,2</Thickness>
+    <Thickness x:Key="SUI.Space.DataGridHeaderPadding.Compact">8,6</Thickness>
+    <Thickness x:Key="SUI.Space.DataGridCellPadding.Compact">8,2</Thickness>
     <!-- 输入框占位文字相对 Padding 的额外缩进，对齐 TextBox 内部光标起点 -->
     <Thickness x:Key="SUI.Space.PlaceholderInset">2,0,2,0</Thickness>
 
@@ -98,9 +103,9 @@
     <sys:Double x:Key="SUI.Control.CardIconSize">48</sys:Double>
     <Thickness x:Key="SUI.Space.CardIconGap">0,0,12,0</Thickness>
     <Thickness x:Key="SUI.Space.CardSlotGap">8,0,0,0</Thickness>
-    <Thickness x:Key="SUI.Space.ExpanderHeaderPadding">14,10</Thickness>
+    <Thickness x:Key="SUI.Space.ExpanderHeaderPadding">16,10</Thickness>
     <Thickness x:Key="SUI.Space.ExpanderPlainHeaderPadding">6,6</Thickness>
-    <sys:Double x:Key="SUI.Control.ExpanderHeaderMinHeight">40</sys:Double>
+    <sys:Double x:Key="SUI.Control.ExpanderHeaderMinHeight">42</sys:Double>
     <sys:Double x:Key="SUI.Control.ExpanderChevronSize">24</sys:Double>
 
     <!-- 步骤条 -->
@@ -117,7 +122,7 @@
     <sys:Double x:Key="SUI.Control.CalendarDaySize">32</sys:Double>
     <sys:Double x:Key="SUI.Control.CalendarButtonMinWidth">48</sys:Double>
     <sys:Double x:Key="SUI.Control.CalendarButtonMinHeight">36</sys:Double>
-    <Thickness x:Key="SUI.Space.CalendarPadding">8</Thickness>
+    <Thickness x:Key="SUI.Space.CalendarPadding">10</Thickness>
     <sys:Double x:Key="SUI.Control.PickerButtonWidth">32</sys:Double>
     <sys:Double x:Key="SUI.Control.PickerButtonWidth.Compact">28</sys:Double>
     <sys:Double x:Key="SUI.Control.TimeColumnWidth">56</sys:Double>
@@ -133,12 +138,12 @@
     <sys:Double x:Key="SUI.Control.IconButtonSize.Compact">20</sys:Double>
 
     <!-- 列表项、卡片与弹出层间距 -->
-    <CornerRadius x:Key="SUI.Radius.CardItem">6</CornerRadius>
-    <Thickness x:Key="SUI.Space.ListBoxCardPadding">10,8</Thickness>
-    <Thickness x:Key="SUI.Space.ListBoxCardMargin">0,0,0,4</Thickness>
-    <Thickness x:Key="SUI.Space.CardHeaderBarPadding">12,8</Thickness>
+    <CornerRadius x:Key="SUI.Radius.CardItem">8</CornerRadius>
+    <Thickness x:Key="SUI.Space.ListBoxCardPadding">12,10</Thickness>
+    <Thickness x:Key="SUI.Space.ListBoxCardMargin">0,0,0,6</Thickness>
+    <Thickness x:Key="SUI.Space.CardHeaderBarPadding">14,10</Thickness>
     <Thickness x:Key="SUI.Space.PopupPadding">16</Thickness>
-    <Thickness x:Key="SUI.Space.PopupMargin">10,4,10,12</Thickness>
+    <Thickness x:Key="SUI.Space.PopupMargin">10,4,10,14</Thickness>
 
     <!-- 间距 -->
     <sys:Double x:Key="SUI.Space.1">4</sys:Double>

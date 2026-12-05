@@ -68,26 +68,45 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
-                    <Border x:Name="Chrome"
-                            Margin="2"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{StaticResource SUI.Radius.Control}"
-                            SnapsToDevicePixels="True">
+                    <Grid Margin="2" SnapsToDevicePixels="True">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="{StaticResource SUI.Radius.CheckBox}"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="HoverOverlay"
+                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                CornerRadius="{StaticResource SUI.Radius.CheckBox}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    FontFamily="{StaticResource SUI.Font.Icon}"
                                    FontSize="{StaticResource SUI.Font.Size.Body}"
                                    Foreground="{TemplateBinding Foreground}"
                                    Text="&#xE787;" />
-                    </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsMouseOver" Value="True" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.11" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                            <MultiTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.ExitActions>
                         </MultiTrigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
@@ -107,7 +126,7 @@
     </Style>
 
     <Style TargetType="{x:Type local:SUIDateTimePicker}">
-        <Setter Property="Background" Value="{StaticResource SUI.Brush.Surface}" />
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.ControlFill}" />
         <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
         <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
         <Setter Property="BorderThickness" Value="{StaticResource SUI.Border.Thickness}" />
@@ -121,199 +140,225 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:SUIDateTimePicker}">
-                    <Border x:Name="OuterBorder"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource SUI.Radius.Control}"
-                            SnapsToDevicePixels="True">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
+                    <Grid SnapsToDevicePixels="True">
+                        <Border x:Name="OuterBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
 
-                            <TextBlock x:Name="Placeholder"
-                                       Grid.Column="0"
-                                       Margin="{TemplateBinding Padding}"
-                                       Padding="{StaticResource SUI.Space.PlaceholderInset}"
-                                       VerticalAlignment="Center"
-                                       FontFamily="{TemplateBinding FontFamily}"
-                                       FontSize="{TemplateBinding FontSize}"
-                                       Foreground="{StaticResource SUI.Brush.TextDisabled}"
-                                       IsHitTestVisible="False"
-                                       Text="{TemplateBinding PlaceholderText}"
-                                       TextTrimming="CharacterEllipsis"
-                                       Visibility="Collapsed" />
+                                <TextBlock x:Name="Placeholder"
+                                           Grid.Column="0"
+                                           Margin="{TemplateBinding Padding}"
+                                           Padding="{StaticResource SUI.Space.PlaceholderInset}"
+                                           VerticalAlignment="Center"
+                                           FontFamily="{TemplateBinding FontFamily}"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           Foreground="{StaticResource SUI.Brush.TextPlaceholder}"
+                                           IsHitTestVisible="False"
+                                           Text="{TemplateBinding PlaceholderText}"
+                                           TextTrimming="CharacterEllipsis"
+                                           Visibility="Collapsed" />
 
-                            <TextBox x:Name="PART_TextBox"
-                                     Grid.Column="0"
-                                     Style="{x:Null}"
-                                     MinHeight="0"
-                                     Padding="{TemplateBinding Padding}"
-                                     Background="Transparent"
-                                     BorderThickness="0"
-                                     FontFamily="{TemplateBinding FontFamily}"
-                                     FontSize="{TemplateBinding FontSize}"
-                                     Foreground="{TemplateBinding Foreground}"
-                                     HorizontalContentAlignment="Stretch"
-                                     VerticalContentAlignment="Center"
-                                     IsReadOnly="{TemplateBinding IsReadOnly}"
-                                     IsEnabled="{TemplateBinding IsEnabled}"
-                                     SelectionBrush="{StaticResource SUI.Brush.Accent}"
-                                     SelectionOpacity="0.3"
-                                     AutomationProperties.Name="日期时间输入">
-                                <TextBox.Template>
-                                    <ControlTemplate TargetType="{x:Type TextBox}">
-                                        <ScrollViewer x:Name="PART_ContentHost"
-                                                      Margin="{TemplateBinding Padding}"
-                                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                      SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ControlTemplate>
-                                </TextBox.Template>
-                            </TextBox>
+                                <TextBox x:Name="PART_TextBox"
+                                         Grid.Column="0"
+                                         Style="{x:Null}"
+                                         MinHeight="0"
+                                         Padding="{TemplateBinding Padding}"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         FontFamily="{TemplateBinding FontFamily}"
+                                         FontSize="{TemplateBinding FontSize}"
+                                         Foreground="{TemplateBinding Foreground}"
+                                         HorizontalContentAlignment="Stretch"
+                                         VerticalContentAlignment="Center"
+                                         IsReadOnly="{TemplateBinding IsReadOnly}"
+                                         IsEnabled="{TemplateBinding IsEnabled}"
+                                         SelectionBrush="{StaticResource SUI.Brush.Accent}"
+                                         SelectionOpacity="0.24"
+                                         AutomationProperties.Name="日期时间输入">
+                                    <TextBox.Template>
+                                        <ControlTemplate TargetType="{x:Type TextBox}">
+                                            <ScrollViewer x:Name="PART_ContentHost"
+                                                          Margin="0"
+                                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ControlTemplate>
+                                    </TextBox.Template>
+                                </TextBox>
 
-                            <ToggleButton x:Name="PART_ToggleButton"
-                                          Grid.Column="1"
-                                          AutomationProperties.Name="选择日期时间"
-                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
-                                <ToggleButton.Style>
-                                    <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource SUI.DateTimePicker.ToggleButtonStyle}">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsOpen, ElementName=PART_Popup}" Value="True">
-                                                <Setter Property="IsHitTestVisible" Value="False" />
-                                            </DataTrigger>
-                                            <DataTrigger Binding="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
-                                                <Setter Property="IsEnabled" Value="False" />
-                                            </DataTrigger>
-                                            <DataTrigger Binding="{Binding MinHeight, RelativeSource={RelativeSource TemplatedParent}}" Value="{StaticResource SUI.Control.Height.Compact}">
-                                                <Setter Property="Width" Value="{StaticResource SUI.Control.PickerButtonWidth.Compact}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </ToggleButton.Style>
-                            </ToggleButton>
+                                <ToggleButton x:Name="PART_ToggleButton"
+                                              Grid.Column="1"
+                                              AutomationProperties.Name="选择日期时间"
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ToggleButton.Style>
+                                        <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource SUI.DateTimePicker.ToggleButtonStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsOpen, ElementName=PART_Popup}" Value="True">
+                                                    <Setter Property="IsHitTestVisible" Value="False" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                                                    <Setter Property="IsEnabled" Value="False" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding MinHeight, RelativeSource={RelativeSource TemplatedParent}}" Value="{StaticResource SUI.Control.Height.Compact}">
+                                                    <Setter Property="Width" Value="{StaticResource SUI.Control.PickerButtonWidth.Compact}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ToggleButton.Style>
+                                </ToggleButton>
 
-                            <Border x:Name="FocusBottom"
-                                    Grid.ColumnSpan="2"
-                                    Height="2"
-                                    Margin="{StaticResource SUI.Border.Thickness}"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Bottom"
-                                    Background="{StaticResource SUI.Brush.Accent}"
-                                    IsHitTestVisible="False"
-                                    Visibility="Collapsed" />
+                                <Popup x:Name="PART_Popup"
+                                       AllowsTransparency="True"
+                                       HorizontalOffset="-10"
+                                       IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                       Placement="Bottom"
+                                       PlacementTarget="{Binding ElementName=OuterBorder}"
+                                       PopupAnimation="Fade"
+                                       StaysOpen="False"
+                                       VerticalOffset="0">
+                                    <Grid Margin="{StaticResource SUI.Space.PopupMargin}"
+                                          RenderOptions.ClearTypeHint="Enabled"
+                                          SnapsToDevicePixels="True">
+                                        <Border Background="{StaticResource SUI.Brush.Surface}"
+                                                CornerRadius="{StaticResource SUI.Radius.Panel}"
+                                                IsHitTestVisible="False">
+                                            <Border.Effect>
+                                                <DropShadowEffect BlurRadius="12"
+                                                                  Direction="270"
+                                                                  ShadowDepth="3"
+                                                                  Opacity="0.14"
+                                                                  Color="{Binding Path=Color, Source={StaticResource SUI.Brush.Shadow}}" />
+                                            </Border.Effect>
+                                        </Border>
+                                        <Border Padding="{StaticResource SUI.Space.CalendarPadding}"
+                                                Background="{StaticResource SUI.Brush.Surface}"
+                                                BorderBrush="{StaticResource SUI.Brush.Border}"
+                                                BorderThickness="{StaticResource SUI.Border.Thickness}"
+                                                CornerRadius="{StaticResource SUI.Radius.Panel}"
+                                                SnapsToDevicePixels="True">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
 
-                            <Popup x:Name="PART_Popup"
-                                   AllowsTransparency="True"
-                                   HorizontalOffset="-8"
-                                   IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-                                   Placement="Bottom"
-                                   PlacementTarget="{Binding ElementName=OuterBorder}"
-                                   StaysOpen="False"
-                                   VerticalOffset="4">
-                                <Border Margin="8,0,8,12"
-                                        Padding="{StaticResource SUI.Space.CalendarPadding}"
-                                        Background="{StaticResource SUI.Brush.Surface}"
-                                        BorderBrush="{StaticResource SUI.Brush.Border}"
-                                        BorderThickness="{StaticResource SUI.Border.Thickness}"
-                                        CornerRadius="{StaticResource SUI.Radius.Panel}"
-                                        SnapsToDevicePixels="True">
-                                    <Border.Effect>
-                                        <DropShadowEffect BlurRadius="10" Direction="270" Opacity="0.14" ShadowDepth="2" />
-                                    </Border.Effect>
-                                    <StackPanel>
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
+                                                    <Calendar x:Name="PART_Calendar"
+                                                              Grid.Column="0"
+                                                              VerticalAlignment="Top"
+                                                              Background="Transparent"
+                                                              BorderThickness="0" />
 
-                                            <Calendar x:Name="PART_Calendar"
-                                                      Grid.Column="0"
-                                                      VerticalAlignment="Top"
-                                                      Background="Transparent"
-                                                      BorderThickness="0" />
+                                                    <Border Grid.Column="1"
+                                                            Width="{StaticResource SUI.Border.StrokeThickness}"
+                                                            Margin="6,4,8,4"
+                                                            Background="{StaticResource SUI.Brush.BorderSubtle}" />
 
-                                            <Border Grid.Column="1"
-                                                    Width="{StaticResource SUI.Border.StrokeThickness}"
-                                                    Margin="6,4,8,4"
-                                                    Background="{StaticResource SUI.Brush.Border}" />
+                                                    <Grid Grid.Column="2" VerticalAlignment="Top">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
 
-                                            <Grid Grid.Column="2" VerticalAlignment="Top">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
+                                                        <StackPanel Grid.Column="0">
+                                                            <TextBlock Margin="0,2,0,4"
+                                                                       HorizontalAlignment="Center"
+                                                                       FontSize="{StaticResource SUI.Font.Size.Caption}"
+                                                                       FontWeight="Medium"
+                                                                       Foreground="{StaticResource SUI.Brush.TextSecondary}"
+                                                                       Text="时" />
+                                                            <ListBox x:Name="PART_HourList"
+                                                                     Style="{StaticResource SUI.DateTimePicker.ColumnListStyle}" />
+                                                        </StackPanel>
 
-                                                <StackPanel Grid.Column="0">
-                                                    <TextBlock Margin="0,2,0,4"
-                                                               HorizontalAlignment="Center"
-                                                               FontSize="{StaticResource SUI.Font.Size.Caption}"
-                                                               FontWeight="SemiBold"
-                                                               Foreground="{StaticResource SUI.Brush.TextSecondary}"
-                                                               Text="时" />
-                                                    <ListBox x:Name="PART_HourList"
-                                                             Style="{StaticResource SUI.DateTimePicker.ColumnListStyle}" />
-                                                </StackPanel>
+                                                        <StackPanel Grid.Column="1" Margin="4,0,0,0">
+                                                            <TextBlock Margin="0,2,0,4"
+                                                                       HorizontalAlignment="Center"
+                                                                       FontSize="{StaticResource SUI.Font.Size.Caption}"
+                                                                       FontWeight="Medium"
+                                                                       Foreground="{StaticResource SUI.Brush.TextSecondary}"
+                                                                       Text="分" />
+                                                            <ListBox x:Name="PART_MinuteList"
+                                                                     Style="{StaticResource SUI.DateTimePicker.ColumnListStyle}" />
+                                                        </StackPanel>
 
-                                                <StackPanel Grid.Column="1" Margin="4,0,0,0">
-                                                    <TextBlock Margin="0,2,0,4"
-                                                               HorizontalAlignment="Center"
-                                                               FontSize="{StaticResource SUI.Font.Size.Caption}"
-                                                               FontWeight="SemiBold"
-                                                               Foreground="{StaticResource SUI.Brush.TextSecondary}"
-                                                               Text="分" />
-                                                    <ListBox x:Name="PART_MinuteList"
-                                                             Style="{StaticResource SUI.DateTimePicker.ColumnListStyle}" />
-                                                </StackPanel>
+                                                        <StackPanel x:Name="SecondColumn" Grid.Column="2" Margin="4,0,0,0">
+                                                            <TextBlock Margin="0,2,0,4"
+                                                                       HorizontalAlignment="Center"
+                                                                       FontSize="{StaticResource SUI.Font.Size.Caption}"
+                                                                       FontWeight="Medium"
+                                                                       Foreground="{StaticResource SUI.Brush.TextSecondary}"
+                                                                       Text="秒" />
+                                                            <ListBox x:Name="PART_SecondList"
+                                                                     Style="{StaticResource SUI.DateTimePicker.ColumnListStyle}" />
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Grid>
 
-                                                <StackPanel x:Name="SecondColumn" Grid.Column="2" Margin="4,0,0,0">
-                                                    <TextBlock Margin="0,2,0,4"
-                                                               HorizontalAlignment="Center"
-                                                               FontSize="{StaticResource SUI.Font.Size.Caption}"
-                                                               FontWeight="SemiBold"
-                                                               Foreground="{StaticResource SUI.Brush.TextSecondary}"
-                                                               Text="秒" />
-                                                    <ListBox x:Name="PART_SecondList"
-                                                             Style="{StaticResource SUI.DateTimePicker.ColumnListStyle}" />
-                                                </StackPanel>
-                                            </Grid>
-                                        </Grid>
+                                                <Border Height="{StaticResource SUI.Border.StrokeThickness}"
+                                                        Margin="0,8,0,8"
+                                                        Background="{StaticResource SUI.Brush.BorderSubtle}" />
 
-                                        <Border Height="{StaticResource SUI.Border.StrokeThickness}"
-                                                Margin="0,8,0,8"
-                                                Background="{StaticResource SUI.Brush.Border}" />
+                                                <DockPanel LastChildFill="False">
+                                                    <Button x:Name="PART_NowButton"
+                                                            Content="此刻"
+                                                            DockPanel.Dock="Left"
+                                                            Margin="0,0,4,0"
+                                                            Style="{StaticResource SUI.Button.Compact}" />
+                                                    <Button x:Name="PART_TodayButton"
+                                                            Content="今天"
+                                                            DockPanel.Dock="Left"
+                                                            Margin="0,0,4,0"
+                                                            Style="{StaticResource SUI.Button.Compact}" />
+                                                    <Button x:Name="PART_ClearButton"
+                                                            Content="清除"
+                                                            DockPanel.Dock="Left"
+                                                            Style="{StaticResource SUI.Button.Compact}" />
+                                                    <Button x:Name="PART_ConfirmButton"
+                                                            Content="确定"
+                                                            DockPanel.Dock="Right"
+                                                            Padding="12,0"
+                                                            Style="{StaticResource SUI.Button.Primary.Compact}" />
+                                                </DockPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </Popup>
+                            </Grid>
+                        </Border>
 
-                                        <DockPanel LastChildFill="False">
-                                            <Button x:Name="PART_NowButton"
-                                                    Content="此刻"
-                                                    DockPanel.Dock="Left"
-                                                    Margin="0,0,4,0"
-                                                    Style="{StaticResource SUI.Button.Compact}" />
-                                            <Button x:Name="PART_TodayButton"
-                                                    Content="今天"
-                                                    DockPanel.Dock="Left"
-                                                    Margin="0,0,4,0"
-                                                    Style="{StaticResource SUI.Button.Compact}" />
-                                            <Button x:Name="PART_ClearButton"
-                                                    Content="清除"
-                                                    DockPanel.Dock="Left"
-                                                    Style="{StaticResource SUI.Button.Compact}" />
-                                            <Button x:Name="PART_ConfirmButton"
-                                                    Content="确定"
-                                                    DockPanel.Dock="Right"
-                                                    Padding="12,0"
-                                                    Style="{StaticResource SUI.Button.Primary.Compact}" />
-                                        </DockPanel>
-                                    </StackPanel>
-                                </Border>
-                            </Popup>
-                        </Grid>
-                    </Border>
+                        <Border x:Name="BottomLip"
+                                BorderBrush="{StaticResource SUI.Brush.ControlBorderBottom}"
+                                BorderThickness="0,0,0,1"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                IsHitTestVisible="False"
+                                SnapsToDevicePixels="True" />
+
+                        <Border x:Name="FocusBottom"
+                                Height="2"
+                                Margin="1,0,1,0"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Bottom"
+                                Background="{StaticResource SUI.Brush.Accent}"
+                                CornerRadius="0,0,5,5"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                RenderTransformOrigin="0.5,1">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="FocusScale" ScaleX="1" ScaleY="1" />
+                            </Border.RenderTransform>
+                        </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger SourceName="PART_TextBox" Property="Text" Value="">
                             <Setter TargetName="Placeholder" Property="Visibility" Value="Visible" />
@@ -336,23 +381,40 @@
                                 <Condition Property="IsKeyboardFocusWithin" Value="True" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="FocusBottom" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="FocusBottom" Property="Opacity" Value="1" />
+                            <Setter TargetName="BottomLip" Property="BorderBrush" Value="Transparent" />
+                            <Setter TargetName="OuterBorder" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderHover}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="FocusBottom" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.12" FillBehavior="Stop" />
+                                        <DoubleAnimation Storyboard.TargetName="FocusScale" Storyboard.TargetProperty="ScaleX" From="0.25" To="1" Duration="0:0:0.18" FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
                         </MultiTrigger>
                         <Trigger Property="IsDropDownOpen" Value="True">
-                            <Setter TargetName="FocusBottom" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="FocusBottom" Property="Opacity" Value="1" />
+                            <Setter TargetName="BottomLip" Property="BorderBrush" Value="Transparent" />
                         </Trigger>
                         <Trigger Property="IsReadOnly" Value="True">
                             <Setter TargetName="OuterBorder" Property="Background" Value="{StaticResource SUI.Brush.SurfaceAlt}" />
                         </Trigger>
                         <Trigger Property="Validation.HasError" Value="True">
                             <Setter TargetName="OuterBorder" Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
+                            <Setter TargetName="BottomLip" Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
                             <Setter TargetName="FocusBottom" Property="Background" Value="{StaticResource SUI.Brush.Danger}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
+                            <Setter TargetName="BottomLip" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="OuterBorder" Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
-                            <Setter TargetName="OuterBorder" Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
-                            <Setter TargetName="FocusBottom" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="OuterBorder" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
+                            <Setter TargetName="FocusBottom" Property="Opacity" Value="0" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

@@ -13,7 +13,7 @@ namespace SUI;
 /// </summary>
 public partial class SUICard : UserControl, ICommandSource
 {
-    private static readonly SolidColorBrush DefaultIconBrush = CreateFrozenBrush("#4C79FF");
+    private static readonly SolidColorBrush DefaultIconBrush = CreateFrozenBrush("#0F6CBD");
     private bool _canExecute = true;
 
     public SUICard()
@@ -75,7 +75,7 @@ public partial class SUICard : UserControl, ICommandSource
     public static readonly DependencyProperty IconGlyphProperty =
         DependencyProperty.Register(nameof(IconGlyph), typeof(string), typeof(SUICard), new PropertyMetadata(null));
 
-    /// <summary>左侧图标区域背景画刷（默认 #4C79FF）。</summary>
+    /// <summary>左侧图标区域背景画刷（默认 #0F6CBD）。</summary>
     public Brush IconColor
     {
         get => (Brush)GetValue(IconColorProperty);

@@ -11,7 +11,7 @@
     </ControlTemplate>
 
     <Style TargetType="{x:Type TextBox}">
-        <Setter Property="Background" Value="{StaticResource SUI.Brush.Surface}" />
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.ControlFill}" />
         <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
         <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
         <Setter Property="BorderThickness" Value="{StaticResource SUI.Border.Thickness}" />
@@ -22,7 +22,7 @@
         <Setter Property="FontFamily" Value="{StaticResource SUI.Font.Family}" />
         <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Body}" />
         <Setter Property="SelectionBrush" Value="{StaticResource SUI.Brush.Accent}" />
-        <Setter Property="SelectionOpacity" Value="0.3" />
+        <Setter Property="SelectionOpacity" Value="0.24" />
         <Setter Property="Validation.ErrorTemplate" Value="{StaticResource SUI.TextBox.EmptyValidationTemplate}" />
         <Setter Property="ToolTip" Value="{Binding Path=(Validation.Errors)[0].ErrorContent, RelativeSource={RelativeSource Self}}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -30,44 +30,82 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type TextBox}">
-                    <Border x:Name="Chrome"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource SUI.Radius.Control}"
-                            SnapsToDevicePixels="True">
-                        <Grid>
-                            <TextBlock x:Name="Placeholder"
-                                       Margin="{TemplateBinding Padding}"
-                                       Padding="{StaticResource SUI.Space.PlaceholderInset}"
-                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                       Foreground="{StaticResource SUI.Brush.TextDisabled}"
-                                       IsHitTestVisible="False"
-                                       Text="{TemplateBinding local:TextBoxAssist.PlaceholderText}"
-                                       TextTrimming="CharacterEllipsis"
-                                       Visibility="Collapsed" />
-                            <ScrollViewer x:Name="PART_ContentHost"
-                                          Margin="{TemplateBinding Padding}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            <Border x:Name="FocusBottom"
-                                    Height="2"
-                                    Margin="{StaticResource SUI.Border.Thickness}"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Bottom"
-                                    Background="{StaticResource SUI.Brush.Accent}"
-                                    IsHitTestVisible="False"
-                                    Visibility="Collapsed" />
-                        </Grid>
-                    </Border>
+                    <Grid SnapsToDevicePixels="True">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <TextBlock x:Name="Placeholder"
+                                           Margin="{TemplateBinding Padding}"
+                                           Padding="{StaticResource SUI.Space.PlaceholderInset}"
+                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                           Foreground="{StaticResource SUI.Brush.TextPlaceholder}"
+                                           IsHitTestVisible="False"
+                                           Text="{TemplateBinding local:TextBoxAssist.PlaceholderText}"
+                                           TextTrimming="CharacterEllipsis"
+                                           Visibility="Collapsed" />
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              Margin="0"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Grid>
+                        </Border>
+                        <Border x:Name="BottomLip"
+                                BorderBrush="{StaticResource SUI.Brush.ControlBorderBottom}"
+                                BorderThickness="0,0,0,1"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                IsHitTestVisible="False"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="FocusBottom"
+                                Height="2"
+                                Margin="1,0,1,0"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Bottom"
+                                Background="{StaticResource SUI.Brush.Accent}"
+                                CornerRadius="0,0,5,5"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                RenderTransformOrigin="0.5,1">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="FocusScale" ScaleX="1" ScaleY="1" />
+                            </Border.RenderTransform>
+                        </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsKeyboardFocusWithin" Value="True" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="FocusBottom" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="FocusBottom" Property="Opacity" Value="1" />
+                            <Setter TargetName="BottomLip" Property="BorderBrush" Value="Transparent" />
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderHover}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="FocusBottom"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         From="0"
+                                                         To="1"
+                                                         Duration="0:0:0.12"
+                                                         FillBehavior="Stop" />
+                                        <DoubleAnimation Storyboard.TargetName="FocusScale"
+                                                         Storyboard.TargetProperty="ScaleX"
+                                                         From="0.25"
+                                                         To="1"
+                                                         Duration="0:0:0.18"
+                                                         FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
                         </MultiTrigger>
                         <Trigger Property="Text" Value="">
                             <Setter TargetName="Placeholder" Property="Visibility" Value="Visible" />
@@ -78,10 +116,12 @@
                         </Trigger>
                         <Trigger Property="Validation.HasError" Value="True">
                             <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
+                            <Setter TargetName="BottomLip" Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
                             <Setter TargetName="FocusBottom" Property="Background" Value="{StaticResource SUI.Brush.Danger}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="FocusBottom" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="BottomLip" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="FocusBottom" Property="Opacity" Value="0" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -101,7 +141,7 @@
             <Trigger Property="IsEnabled" Value="False">
                 <Setter Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
                 <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
-                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
             </Trigger>
             <Trigger Property="AcceptsReturn" Value="True">
                 <Setter Property="Padding" Value="{StaticResource SUI.Space.TextBox.Padding.Multiline}" />
@@ -109,8 +149,92 @@
         </Style.Triggers>
     </Style>
 
+    <Style x:Key="SUI.PasswordBox.RevealButtonStyle" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextSecondary}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="ToolTip" Value="显示密码" />
+        <Setter Property="AutomationProperties.Name" Value="显示密码" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Grid Background="Transparent" SnapsToDevicePixels="True">
+                        <Border x:Name="ButtonOverlay"
+                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                CornerRadius="4"
+                                Opacity="0" />
+                        <Grid Width="16"
+                              Height="16"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              SnapsToDevicePixels="True">
+                            <Path Data="M 1.5,8 C 3.5,4.2 5.7,3 8,3 C 10.3,3 12.5,4.2 14.5,8 C 12.5,11.8 10.3,13 8,13 C 5.7,13 3.5,11.8 1.5,8 Z"
+                                  Fill="Transparent"
+                                  Stroke="{TemplateBinding Foreground}"
+                                  StrokeLineJoin="Round"
+                                  StrokeThickness="1.35" />
+                            <Ellipse Width="4.2"
+                                     Height="4.2"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     Stroke="{TemplateBinding Foreground}"
+                                     StrokeThickness="1.35" />
+                            <Path x:Name="EyeSlash"
+                                  Data="M 2.5,13.5 L 13.5,2.5"
+                                  Stroke="{TemplateBinding Foreground}"
+                                  StrokeEndLineCap="Round"
+                                  StrokeStartLineCap="Round"
+                                  StrokeThickness="1.5"
+                                  Visibility="Collapsed" />
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ButtonOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.1" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ButtonOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="ButtonOverlay" Property="Background" Value="{StaticResource SUI.Brush.OverlayPressed}" />
+                            <Setter TargetName="ButtonOverlay" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Accent}" />
+                            <Setter Property="ToolTip" Value="隐藏密码" />
+                            <Setter Property="AutomationProperties.Name" Value="隐藏密码" />
+                            <Setter TargetName="EyeSlash" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style TargetType="{x:Type PasswordBox}">
-        <Setter Property="Background" Value="{StaticResource SUI.Brush.Surface}" />
+        <Setter Property="local:TextBoxAssist.AttachPasswordHooks" Value="True" />
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.ControlFill}" />
         <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
         <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
         <Setter Property="BorderThickness" Value="{StaticResource SUI.Border.Thickness}" />
@@ -121,7 +245,7 @@
         <Setter Property="FontFamily" Value="{StaticResource SUI.Font.Family}" />
         <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Body}" />
         <Setter Property="SelectionBrush" Value="{StaticResource SUI.Brush.Accent}" />
-        <Setter Property="SelectionOpacity" Value="0.3" />
+        <Setter Property="SelectionOpacity" Value="0.24" />
         <Setter Property="Validation.ErrorTemplate" Value="{StaticResource SUI.TextBox.EmptyValidationTemplate}" />
         <Setter Property="ToolTip" Value="{Binding Path=(Validation.Errors)[0].ErrorContent, RelativeSource={RelativeSource Self}}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -129,55 +253,149 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type PasswordBox}">
-                    <Border x:Name="Chrome"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource SUI.Radius.Control}"
-                            SnapsToDevicePixels="True">
-                        <Grid>
-                            <TextBlock x:Name="Placeholder"
-                                       Margin="{TemplateBinding Padding}"
-                                       Padding="{StaticResource SUI.Space.PlaceholderInset}"
-                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                       Foreground="{StaticResource SUI.Brush.TextDisabled}"
-                                       IsHitTestVisible="False"
-                                       Text="{TemplateBinding local:TextBoxAssist.PlaceholderText}"
-                                       TextTrimming="CharacterEllipsis"
-                                       Visibility="Collapsed" />
-                            <ScrollViewer x:Name="PART_ContentHost"
-                                          Margin="{TemplateBinding Padding}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          Focusable="False"
-                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            <Border x:Name="FocusBottom"
-                                    Height="2"
-                                    Margin="{StaticResource SUI.Border.Thickness}"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Bottom"
-                                    Background="{StaticResource SUI.Brush.Accent}"
-                                    IsHitTestVisible="False"
-                                    Visibility="Collapsed" />
-                        </Grid>
-                    </Border>
+                    <Grid SnapsToDevicePixels="True">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="Placeholder"
+                                           Grid.Column="0"
+                                           Margin="{TemplateBinding Padding}"
+                                           Padding="{StaticResource SUI.Space.PlaceholderInset}"
+                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                           Foreground="{StaticResource SUI.Brush.TextPlaceholder}"
+                                           IsHitTestVisible="False"
+                                           Text="{TemplateBinding local:TextBoxAssist.PlaceholderText}"
+                                           TextTrimming="CharacterEllipsis"
+                                           Visibility="Collapsed" />
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              Grid.Column="0"
+                                              Margin="0"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              Focusable="False"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                <TextBox x:Name="PART_RevealTextBox"
+                                         Grid.Column="0"
+                                         Style="{x:Null}"
+                                         local:TextBoxAssist.IsRevealHost="True"
+                                         MinHeight="0"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Padding="{TemplateBinding Padding}"
+                                         Margin="0"
+                                         MaxLength="{TemplateBinding MaxLength}"
+                                         FontFamily="{TemplateBinding FontFamily}"
+                                         FontSize="{TemplateBinding FontSize}"
+                                         Foreground="{TemplateBinding Foreground}"
+                                         CaretBrush="{TemplateBinding CaretBrush}"
+                                         SelectionBrush="{TemplateBinding SelectionBrush}"
+                                         SelectionOpacity="0.24"
+                                         VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                         HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                         FocusVisualStyle="{x:Null}"
+                                         SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                         Visibility="Collapsed">
+                                    <TextBox.Template>
+                                        <ControlTemplate TargetType="{x:Type TextBox}">
+                                            <ScrollViewer x:Name="PART_ContentHost"
+                                                          Margin="0"
+                                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ControlTemplate>
+                                    </TextBox.Template>
+                                </TextBox>
+                                <ToggleButton x:Name="RevealButton"
+                                              Grid.Column="1"
+                                              VerticalAlignment="Center"
+                                              IsChecked="{Binding Path=(local:TextBoxAssist.IsPasswordRevealed), Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                              Style="{StaticResource SUI.PasswordBox.RevealButtonStyle}" />
+                            </Grid>
+                        </Border>
+                        <Border x:Name="BottomLip"
+                                BorderBrush="{StaticResource SUI.Brush.ControlBorderBottom}"
+                                BorderThickness="0,0,0,1"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                IsHitTestVisible="False"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="FocusBottom"
+                                Height="2"
+                                Margin="1,0,1,0"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Bottom"
+                                Background="{StaticResource SUI.Brush.Accent}"
+                                CornerRadius="0,0,5,5"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                RenderTransformOrigin="0.5,1">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="FocusScale" ScaleX="1" ScaleY="1" />
+                            </Border.RenderTransform>
+                        </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="local:TextBoxAssist.IsEmpty" Value="True">
                             <Setter TargetName="Placeholder" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="local:TextBoxAssist.ShowPasswordReveal" Value="False">
+                            <Setter TargetName="RevealButton" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="local:TextBoxAssist.IsPasswordRevealed" Value="True">
+                            <Setter TargetName="PART_ContentHost" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_RevealTextBox" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="MinHeight" Value="{StaticResource SUI.Control.Height.Compact}">
+                            <Setter TargetName="RevealButton" Property="Width" Value="24" />
+                            <Setter TargetName="RevealButton" Property="Height" Value="20" />
                         </Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsKeyboardFocusWithin" Value="True" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="FocusBottom" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="FocusBottom" Property="Opacity" Value="1" />
+                            <Setter TargetName="BottomLip" Property="BorderBrush" Value="Transparent" />
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderHover}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="FocusBottom"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         From="0"
+                                                         To="1"
+                                                         Duration="0:0:0.12"
+                                                         FillBehavior="Stop" />
+                                        <DoubleAnimation Storyboard.TargetName="FocusScale"
+                                                         Storyboard.TargetProperty="ScaleX"
+                                                         From="0.25"
+                                                         To="1"
+                                                         Duration="0:0:0.18"
+                                                         FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
                         </MultiTrigger>
                         <Trigger Property="Validation.HasError" Value="True">
                             <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
+                            <Setter TargetName="BottomLip" Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
                             <Setter TargetName="FocusBottom" Property="Background" Value="{StaticResource SUI.Brush.Danger}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="FocusBottom" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="BottomLip" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="FocusBottom" Property="Opacity" Value="0" />
+                            <Setter TargetName="RevealButton" Property="IsEnabled" Value="False" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -194,12 +412,12 @@
             <Trigger Property="IsEnabled" Value="False">
                 <Setter Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
                 <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
-                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
             </Trigger>
         </Style.Triggers>
     </Style>
 
-    <!-- 紧凑输入：用于参数网格等高密度布局，高度 28、左右内边距 6。 -->
+    <!-- 紧凑输入：用于参数网格等高密度布局，高度 28、左右内边距 8。 -->
     <Style x:Key="SUI.TextBox.Compact" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
         <Setter Property="MinHeight" Value="{StaticResource SUI.Control.Height.Compact}" />
         <Setter Property="Padding" Value="{StaticResource SUI.Space.TextBox.Padding.Compact}" />

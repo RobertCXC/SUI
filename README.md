@@ -30,11 +30,11 @@ SUI 的体验重点是**界面好看、动画流畅**。通过排版、留白、
 
 | 模块 | 组件 | 关键词 |
 | --- | --- | --- |
-| 状态与反馈 | `SUIBadge` / `SUIInfoBar` / `SUIToastHost` / `SUIDialog` / `SUIStepper` | 胶囊 / 圆角徽标 · 提示条（含紧凑态） · Toast · 模态确认 · 步骤条 |
-| 内容与设置 | `SUICard` / `SUISettingsCard` | 图标 · 标题 · 描述 · 交互与扩展插槽 · 设置条目 |
-| 输入与选择 | `SUINumberBox` / `FileUpload` / `TimePicker` / `SUIDateTimePicker` | 数值步进校验 · 文件拖放与单行模式 · 日期时间联动选择 |
-| 应用导航 | `SUINavigationView` / `SUINavigationItem` | 窄栏 / 横向宽栏 · 底部入口 · 统一选中 · 路由解耦 |
-| 视觉资源 | `SUIStyles.xaml` / `Styles/` / `Themes/` | 主题令牌 · 隐式与紧凑皮肤 · Button（含 Subtle）· Pill · DataGrid（含表内按钮） |
+| 状态与反馈 | `SUIBadge` / `SUIInfoBar` / `SUIToastHost` / `SUIDialog` / `SUIStepper` | 胶囊 / 圆角徽标 · 提示条（含紧凑态） · ClearType Toast · 模态确认 · 步骤条 |
+| 内容与设置 | `SUICard` / `SUISettingsCard` / `Expander` / `GroupBox` | 图标 · 标题 · 描述 · 交互与扩展插槽 · 四方向折叠 · 设置条目 |
+| 输入与选择 | `TextBox` / `PasswordBox` / `SUINumberBox` / `FileUpload` / `TimePicker` / `SUIDateTimePicker` | 占位提示 · 密码小眼睛明文切换 · 数值步进 · 文件拖放与单行模式 · 日期时间联动 |
+| 应用导航 | `SUINavigationView` / `SUINavigationItem` / `TabControlAssist` | 窄栏 / 横向宽栏 · 底部入口 · 统一选中 · 可关闭与横向滚动页签 |
+| 视觉资源 | `SUIStyles.xaml` / `Styles/` / `Themes/` | Fluent 3 设计令牌 · 隐式与紧凑皮肤 · Button（含 Subtle）· Pill · DataGrid（含表内按钮） |
 | 数据转换 | `Converters/` | 可见性 · 颜色 · 相等与多值比较 |
 
 ## ⟡ 设计语言
@@ -151,11 +151,9 @@ pwsh -File scripts/Build-Docs.ps1 -Check
 ## 🧭 文档导航
 
 - [在线网页说明书](https://robertcxc.github.io/SUI/) —— GitHub Pages 上的在线版本；克隆后也可打开 `docs/index.html` 离线阅读。
-- [使用说明](https://github.com/RobertCXC/SUI/blob/main/doc/使用手册.md) —— 完整接入流程与控件 API。
-- [网页说明书维护规范](https://github.com/RobertCXC/SUI/blob/main/doc/网页说明书维护规范.md) —— 内容来源、生成流程与验收规则。
-- [产品设计书](https://github.com/RobertCXC/SUI/blob/main/SUI-产品设计书.md) —— SUI 的核心体验方向与设计约定。
-- [产品定位与控件路线图](https://github.com/RobertCXC/SUI/blob/main/SUI-产品定位与精简控件路线图.md) —— 面向场景的产品范围、视觉系统与实施阶段。
-- [样式开发任务单](https://github.com/RobertCXC/SUI/blob/main/doc/样式开发任务单.md) —— 控件样式实现与验收约定。
+- [使用手册](https://github.com/RobertCXC/SUI/blob/main/doc/使用手册.md) —— 完整接入流程、设计令牌与控件 API（唯一正文源）。
+- [网页说明书维护规范](https://github.com/RobertCXC/SUI/blob/main/doc/网页说明书维护规范.md) —— 生成脚本、链接校验与验收规范。
+- [Gallery 示例指南](https://github.com/RobertCXC/SUI/blob/main/samples/SUI.Gallery/README.md) —— 10 个分类专页与本地交互验收清单。
 - [许可证](https://github.com/RobertCXC/SUI/blob/main/LICENSE) —— SUI UI License 1.0 自定义授权条款。
 
 ## 🗂️ 项目结构
@@ -164,21 +162,19 @@ pwsh -File scripts/Build-Docs.ps1 -Check
 SUI/
 ├─ .github/workflows/   # 文档站部署与版本发布流程
 ├─ Converters/          # WPF 值转换器
-├─ Controls/            # 通用控件（SUIBadge）
-├─ Navigation/          # 导航控件及相关代码
-├─ Styles/              # WPF 原生控件样式资源
-├─ Themes/              # 颜色令牌与控件默认主题资源
-├─ doc/                 # Markdown 使用手册与开发规范
-├─ docs/                # 生成的网页说明书及站点资源
+├─ Controls/            # 自定义与增强控件（SUIBadge / SUIInfoBar / SUIToastHost / SUIDialog / SUINumberBox 等）
+├─ Navigation/          # SUINavigationView 与 SUINavigationItem
+├─ Styles/              # WPF 原生控件与附加行为样式资源（含 TextBoxAssist / ComboBoxAssist / TabControlAssist）
+├─ Themes/              # Colors.xaml（颜色画刷）、Metrics.xaml（字体/圆角/间距/尺寸）与 Generic.xaml
+├─ doc/                 # Markdown 使用手册与维护规范
+├─ docs/                # 自动生成的网页说明书及静态资源
 ├─ samples/
-│  └─ SUI.Gallery/      # 可运行的控件 Gallery
-│     ├─ Pages/         # Gallery 分类页面
-│     └─ Examples/      # 页面使用的交互示例
-├─ scripts/             # 文档生成脚本与网页模板
-├─ SUICard.xaml         # 卡片控件
-├─ FileUpload.xaml      # 文件上传控件
-├─ TimePicker.xaml      # 时间选择控件
-├─ SUIStyles.xaml       # 样式资源总入口
+│  └─ SUI.Gallery/      # 按控件职责分区的 10 专题展示程序（Controls / Pages / Examples）
+├─ scripts/             # 文档生成脚本与 Release Notes 脚本
+├─ SUICard.xaml(.cs)    # 信息与交互卡片控件
+├─ FileUpload.xaml(.cs) # 本地文件选择与拖放控件
+├─ TimePicker.xaml(.cs) # 时间选择控件
+├─ SUIStyles.xaml       # 宿主应用统一样式入口
 ├─ SUI.csproj           # WPF 控件库项目
 └─ SUI.slnx             # 控件库与 Gallery 解决方案
 ```
@@ -203,9 +199,11 @@ SUI/
 构建全部目标框架：
 
 ```powershell
-$suiMsbuild = 'C:\Program Files\dotnet\sdk\10.0.302\MSBuild.exe'
-if (-not (Test-Path -LiteralPath $suiMsbuild -PathType Leaf)) {
-    throw '找不到 .NET SDK 10.0.302 的 MSBuild.exe'
+$suiMsbuild = Get-ChildItem 'C:\Program Files\dotnet\sdk\10.0.*\MSBuild.exe' -ErrorAction SilentlyContinue |
+    Sort-Object { [version]$_.Directory.Name } -Descending |
+    Select-Object -First 1 -ExpandProperty FullName
+if (-not $suiMsbuild) {
+    throw '找不到 .NET 10 SDK 的 MSBuild.exe'
 }
 & $suiMsbuild .\SUI.slnx /restore /t:Build /p:Configuration=Debug
 if ($LASTEXITCODE -ne 0) {

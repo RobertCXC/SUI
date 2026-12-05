@@ -24,35 +24,44 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ContextMenu}">
-                    <Border x:Name="PanelChrome"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource SUI.Radius.Panel}"
-                            Padding="{TemplateBinding Padding}"
-                            SnapsToDevicePixels="True">
-                        <Border.Effect>
-                            <DropShadowEffect BlurRadius="10"
-                                              ShadowDepth="2"
-                                              Opacity="0.15"
-                                              Color="{Binding Path=Color, Source={StaticResource SUI.Brush.Border}}" />
-                        </Border.Effect>
-                        <Border Background="Transparent"
+                    <Grid Margin="10,6,10,14"
+                          RenderOptions.ClearTypeHint="Enabled"
+                          SnapsToDevicePixels="True">
+                        <Border Background="{StaticResource SUI.Brush.Surface}"
                                 CornerRadius="{StaticResource SUI.Radius.Panel}"
-                                ClipToBounds="True"
-                                SnapsToDevicePixels="True">
-                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"
-                                            KeyboardNavigation.TabNavigation="Cycle"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                IsHitTestVisible="False">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="12"
+                                                  Direction="270"
+                                                  ShadowDepth="3"
+                                                  Opacity="0.14"
+                                                  Color="{Binding Path=Color, Source={StaticResource SUI.Brush.Shadow}}" />
+                            </Border.Effect>
                         </Border>
-                    </Border>
+                        <Border x:Name="PanelChrome"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{StaticResource SUI.Radius.Panel}"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <Border Background="Transparent"
+                                    CornerRadius="{StaticResource SUI.Radius.PanelInner}"
+                                    ClipToBounds="True"
+                                    SnapsToDevicePixels="True">
+                                <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"
+                                                KeyboardNavigation.TabNavigation="Cycle"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                        </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="PanelChrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.Focus}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="PanelChrome" Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
-                            <Setter TargetName="PanelChrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                            <Setter TargetName="PanelChrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -78,71 +87,82 @@
                     <Grid Background="{TemplateBinding Background}"
                           SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
                         <Border x:Name="ItemChrome"
+                                Margin="1"
                                 CornerRadius="{StaticResource SUI.Radius.Control}"
-                                SnapsToDevicePixels="True">
-                            <Grid Margin="{TemplateBinding Padding}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition x:Name="IconColumn" Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition x:Name="GestureColumn" Width="Auto" />
-                                    <ColumnDefinition x:Name="ArrowColumn" Width="Auto" />
-                                </Grid.ColumnDefinitions>
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="HoverOverlay"
+                                Margin="1"
+                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
+                        <Grid Margin="{TemplateBinding Padding}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition x:Name="IconColumn" Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition x:Name="GestureColumn" Width="Auto" />
+                                <ColumnDefinition x:Name="ArrowColumn" Width="Auto" />
+                            </Grid.ColumnDefinitions>
 
-                                <ContentPresenter x:Name="IconPresenter"
-                                                  Grid.Column="0"
-                                                  MinWidth="{StaticResource SUI.Control.MenuIconColumnWidth}"
-                                                  HorizontalAlignment="Center"
-                                                  VerticalAlignment="Center"
-                                                  ContentSource="Icon"
-                                                  RecognizesAccessKey="True"
-                                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            <ContentPresenter x:Name="IconPresenter"
+                                              Grid.Column="0"
+                                              MinWidth="{StaticResource SUI.Control.MenuIconColumnWidth}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              ContentSource="Icon"
+                                              RecognizesAccessKey="True"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
 
-                                <Path x:Name="CheckMark"
-                                      Grid.Column="0"
-                                      Width="{StaticResource SUI.Space.3}"
-                                      Height="{StaticResource SUI.Space.3}"
-                                      HorizontalAlignment="Center"
-                                      VerticalAlignment="Center"
-                                      Data="M 1,6 L 4,10 L 11,2"
-                                      Fill="Transparent"
-                                      Stroke="{StaticResource SUI.Brush.Text}"
-                                      StrokeEndLineCap="Round"
-                                      StrokeLineJoin="Round"
-                                      StrokeStartLineCap="Round"
-                                      StrokeThickness="1.5"
-                                      Visibility="Collapsed" />
+                            <Path x:Name="CheckMark"
+                                  Grid.Column="0"
+                                  Width="{StaticResource SUI.Space.3}"
+                                  Height="{StaticResource SUI.Space.3}"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Data="M 1,6 L 4,10 L 11,2"
+                                  Fill="Transparent"
+                                  Stroke="{StaticResource SUI.Brush.Text}"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  StrokeStartLineCap="Round"
+                                  StrokeThickness="1.5"
+                                  Visibility="Collapsed" />
 
-                                <ContentPresenter Grid.Column="1"
-                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                  ContentSource="Header"
-                                                  RecognizesAccessKey="True"
-                                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            <ContentPresenter Grid.Column="1"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              ContentSource="Header"
+                                              RecognizesAccessKey="True"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
 
-                                <TextBlock x:Name="GestureText"
-                                           Grid.Column="2"
-                                           Margin="{StaticResource SUI.Space.MenuGestureMargin}"
-                                           VerticalAlignment="Center"
-                                           Foreground="{StaticResource SUI.Brush.TextSecondary}"
-                                           Text="{TemplateBinding InputGestureText}"
-                                           TextAlignment="Right" />
+                            <TextBlock x:Name="GestureText"
+                                       Grid.Column="2"
+                                       Margin="{StaticResource SUI.Space.MenuGestureMargin}"
+                                       VerticalAlignment="Center"
+                                       Foreground="{StaticResource SUI.Brush.TextSecondary}"
+                                       Text="{TemplateBinding InputGestureText}"
+                                       TextAlignment="Right" />
 
-                                <Path x:Name="SubmenuArrow"
-                                      Grid.Column="3"
-                                      Width="6"
-                                      Height="8"
-                                      Margin="{StaticResource SUI.Space.MenuArrowMargin}"
-                                      HorizontalAlignment="Center"
-                                      VerticalAlignment="Center"
-                                      Data="M 0,0 L 4,4 L 0,8"
-                                      Fill="Transparent"
-                                      Stretch="Fill"
-                                      Stroke="{StaticResource SUI.Brush.TextSecondary}"
-                                      StrokeThickness="1.5" />
-                            </Grid>
-                        </Border>
+                            <Path x:Name="SubmenuArrow"
+                                  Grid.Column="3"
+                                  Width="5"
+                                  Height="8"
+                                  Margin="{StaticResource SUI.Space.MenuArrowMargin}"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Data="M 0,0 L 4,4 L 0,8"
+                                  Fill="Transparent"
+                                  Stretch="Fill"
+                                  Stroke="{StaticResource SUI.Brush.TextSecondary}"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  StrokeStartLineCap="Round"
+                                  StrokeThickness="1.5" />
+                        </Grid>
 
                         <Border x:Name="FocusOutline"
+                                Margin="1"
                                 BorderBrush="Transparent"
                                 BorderThickness="{StaticResource SUI.Border.FocusThickness}"
                                 CornerRadius="{StaticResource SUI.Radius.Control}"
@@ -151,37 +171,48 @@
                         <Popup x:Name="PART_Popup"
                                AllowsTransparency="True"
                                Focusable="False"
+                               HorizontalOffset="-8"
                                IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                                Placement="Right"
                                PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
                                PopupAnimation="Fade"
-                               SnapsToDevicePixels="True">
-                            <Border Background="{StaticResource SUI.Brush.Surface}"
-                                    BorderBrush="{StaticResource SUI.Brush.Border}"
-                                    BorderThickness="{StaticResource SUI.Border.Thickness}"
-                                    CornerRadius="{StaticResource SUI.Radius.Panel}"
-                                    Padding="{StaticResource SUI.Space.MenuPanelPadding}"
-                                    SnapsToDevicePixels="True">
-                                <Border.Effect>
-                                    <DropShadowEffect BlurRadius="10"
-                                                      ShadowDepth="2"
-                                                      Opacity="0.15"
-                                                      Color="{Binding Path=Color, Source={StaticResource SUI.Brush.Border}}" />
-                                </Border.Effect>
-                                <Border Background="Transparent"
+                               SnapsToDevicePixels="True"
+                               VerticalOffset="-4">
+                            <Grid Margin="10,4,10,14"
+                                  RenderOptions.ClearTypeHint="Enabled"
+                                  SnapsToDevicePixels="True">
+                                <Border Background="{StaticResource SUI.Brush.Surface}"
                                         CornerRadius="{StaticResource SUI.Radius.Panel}"
-                                        ClipToBounds="True"
-                                        SnapsToDevicePixels="True">
-                                    <ScrollViewer CanContentScroll="True"
-                                                  HorizontalScrollBarVisibility="Disabled"
-                                                  SnapsToDevicePixels="True"
-                                                  VerticalScrollBarVisibility="Auto">
-                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"
-                                                        KeyboardNavigation.TabNavigation="Cycle"
-                                                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
+                                        IsHitTestVisible="False">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="12"
+                                                          Direction="270"
+                                                          ShadowDepth="3"
+                                                          Opacity="0.14"
+                                                          Color="{Binding Path=Color, Source={StaticResource SUI.Brush.Shadow}}" />
+                                    </Border.Effect>
                                 </Border>
-                            </Border>
+                                <Border Background="{StaticResource SUI.Brush.Surface}"
+                                        BorderBrush="{StaticResource SUI.Brush.Border}"
+                                        BorderThickness="{StaticResource SUI.Border.Thickness}"
+                                        CornerRadius="{StaticResource SUI.Radius.Panel}"
+                                        Padding="{StaticResource SUI.Space.MenuPanelPadding}"
+                                        SnapsToDevicePixels="True">
+                                    <Border Background="Transparent"
+                                            CornerRadius="{StaticResource SUI.Radius.PanelInner}"
+                                            ClipToBounds="True"
+                                            SnapsToDevicePixels="True">
+                                        <ScrollViewer CanContentScroll="True"
+                                                      HorizontalScrollBarVisibility="Disabled"
+                                                      SnapsToDevicePixels="True"
+                                                      VerticalScrollBarVisibility="Auto">
+                                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"
+                                                            KeyboardNavigation.TabNavigation="Cycle"
+                                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </Border>
+                                </Border>
+                            </Grid>
                         </Popup>
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -194,8 +225,24 @@
                                 <Condition Property="IsMouseOver" Value="True" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="ItemChrome" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.11" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                            <MultiTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.ExitActions>
                         </MultiTrigger>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="ItemChrome" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
+                        </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="FocusOutline" Property="BorderBrush" Value="{StaticResource SUI.Brush.Focus}" />
                         </Trigger>
@@ -208,6 +255,8 @@
                             <Setter TargetName="GestureText" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="SubmenuArrow" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="PART_Popup" Property="Placement" Value="Bottom" />
+                            <Setter TargetName="PART_Popup" Property="HorizontalOffset" Value="-10" />
+                            <Setter TargetName="PART_Popup" Property="VerticalOffset" Value="0" />
                         </Trigger>
                         <Trigger Property="Role" Value="TopLevelItem">
                             <Setter TargetName="IconPresenter" Property="Visibility" Value="Collapsed" />
@@ -229,7 +278,7 @@
     </Style>
 
     <Style TargetType="{x:Type Separator}">
-        <Setter Property="Background" Value="{StaticResource SUI.Brush.Border}" />
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.BorderSubtle}" />
         <Setter Property="Height" Value="{StaticResource SUI.Border.StrokeThickness}" />
         <Setter Property="Margin" Value="{StaticResource SUI.Space.MenuSeparatorMargin}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />

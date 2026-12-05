@@ -5,8 +5,8 @@
     xmlns:sui="clr-namespace:SUI;assembly=SUI"
     xmlns:nav="clr-namespace:SUI.Navigation;assembly=SUI"
     Title="SUI Gallery · Small UI. Sharp Experience."
-    Width="1180"
-    Height="800"
+    Width="1220"
+    Height="820"
     MinWidth="1000"
     MinHeight="680"
     WindowStartupLocation="CenterScreen"
@@ -19,155 +19,139 @@
     PreviewKeyDown="OnPreviewKeyDown">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition
-                Height="76" />
+            <RowDefinition Height="72" />
             <RowDefinition />
-            <RowDefinition
-                Height="36" />
+            <RowDefinition Height="34" />
         </Grid.RowDefinitions>
-        <Border
-            Background="{StaticResource SUI.Brush.Surface}"
-            BorderBrush="{StaticResource SUI.Brush.Border}"
-            BorderThickness="0,0,0,1">
-            <Grid
-                Margin="24,0">
+
+        <Border Background="{StaticResource SUI.Brush.Surface}"
+                BorderBrush="{StaticResource SUI.Brush.Border}"
+                BorderThickness="0,0,0,1">
+            <Grid Margin="24,0">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition
-                        Width="230" />
-                    <ColumnDefinition />
-                    <ColumnDefinition
-                        Width="310" />
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="340" />
                 </Grid.ColumnDefinitions>
-                <StackPanel
-                    Orientation="Horizontal"
-                    VerticalAlignment="Center">
-                    <Border
-                        Background="{StaticResource SUI.Brush.Accent}"
-                        CornerRadius="8"
-                        Width="38"
-                        Height="38">
-                        <TextBlock
-                            Text="S"
-                            FontWeight="Bold"
-                            FontSize="23"
-                            Foreground="{StaticResource SUI.Brush.TextOnAccent}"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="{StaticResource SUI.Brush.Accent}"
+                            CornerRadius="8"
+                            Width="36"
+                            Height="36">
+                        <TextBlock Text="S"
+                                   FontWeight="Bold"
+                                   FontSize="22"
+                                   Foreground="{StaticResource SUI.Brush.TextOnAccent}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
                     </Border>
-                    <StackPanel
-                        Margin="12,0,0,0">
-                        <TextBlock
-                            Text="SUI Gallery"
-                            FontSize="18"
-                            FontWeight="SemiBold" />
-                        <TextBlock
-                            Text="Small UI. Sharp Experience."
-                            Style="{StaticResource Gallery.Muted}" />
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="SUI Gallery" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="Small UI. Sharp Experience." Style="{StaticResource Gallery.Muted}" />
                     </StackPanel>
                 </StackPanel>
-                <TextBlock
-                    Grid.Column="1"
-                    Text="WPF 控件与样式示例"
-                    VerticalAlignment="Center"
-                    Style="{StaticResource Gallery.Muted}" />
-                <StackPanel
-                    Grid.Column="2"
-                    VerticalAlignment="Center">
-                    <TextBlock
-                        Text="搜索示例 / Ctrl+K"
-                        Style="{StaticResource Gallery.Label}"
-                        Margin="0,0,0,4" />
-                    <TextBox
-                        x:Name="Search"
-                        sui:TextBoxAssist.PlaceholderText="例如：SUIDialog、紧凑表格"
-                        TextChanged="OnSearchChanged"
-                        AutomationProperties.Name="搜索示例"
-                        ToolTip="支持控件名、样式键或多个关键词。按 Enter 打开，Esc 清空。" />
+                <TextBlock Grid.Column="1"
+                           Text="WPF 原生控件与 Fluent 3 样式陈列馆 · 10 专题"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource Gallery.Muted}" />
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <TextBox x:Name="Search"
+                             sui:TextBoxAssist.PlaceholderText="搜索控件或样式（Ctrl+K，如 SUINumberBox）"
+                             TextChanged="OnSearchChanged"
+                             AutomationProperties.Name="搜索示例"
+                             ToolTip="支持控件名、样式键或多个关键词。按 Enter 打开，Esc 清空。" />
                 </StackPanel>
             </Grid>
         </Border>
-        <nav:SUINavigationView
-            Grid.Row="1"
-            x:Name="Navigation"
-            PaneWidth="216"
-            ItemHeight="52"
-            SelectionChanged="OnNavigationSelectionChanged">
+
+        <nav:SUINavigationView Grid.Row="1"
+                               x:Name="Navigation"
+                               PaneWidth="208"
+                               ItemHeight="40"
+                               SelectionChanged="OnNavigationSelectionChanged">
             <nav:SUINavigationView.ItemTemplate>
                 <DataTemplate>
-                    <Grid
-                        Margin="14,0">
+                    <Grid Margin="12,0">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition
-                                Width="32" />
-                            <ColumnDefinition />
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock
-                            Text="{Binding IconGlyph}"
-                            FontFamily="{StaticResource SUI.Font.Icon}"
-                            FontSize="18"
-                            VerticalAlignment="Center" />
-                        <TextBlock
-                            Grid.Column="1"
-                            Text="{Binding Title}"
-                            FontWeight="SemiBold"
-                            VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding IconGlyph}"
+                                   FontFamily="{StaticResource SUI.Font.Icon}"
+                                   FontSize="16"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding Title}"
+                                   FontWeight="Medium"
+                                   VerticalAlignment="Center" />
                     </Grid>
                 </DataTemplate>
             </nav:SUINavigationView.ItemTemplate>
+
             <Grid>
-                <ContentControl
-                    x:Name="PageHost"
-                    Focusable="False"
-                    Button.Click="OnPageAction" />
-                <Grid
-                    x:Name="SearchPanel"
-                    Visibility="Collapsed"
-                    Background="{StaticResource SUI.Brush.Background}"
-                    Margin="32,28,32,24">
+                <ContentControl x:Name="PageHost"
+                                Focusable="False"
+                                Button.Click="OnPageAction" />
+                <Grid x:Name="SearchPanel"
+                      Visibility="Collapsed"
+                      Background="{StaticResource SUI.Brush.Background}"
+                      Margin="32,28,32,24">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition />
                     </Grid.RowDefinitions>
                     <TextBlock Text="搜索结果" Style="{StaticResource Gallery.SectionTitle}" />
-                    <TextBlock x:Name="SearchSummary" Grid.Row="1"
+                    <TextBlock x:Name="SearchSummary"
+                               Grid.Row="1"
                                Style="{StaticResource Gallery.SectionDesc}"
                                AutomationProperties.LiveSetting="Polite" />
-                    <ListBox x:Name="SearchResults" Grid.Row="2"
+                    <ListBox x:Name="SearchResults"
+                             Grid.Row="2"
                              AutomationProperties.Name="匹配的示例"
                              VerticalAlignment="Top"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                              PreviewMouseLeftButtonUp="OnSearchResultClick">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <StackPanel Margin="8,6">
-                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
-                                    <TextBlock Text="{Binding Category}" Style="{StaticResource Gallery.Muted}" />
-                                </StackPanel>
+                                <Grid Margin="6,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding Category}" Style="{StaticResource Gallery.Muted}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding ControlTag}"
+                                               FontFamily="{StaticResource SUI.Font.Mono}"
+                                               FontSize="11"
+                                               Foreground="{StaticResource SUI.Brush.TextSecondary}"
+                                               VerticalAlignment="Center"
+                                               Margin="12,0,0,0" />
+                                </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
                 </Grid>
             </Grid>
         </nav:SUINavigationView>
-        <Border
-            Grid.Row="2"
-            Background="{StaticResource SUI.Brush.Surface}"
-            BorderBrush="{StaticResource SUI.Brush.Border}"
-            BorderThickness="0,1,0,0">
-            <DockPanel
-                Margin="24,0">
-                <TextBlock
-                    DockPanel.Dock="Right"
-                    Text="WPF     ·     Tab 切换焦点，Space 操作"
-                    VerticalAlignment="Center"
-                    Style="{StaticResource Gallery.Muted}" />
-                <TextBlock
-                    x:Name="Status"
-                    Text="就绪 · 所有示例均使用真实 SUI 控件"
-                    VerticalAlignment="Center"
-                    Style="{StaticResource Gallery.Muted}"
-                    AutomationProperties.LiveSetting="Polite" />
+
+        <Border Grid.Row="2"
+                Background="{StaticResource SUI.Brush.Surface}"
+                BorderBrush="{StaticResource SUI.Brush.Border}"
+                BorderThickness="0,1,0,0">
+            <DockPanel Margin="24,0">
+                <TextBlock DockPanel.Dock="Right"
+                           Text="WPF · Tab 切换焦点 · Space / Enter 操作 · Ctrl+K 检索"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource Gallery.Muted}" />
+                <TextBlock x:Name="Status"
+                           Text="就绪 · 所有示例均使用真实 SUI 控件"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource Gallery.Muted}"
+                           AutomationProperties.LiveSetting="Polite" />
             </DockPanel>
         </Border>
     </Grid>

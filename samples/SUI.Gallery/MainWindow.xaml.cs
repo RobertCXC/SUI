@@ -16,17 +16,20 @@ public partial class MainWindow : Window
 {
     private const string ManualUrl = "https://robertcxc.github.io/SUI/";
     private readonly Dictionary<string, UserControl> _cache = new();
-    private readonly (string Key, string Title, string Glyph, Func<UserControl> Create)[] _catalog =
+    private readonly (string Key, string Title, string Glyph, bool IsFooter, Func<UserControl> Create)[] _catalog =
     [
-        ("home", "概览", "\uE80F", () => new HomePage()),
-        ("buttons", "按钮与命令", "\uE8A7", () => new ButtonsPage()),
-        ("inputs", "输入与选择", "\uE70F", () => new InputsPage()),
-        ("data", "数据与布局", "\uE80A", () => new DataPage()),
-        ("containers", "容器与反馈", "\uE737", () => new ContainersPage()),
-        ("navigation", "应用导航", "\uE700", () => new NavigationPage()),
-        ("tokens", "设计基础", "\uE790", () => new TokensPage()),
+        ("home", "概览", "\uE80F", false, () => new HomePage()),
+        ("buttons", "按钮与菜单", "\uE8A7", false, () => new ButtonsPage()),
+        ("text-inputs", "文本与数值", "\uE70F", false, () => new TextInputsPage()),
+        ("selection", "选择与开关", "\uE73A", false, () => new SelectionPage()),
+        ("pickers", "日期、时间与文件", "\uE787", false, () => new PickersPage()),
+        ("data", "数据与列表", "\uE80A", false, () => new DataPage()),
+        ("containers", "容器与标签页", "\uE737", false, () => new ContainersPage()),
+        ("feedback", "反馈、弹窗与进度", "\uE946", false, () => new FeedbackPage()),
+        ("navigation", "应用导航", "\uE700", false, () => new NavigationPage()),
+        ("tokens", "设计基础", "\uE790", true, () => new TokensPage()),
     ];
-    private readonly List<SUINavigationItem> _items;
+    private readonly List<SUINavigationItem> _allItems;
     private List<SearchEntry>? _searchIndex;
 
     public MainWindow()
@@ -34,20 +37,35 @@ public partial class MainWindow : Window
         InitializeComponent();
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);
-        _items = _catalog.Select(page => new SUINavigationItem
+
+        var mainItems = new List<SUINavigationItem>();
+        var footerItems = new List<SUINavigationItem>();
+        _allItems = new List<SUINavigationItem>();
+
+        foreach (var page in _catalog)
         {
-            Key = page.Key,
-            Title = page.Title,
-            IconGlyph = page.Glyph,
-        }).ToList();
-        Navigation.ItemsSource = _items;
+            var navItem = new SUINavigationItem
+            {
+                Key = page.Key,
+                Title = page.Title,
+                IconGlyph = page.Glyph,
+            };
+            _allItems.Add(navItem);
+            if (page.IsFooter)
+                footerItems.Add(navItem);
+            else
+                mainItems.Add(navItem);
+        }
+
+        Navigation.ItemsSource = mainItems;
+        Navigation.FooterItemsSource = footerItems;
         Navigate("home");
     }
 
     private void Navigate(string key)
     {
         Search.Clear();
-        Navigation.SelectedItem = _items.First(item => item.Key == key);
+        Navigation.SelectedItem = _allItems.First(item => item.Key == key);
     }
 
     private UserControl GetPage(string key)
@@ -97,7 +115,7 @@ public partial class MainWindow : Window
 
         _searchIndex ??= BuildSearchIndex();
         var matches = _searchIndex.Where(entry => terms.All(term => Contains(entry.Text, term)))
-            .OrderByDescending(entry => terms.Count(term => Contains(entry.Title, term)))
+            .OrderByDescending(entry => terms.Count(term => Contains(entry.Title, term) || Contains(entry.ControlTag, term)))
             .ThenByDescending(entry => terms.Count(term => Contains(entry.Example.SearchKeywords, term)))
             .ToList();
 
@@ -108,7 +126,7 @@ public partial class MainWindow : Window
         SearchResults.SelectedIndex = matches.Count == 0 ? -1 : 0;
         if (matches.Count > 0) SearchResults.ScrollIntoView(matches[0]);
         SearchSummary.Text = matches.Count == 0
-            ? "没有匹配的示例。试试「数值框」「弹窗」或「SUI.DataGrid.Compact」。"
+            ? "没有匹配的示例。试试「SUINumberBox」「弹窗」「SUI.Switch」或「SUI.DataGrid.Compact」。"
             : $"找到 {matches.Count} 个示例。按 ↑ / ↓ 选择，Enter 打开，Esc 返回。";
     }
 
@@ -173,7 +191,7 @@ public partial class MainWindow : Window
             if (ancestor is ScrollViewer scrollViewer)
             {
                 var top = example.TranslatePoint(new Point(), scrollViewer).Y;
-                scrollViewer.ScrollToVerticalOffset(Math.Max(0, scrollViewer.VerticalOffset + top - 12));
+                scrollViewer.ScrollToVerticalOffset(Math.Max(0, scrollViewer.VerticalOffset + top - 16));
             }
         }));
     }
@@ -206,6 +224,7 @@ public partial class MainWindow : Window
         public string Category { get; } = category;
         public Example Example { get; } = example;
         public string Title => Example.Title;
-        public string Text { get; } = $"{category} {example.Title} {example.SearchKeywords} {example.Description} {example.Hint}".Normalize(NormalizationForm.FormKC);
+        public string ControlTag => Example.ControlTag ?? string.Empty;
+        public string Text { get; } = $"{category} {example.Title} {example.ControlTag} {example.SearchKeywords} {example.Description} {example.Hint}".Normalize(NormalizationForm.FormKC);
     }
 }

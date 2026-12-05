@@ -73,26 +73,45 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type ToggleButton}">
-                            <Border x:Name="Chrome"
-                                    Margin="2"
-                                    Background="{TemplateBinding Background}"
-                                    CornerRadius="{StaticResource SUI.Radius.Control}"
-                                    SnapsToDevicePixels="True">
+                            <Grid Margin="2" SnapsToDevicePixels="True">
+                                <Border x:Name="Chrome"
+                                        Background="{TemplateBinding Background}"
+                                        CornerRadius="{StaticResource SUI.Radius.CheckBox}"
+                                        SnapsToDevicePixels="True" />
+                                <Border x:Name="HoverOverlay"
+                                        Background="{StaticResource SUI.Brush.OverlayHover}"
+                                        CornerRadius="{StaticResource SUI.Radius.CheckBox}"
+                                        IsHitTestVisible="False"
+                                        Opacity="0"
+                                        SnapsToDevicePixels="True" />
                                 <TextBlock HorizontalAlignment="Center"
                                            VerticalAlignment="Center"
                                            FontFamily="{StaticResource SUI.Font.Icon}"
                                            FontSize="{StaticResource SUI.Font.Size.Body}"
                                            Foreground="{TemplateBinding Foreground}"
                                            Text="&#xE823;" />
-                            </Border>
+                            </Grid>
                             <ControlTemplate.Triggers>
                                 <MultiTrigger>
                                     <MultiTrigger.Conditions>
                                         <Condition Property="IsMouseOver" Value="True" />
                                         <Condition Property="IsEnabled" Value="True" />
                                     </MultiTrigger.Conditions>
-                                    <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
                                     <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+                                    <MultiTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.11" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </MultiTrigger.EnterActions>
+                                    <MultiTrigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </MultiTrigger.ExitActions>
                                 </MultiTrigger>
                                 <MultiTrigger>
                                     <MultiTrigger.Conditions>
@@ -113,221 +132,274 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <Border x:Name="OuterBorder"
-            BorderThickness="{StaticResource SUI.Border.Thickness}"
-            CornerRadius="{StaticResource SUI.Radius.Control}"
-            SnapsToDevicePixels="True">
-        <Border.Style>
-            <Style TargetType="{x:Type Border}">
-                <Setter Property="Background" Value="{StaticResource SUI.Brush.Surface}" />
-                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
-                <Style.Triggers>
-                    <MultiDataTrigger>
-                        <MultiDataTrigger.Conditions>
-                            <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
-                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
-                        </MultiDataTrigger.Conditions>
-                        <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderHover}" />
-                    </MultiDataTrigger>
-                    <DataTrigger Binding="{Binding IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
-                        <Setter Property="Background" Value="{StaticResource SUI.Brush.SurfaceAlt}" />
-                    </DataTrigger>
-                    <DataTrigger Binding="{Binding Path=(Validation.HasError), RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
-                        <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
-                    </DataTrigger>
-                    <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="False">
-                        <Setter Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
-                        <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-        </Border.Style>
+    <Grid SnapsToDevicePixels="True">
+        <Border x:Name="OuterBorder"
+                BorderThickness="{StaticResource SUI.Border.Thickness}"
+                CornerRadius="{StaticResource SUI.Radius.Control}"
+                SnapsToDevicePixels="True">
+            <Border.Style>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="Background" Value="{StaticResource SUI.Brush.ControlFill}" />
+                    <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
+                                <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderHover}" />
+                        </MultiDataTrigger>
+                        <DataTrigger Binding="{Binding IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                            <Setter Property="Background" Value="{StaticResource SUI.Brush.SurfaceAlt}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Path=(Validation.HasError), RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                            <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="False">
+                            <Setter Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
 
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-            <TextBlock x:Name="PlaceholderBlock"
-                       Grid.Column="0"
-                       Margin="{Binding Padding, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                       Padding="{StaticResource SUI.Space.PlaceholderInset}"
-                       VerticalAlignment="Center"
-                       Foreground="{StaticResource SUI.Brush.TextDisabled}"
-                       IsHitTestVisible="False"
-                       Text="{Binding PlaceholderText, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                       TextTrimming="CharacterEllipsis"
-                       Visibility="Collapsed" />
+                <TextBlock x:Name="PlaceholderBlock"
+                           Grid.Column="0"
+                           Margin="{Binding Padding, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                           Padding="{StaticResource SUI.Space.PlaceholderInset}"
+                           VerticalAlignment="Center"
+                           Foreground="{StaticResource SUI.Brush.TextPlaceholder}"
+                           IsHitTestVisible="False"
+                           Text="{Binding PlaceholderText, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                           TextTrimming="CharacterEllipsis"
+                           Visibility="Collapsed" />
 
-            <TextBox x:Name="PART_TextBox"
-                     Grid.Column="0"
-                     Style="{x:Null}"
-                     MinHeight="0"
-                     Padding="{Binding Padding, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                     Background="Transparent"
-                     BorderThickness="0"
-                     FontFamily="{Binding FontFamily, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                     FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                     HorizontalContentAlignment="Stretch"
-                     VerticalContentAlignment="Center"
-                     IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                     IsEnabled="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                     SelectionBrush="{StaticResource SUI.Brush.Accent}"
-                     SelectionOpacity="0.3"
-                     AutomationProperties.Name="时间输入">
-                <TextBox.Template>
-                    <ControlTemplate TargetType="{x:Type TextBox}">
-                        <ScrollViewer x:Name="PART_ContentHost"
-                                      Margin="{TemplateBinding Padding}"
-                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                      SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                    </ControlTemplate>
-                </TextBox.Template>
-            </TextBox>
+                <TextBox x:Name="PART_TextBox"
+                         Grid.Column="0"
+                         Style="{x:Null}"
+                         MinHeight="0"
+                         Padding="{Binding Padding, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         FontFamily="{Binding FontFamily, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                         FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                         Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                         HorizontalContentAlignment="Stretch"
+                         VerticalContentAlignment="Center"
+                         IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                         IsEnabled="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                         SelectionBrush="{StaticResource SUI.Brush.Accent}"
+                         SelectionOpacity="0.24"
+                         AutomationProperties.Name="时间输入">
+                    <TextBox.Template>
+                        <ControlTemplate TargetType="{x:Type TextBox}">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="0"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </ControlTemplate>
+                    </TextBox.Template>
+                </TextBox>
 
-            <ToggleButton x:Name="PART_ToggleButton"
-                          Grid.Column="1"
-                          AutomationProperties.Name="选择时间"
-                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=UserControl}}">
-                <ToggleButton.Style>
-                    <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource SUI.TimePicker.ToggleButtonStyle}">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding MinHeight, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="{StaticResource SUI.Control.Height.Compact}">
-                                <Setter Property="Width" Value="{StaticResource SUI.Control.PickerButtonWidth.Compact}" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding IsOpen, ElementName=PART_Popup}" Value="True">
-                                <Setter Property="IsHitTestVisible" Value="False" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
-                                <Setter Property="IsEnabled" Value="False" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </ToggleButton.Style>
-            </ToggleButton>
+                <ToggleButton x:Name="PART_ToggleButton"
+                              Grid.Column="1"
+                              AutomationProperties.Name="选择时间"
+                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                    <ToggleButton.Style>
+                        <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource SUI.TimePicker.ToggleButtonStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding MinHeight, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="{StaticResource SUI.Control.Height.Compact}">
+                                    <Setter Property="Width" Value="{StaticResource SUI.Control.PickerButtonWidth.Compact}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsOpen, ElementName=PART_Popup}" Value="True">
+                                    <Setter Property="IsHitTestVisible" Value="False" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ToggleButton.Style>
+                </ToggleButton>
 
-            <Border x:Name="FocusBottom"
-                    Grid.ColumnSpan="2"
-                    Height="2"
-                    Margin="{StaticResource SUI.Border.Thickness}"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Bottom"
-                    IsHitTestVisible="False">
-                <Border.Style>
-                    <Style TargetType="{x:Type Border}">
-                        <Setter Property="Background" Value="{StaticResource SUI.Brush.Accent}" />
-                        <Setter Property="Visibility" Value="Collapsed" />
-                        <Style.Triggers>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
-                                    <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Visibility" Value="Visible" />
-                            </MultiDataTrigger>
-                            <DataTrigger Binding="{Binding IsDropDownOpen, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding Path=(Validation.HasError), RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
-                                <Setter Property="Background" Value="{StaticResource SUI.Brush.Danger}" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Border.Style>
-            </Border>
+                <Popup x:Name="PART_Popup"
+                       AllowsTransparency="True"
+                       HorizontalOffset="-10"
+                       IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       Placement="Bottom"
+                       PlacementTarget="{Binding ElementName=OuterBorder}"
+                       PopupAnimation="Fade"
+                       StaysOpen="False"
+                       VerticalOffset="0">
+                    <Grid Margin="{StaticResource SUI.Space.PopupMargin}"
+                          RenderOptions.ClearTypeHint="Enabled"
+                          SnapsToDevicePixels="True">
+                        <Border Background="{StaticResource SUI.Brush.Surface}"
+                                CornerRadius="{StaticResource SUI.Radius.Panel}"
+                                IsHitTestVisible="False">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="12"
+                                                  Direction="270"
+                                                  ShadowDepth="3"
+                                                  Opacity="0.14"
+                                                  Color="{Binding Path=Color, Source={StaticResource SUI.Brush.Shadow}}" />
+                            </Border.Effect>
+                        </Border>
+                        <Border Padding="{StaticResource SUI.Space.CalendarPadding}"
+                                Background="{StaticResource SUI.Brush.Surface}"
+                                BorderBrush="{StaticResource SUI.Brush.Border}"
+                                BorderThickness="{StaticResource SUI.Border.Thickness}"
+                                CornerRadius="{StaticResource SUI.Radius.Panel}"
+                                SnapsToDevicePixels="True">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
 
-            <Popup x:Name="PART_Popup"
-                   AllowsTransparency="True"
-                   HorizontalOffset="-8"
-                   IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                   Placement="Bottom"
-                   PlacementTarget="{Binding ElementName=OuterBorder}"
-                   StaysOpen="False"
-                   VerticalOffset="4">
-                <Border Margin="8,0,8,12"
-                        Padding="{StaticResource SUI.Space.CalendarPadding}"
-                        Background="{StaticResource SUI.Brush.Surface}"
-                        BorderBrush="{StaticResource SUI.Brush.Border}"
-                        BorderThickness="{StaticResource SUI.Border.Thickness}"
-                        CornerRadius="{StaticResource SUI.Radius.Panel}"
-                        SnapsToDevicePixels="True">
-                    <Border.Effect>
-                        <DropShadowEffect BlurRadius="10" Direction="270" Opacity="0.14" ShadowDepth="2" />
-                    </Border.Effect>
-                    <StackPanel>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Margin="0,0,0,4"
+                                                   HorizontalAlignment="Center"
+                                                   FontSize="{StaticResource SUI.Font.Size.Caption}"
+                                                   FontWeight="Medium"
+                                                   Foreground="{StaticResource SUI.Brush.TextSecondary}"
+                                                   Text="时" />
+                                        <ListBox x:Name="HourList"
+                                                 SelectionChanged="OnTimePartSelectionChanged"
+                                                 Style="{StaticResource SUI.TimePicker.ColumnListStyle}" />
+                                    </StackPanel>
 
-                            <StackPanel Grid.Column="0">
-                                <TextBlock Margin="0,0,0,4"
-                                           HorizontalAlignment="Center"
-                                           FontSize="{StaticResource SUI.Font.Size.Caption}"
-                                           FontWeight="SemiBold"
-                                           Foreground="{StaticResource SUI.Brush.TextSecondary}"
-                                           Text="时" />
-                                <ListBox x:Name="HourList"
-                                         SelectionChanged="OnTimePartSelectionChanged"
-                                         Style="{StaticResource SUI.TimePicker.ColumnListStyle}" />
+                                    <StackPanel Grid.Column="1" Margin="4,0,0,0">
+                                        <TextBlock Margin="0,0,0,4"
+                                                   HorizontalAlignment="Center"
+                                                   FontSize="{StaticResource SUI.Font.Size.Caption}"
+                                                   FontWeight="Medium"
+                                                   Foreground="{StaticResource SUI.Brush.TextSecondary}"
+                                                   Text="分" />
+                                        <ListBox x:Name="MinuteList"
+                                                 SelectionChanged="OnTimePartSelectionChanged"
+                                                 Style="{StaticResource SUI.TimePicker.ColumnListStyle}" />
+                                    </StackPanel>
+
+                                    <StackPanel x:Name="SecondColumn" Grid.Column="2" Margin="4,0,0,0" Visibility="Collapsed">
+                                        <TextBlock Margin="0,0,0,4"
+                                                   HorizontalAlignment="Center"
+                                                   FontSize="{StaticResource SUI.Font.Size.Caption}"
+                                                   FontWeight="Medium"
+                                                   Foreground="{StaticResource SUI.Brush.TextSecondary}"
+                                                   Text="秒" />
+                                        <ListBox x:Name="SecondList"
+                                                 SelectionChanged="OnTimePartSelectionChanged"
+                                                 Style="{StaticResource SUI.TimePicker.ColumnListStyle}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Border Height="{StaticResource SUI.Border.StrokeThickness}"
+                                        Margin="0,8,0,8"
+                                        Background="{StaticResource SUI.Brush.BorderSubtle}" />
+
+                                <DockPanel LastChildFill="False">
+                                    <Button Click="OnNowClick"
+                                            Content="此刻"
+                                            DockPanel.Dock="Left"
+                                            Style="{StaticResource SUI.Button.Compact}"
+                                            Margin="0,0,4,0" />
+                                    <Button Click="OnClearClick"
+                                            Content="清除"
+                                            DockPanel.Dock="Left"
+                                            Style="{StaticResource SUI.Button.Compact}" />
+                                    <Button Click="OnConfirmClick"
+                                            Content="确定"
+                                            DockPanel.Dock="Right"
+                                            Padding="12,0"
+                                            Style="{StaticResource SUI.Button.Primary.Compact}" />
+                                </DockPanel>
                             </StackPanel>
+                        </Border>
+                    </Grid>
+                </Popup>
+            </Grid>
+        </Border>
 
-                            <StackPanel Grid.Column="1" Margin="4,0,0,0">
-                                <TextBlock Margin="0,0,0,4"
-                                           HorizontalAlignment="Center"
-                                           FontSize="{StaticResource SUI.Font.Size.Caption}"
-                                           FontWeight="SemiBold"
-                                           Foreground="{StaticResource SUI.Brush.TextSecondary}"
-                                           Text="分" />
-                                <ListBox x:Name="MinuteList"
-                                         SelectionChanged="OnTimePartSelectionChanged"
-                                         Style="{StaticResource SUI.TimePicker.ColumnListStyle}" />
-                            </StackPanel>
+        <Border x:Name="BottomLip"
+                BorderThickness="0,0,0,1"
+                CornerRadius="{StaticResource SUI.Radius.Control}"
+                IsHitTestVisible="False"
+                SnapsToDevicePixels="True">
+            <Border.Style>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.ControlBorderBottom}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                            <Setter Property="BorderBrush" Value="Transparent" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsDropDownOpen, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                            <Setter Property="BorderBrush" Value="Transparent" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Path=(Validation.HasError), RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                            <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="False">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+        </Border>
 
-                            <StackPanel x:Name="SecondColumn" Grid.Column="2" Margin="4,0,0,0" Visibility="Collapsed">
-                                <TextBlock Margin="0,0,0,4"
-                                           HorizontalAlignment="Center"
-                                           FontSize="{StaticResource SUI.Font.Size.Caption}"
-                                           FontWeight="SemiBold"
-                                           Foreground="{StaticResource SUI.Brush.TextSecondary}"
-                                           Text="秒" />
-                                <ListBox x:Name="SecondList"
-                                         SelectionChanged="OnTimePartSelectionChanged"
-                                         Style="{StaticResource SUI.TimePicker.ColumnListStyle}" />
-                            </StackPanel>
-                        </Grid>
-
-                        <Border Height="{StaticResource SUI.Border.StrokeThickness}"
-                                Margin="0,8,0,8"
-                                Background="{StaticResource SUI.Brush.Border}" />
-
-                        <DockPanel LastChildFill="False">
-                            <Button Click="OnNowClick"
-                                    Content="此刻"
-                                    DockPanel.Dock="Left"
-                                    MinHeight="{StaticResource SUI.Control.Height.Compact}"
-                                    Padding="8,0"
-                                    Margin="0,0,4,0" />
-                            <Button Click="OnClearClick"
-                                    Content="清除"
-                                    DockPanel.Dock="Left"
-                                    MinHeight="{StaticResource SUI.Control.Height.Compact}"
-                                    Padding="8,0" />
-                            <Button Click="OnConfirmClick"
-                                    Content="确定"
-                                    DockPanel.Dock="Right"
-                                    MinHeight="{StaticResource SUI.Control.Height.Compact}"
-                                    Padding="10,0"
-                                    Style="{StaticResource SUI.Button.Primary}" />
-                        </DockPanel>
-                    </StackPanel>
-                </Border>
-            </Popup>
-        </Grid>
-    </Border>
+        <Border x:Name="FocusBottom"
+                Height="2"
+                Margin="1,0,1,0"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Bottom"
+                CornerRadius="0,0,5,5"
+                IsHitTestVisible="False"
+                RenderTransformOrigin="0.5,1">
+            <Border.RenderTransform>
+                <ScaleTransform x:Name="FocusScale" ScaleX="1" ScaleY="1" />
+            </Border.RenderTransform>
+            <Border.Style>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="Background" Value="{StaticResource SUI.Brush.Accent}" />
+                    <Setter Property="Opacity" Value="0" />
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
+                                <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Opacity" Value="1" />
+                            <MultiDataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.12" FillBehavior="Stop" />
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0.25" To="1" Duration="0:0:0.18" FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.EnterActions>
+                        </MultiDataTrigger>
+                        <DataTrigger Binding="{Binding IsDropDownOpen, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                            <Setter Property="Opacity" Value="1" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Path=(Validation.HasError), RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                            <Setter Property="Background" Value="{StaticResource SUI.Brush.Danger}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+        </Border>
+    </Grid>
 </UserControl>

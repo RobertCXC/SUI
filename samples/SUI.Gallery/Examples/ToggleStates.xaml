@@ -8,39 +8,26 @@
     UseLayoutRounding="True"
     SnapsToDevicePixels="True">
     <StackPanel>
-        <WrapPanel Margin="0,0,0,8">
-            <ToggleButton
-                Content="置顶"
-                IsChecked="True"
-                Margin="0,0,12,8" />
-            <ToggleButton
-                Content="自动换行"
-                Margin="0,0,12,8" />
-            <ToggleButton
-                Content="不可用"
-                IsEnabled="False"
-                Margin="0,0,12,8" />
-            <ToggleButton
-                Content="已锁定"
-                IsChecked="True"
-                IsEnabled="False"
-                Margin="0,0,12,8" />
+        <TextBlock Text="标准高度 (32px · 默认 ToggleButton)"
+                   FontSize="{StaticResource SUI.Font.Size.Caption}"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,8" />
+        <WrapPanel Margin="0,0,0,14">
+            <ToggleButton Content="置顶显示" IsChecked="True" Margin="0,0,10,8" />
+            <ToggleButton Content="自动换行" Margin="0,0,10,8" />
+            <ToggleButton Content="禁用（未选）" IsEnabled="False" Margin="0,0,10,8" />
+            <ToggleButton Content="禁用（已选）" IsChecked="True" IsEnabled="False" Margin="0,0,10,8" />
         </WrapPanel>
+
+        <TextBlock Text="紧凑高度 (28px · SUI.ToggleButton.Compact)"
+                   FontSize="{StaticResource SUI.Font.Size.Caption}"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,8" />
         <WrapPanel>
-            <ToggleButton
-                Content="分组树 (Compact)"
-                Style="{StaticResource SUI.ToggleButton.Compact}"
-                IsChecked="True"
-                Margin="0,0,8,4" />
-            <ToggleButton
-                Content="对象列表 (Compact)"
-                Style="{StaticResource SUI.ToggleButton.Compact}"
-                Margin="0,0,8,4" />
-            <ToggleButton
-                Content="筛选药丸 (Pill)"
-                Style="{StaticResource SUI.ToggleButton.Pill.Compact}"
-                IsChecked="True"
-                Margin="0,0,8,4" />
+            <ToggleButton Content="分组树" Style="{StaticResource SUI.ToggleButton.Compact}" IsChecked="True" Margin="0,0,8,0" />
+            <ToggleButton Content="十六进制" Style="{StaticResource SUI.ToggleButton.Compact}" Margin="0,0,8,0" />
+            <ToggleButton Content="时间戳" Style="{StaticResource SUI.ToggleButton.Compact}" IsChecked="True" Margin="0,0,8,0" />
+            <ToggleButton Content="只读锁定" Style="{StaticResource SUI.ToggleButton.Compact}" IsChecked="True" IsEnabled="False" />
         </WrapPanel>
     </StackPanel>
 </UserControl>

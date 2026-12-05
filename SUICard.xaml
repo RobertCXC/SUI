@@ -19,7 +19,11 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <Grid SnapsToDevicePixels="True">
+    <Grid RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
+        <Grid.RenderTransform>
+            <ScaleTransform x:Name="CardScale" ScaleX="1" ScaleY="1" />
+        </Grid.RenderTransform>
+
         <Border
             x:Name="CardBorder"
             Padding="{StaticResource SUI.Space.CardPadding}"
@@ -37,7 +41,6 @@
                                 <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
                                 <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
                             <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderHover}" />
                         </MultiDataTrigger>
                         <MultiDataTrigger>
@@ -46,12 +49,11 @@
                                 <Condition Binding="{Binding IsPressed, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
                                 <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Background" Value="{StaticResource SUI.Brush.Pressed}" />
                             <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderHover}" />
                         </MultiDataTrigger>
                         <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="False">
                             <Setter Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
-                            <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
@@ -73,7 +75,7 @@
                     HorizontalAlignment="Left"
                     VerticalAlignment="Center"
                     Background="{Binding IconColor, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                    CornerRadius="{StaticResource SUI.Radius.Panel}">
+                    CornerRadius="{StaticResource SUI.Radius.CardItem}">
                     <Grid>
                         <!-- 默认单字/短文字图标 -->
                         <TextBlock
@@ -81,7 +83,7 @@
                             VerticalAlignment="Center"
                             FontFamily="{StaticResource SUI.Font.Family}"
                             FontSize="{StaticResource SUI.Font.Size.Title}"
-                            FontWeight="Bold"
+                            FontWeight="SemiBold"
                             Foreground="{StaticResource SUI.Brush.TextOnAccent}"
                             Text="{Binding IconText, RelativeSource={RelativeSource AncestorType=UserControl}}">
                             <TextBlock.Style>
@@ -137,7 +139,7 @@
                         <Border
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="Stretch"
-                            CornerRadius="{StaticResource SUI.Radius.Panel}">
+                            CornerRadius="{StaticResource SUI.Radius.CardItem}">
                             <Border.Background>
                                 <ImageBrush
                                     AlignmentX="Center"
@@ -251,6 +253,77 @@
                     </ContentPresenter.Style>
                 </ContentPresenter>
             </Grid>
+        </Border>
+
+        <!-- 悬停与按下叠加层（仅可交互态可见） -->
+        <Border
+            x:Name="HoverOverlay"
+            Background="{StaticResource SUI.Brush.OverlayHover}"
+            CornerRadius="{StaticResource SUI.Radius.Panel}"
+            IsHitTestVisible="False"
+            Opacity="0">
+            <Border.Style>
+                <Style TargetType="{x:Type Border}">
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsClickable, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
+                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
+                                <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <MultiDataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.13" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.EnterActions>
+                            <MultiDataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.16" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.ExitActions>
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+        </Border>
+
+        <Border
+            x:Name="PressedOverlay"
+            Background="{StaticResource SUI.Brush.OverlayPressed}"
+            CornerRadius="{StaticResource SUI.Radius.Panel}"
+            IsHitTestVisible="False"
+            Opacity="0">
+            <Border.Style>
+                <Style TargetType="{x:Type Border}">
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsClickable, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
+                                <Condition Binding="{Binding IsPressed, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
+                                <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <MultiDataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.EnterActions>
+                            <MultiDataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.ExitActions>
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
         </Border>
 
         <!-- 键盘焦点指示外框（仅可交互态可见） -->

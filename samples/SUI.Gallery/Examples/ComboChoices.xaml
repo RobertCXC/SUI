@@ -8,91 +8,85 @@
     UseLayoutRounding="True"
     SnapsToDevicePixels="True">
     <UserControl.Resources>
-        <Style
-            x:Key="Example.Muted"
-            TargetType="TextBlock">
-            <Setter
-                Property="Foreground"
-                Value="{StaticResource SUI.Brush.TextSecondary}" />
-            <Setter
-                Property="FontSize"
-                Value="{StaticResource SUI.Font.Size.Caption}" />
-            <Setter
-                Property="TextWrapping"
-                Value="Wrap" />
+        <Style x:Key="Example.Muted" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextSecondary}" />
+            <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
-        <Style
-            x:Key="Example.Label"
-            TargetType="TextBlock"
-            BasedOn="{StaticResource Example.Muted}">
-            <Setter
-                Property="Margin"
-                Value="0,0,0,8" />
+        <Style x:Key="Example.Label" TargetType="TextBlock" BasedOn="{StaticResource Example.Muted}">
+            <Setter Property="Margin" Value="0,0,0,6" />
         </Style>
     </UserControl.Resources>
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition
-                Width="16" />
-            <ColumnDefinition />
-            <ColumnDefinition
-                Width="16" />
-            <ColumnDefinition />
-        </Grid.ColumnDefinitions>
-        <StackPanel>
-            <TextBlock
-                Text="目标环境 · 整框点击展开"
-                Style="{StaticResource Example.Label}" />
-            <ComboBox
-                SelectedIndex="0"
-                MaxDropDownHeight="160"
-                AutomationProperties.Name="目标环境">
-                <ComboBoxItem
-                    Content="开发环境" />
-                <ComboBoxItem
-                    Content="测试环境" />
-                <ComboBoxItem
-                    Content="集成环境" />
-                <ComboBoxItem
-                    Content="预发布环境" />
-                <ComboBoxItem
-                    Content="生产环境（禁用）"
-                    IsEnabled="False" />
-                <ComboBoxItem
-                    Content="本地沙盒" />
-                <ComboBoxItem
-                    Content="演示环境" />
-            </ComboBox>
-        </StackPanel>
-        <StackPanel
-            Grid.Column="2">
-            <TextBlock
-                Text="自定义配置 · 输入区滚轮切换"
-                Style="{StaticResource Example.Label}" />
-            <ComboBox
-                IsEditable="True"
-                Text="自定义配置"
-                AutomationProperties.Name="自定义配置">
-                <ComboBoxItem
-                    Content="标准配置" />
-                <ComboBoxItem
-                    Content="高性能配置" />
-                <ComboBoxItem Content="维护配置（禁用）" IsEnabled="False" />
-                <ComboBoxItem Content="节能配置" />
-            </ComboBox>
-        </StackPanel>
-        <StackPanel
-            Grid.Column="4">
-            <TextBlock
-                Text="暂不可用"
-                Style="{StaticResource Example.Label}" />
-            <ComboBox
-                IsEnabled="False"
-                SelectedIndex="0">
-                <ComboBoxItem
-                    Content="由管理员管理" />
-            </ComboBox>
-        </StackPanel>
-    </Grid>
+
+    <StackPanel>
+        <TextBlock Text="标准高度 (32px · 默认 ComboBox)"
+                   FontSize="{StaticResource SUI.Font.Size.Caption}"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,10" />
+        <Grid Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="固定列表 · 含禁用项与长列表滚动" Style="{StaticResource Example.Label}" />
+                <ComboBox SelectedIndex="0" MaxDropDownHeight="160" AutomationProperties.Name="目标环境">
+                    <ComboBoxItem Content="开发环境" />
+                    <ComboBoxItem Content="测试环境" />
+                    <ComboBoxItem Content="集成环境" />
+                    <ComboBoxItem Content="预发布环境" />
+                    <ComboBoxItem Content="生产环境（禁用）" IsEnabled="False" />
+                    <ComboBoxItem Content="本地沙盒" />
+                    <ComboBoxItem Content="演示环境" />
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="可编辑输入 · 输入区滚轮逐项切换" Style="{StaticResource Example.Label}" />
+                <ComboBox IsEditable="True" Text="自定义配置" AutomationProperties.Name="自定义配置">
+                    <ComboBoxItem Content="标准配置" />
+                    <ComboBoxItem Content="高性能配置" />
+                    <ComboBoxItem Content="维护配置（禁用）" IsEnabled="False" />
+                    <ComboBoxItem Content="节能配置" />
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Column="4">
+                <TextBlock Text="禁用态（IsEnabled=False）" Style="{StaticResource Example.Label}" />
+                <ComboBox IsEnabled="False" SelectedIndex="0">
+                    <ComboBoxItem Content="由管理员管理" />
+                </ComboBox>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="紧凑高度 (28px · SUI.ComboBox.Compact，参数网格与工具栏专用)"
+                   FontSize="{StaticResource SUI.Font.Size.Caption}"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,10" />
+        <WrapPanel>
+            <StackPanel Margin="0,0,16,0" Width="170">
+                <TextBlock Text="串口波特率 (Compact)" Style="{StaticResource Example.Label}" />
+                <ComboBox Style="{StaticResource SUI.ComboBox.Compact}" SelectedIndex="0">
+                    <ComboBoxItem Content="115200 bps" />
+                    <ComboBoxItem Content="57600 bps" />
+                    <ComboBoxItem Content="9600 bps" />
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Margin="0,0,16,0" Width="170">
+                <TextBlock Text="可编辑紧凑框 (Compact)" Style="{StaticResource Example.Label}" />
+                <ComboBox Style="{StaticResource SUI.ComboBox.Compact}" IsEditable="True" Text="COM3">
+                    <ComboBoxItem Content="COM3" />
+                    <ComboBoxItem Content="COM4" />
+                    <ComboBoxItem Content="TCP:8080" />
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Width="150">
+                <TextBlock Text="紧凑禁用态" Style="{StaticResource Example.Label}" />
+                <ComboBox Style="{StaticResource SUI.ComboBox.Compact}" IsEnabled="False" SelectedIndex="0">
+                    <ComboBoxItem Content="自动协商" />
+                </ComboBox>
+            </StackPanel>
+        </WrapPanel>
+    </StackPanel>
 </UserControl>

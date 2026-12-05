@@ -31,14 +31,16 @@
 
                             <Border x:Name="HeaderHost"
                                     Grid.Row="0"
-                                    Padding="{StaticResource SUI.Space.CardPadding}"
-                                    BorderBrush="{StaticResource SUI.Brush.Border}"
-                                    BorderThickness="0,0,0,1">
+                                    Background="{StaticResource SUI.Brush.SurfaceAlt}"
+                                    Padding="{StaticResource SUI.Space.CardHeaderBarPadding}"
+                                    BorderBrush="{StaticResource SUI.Brush.BorderSubtle}"
+                                    BorderThickness="0,0,0,1"
+                                    CornerRadius="{StaticResource SUI.Radius.ExpanderHeader.Down}">
                                 <ContentPresenter ContentSource="Header"
                                                   RecognizesAccessKey="True"
                                                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                                                  TextElement.FontSize="{StaticResource SUI.Font.Size.Body}"
-                                                  TextElement.FontWeight="SemiBold"
+                                                  TextElement.FontSize="{StaticResource SUI.Font.Size.Subtitle}"
+                                                  TextElement.FontWeight="Medium"
                                                   TextElement.Foreground="{TemplateBinding Foreground}" />
                             </Border>
 
@@ -58,6 +60,7 @@
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
                             <Setter Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

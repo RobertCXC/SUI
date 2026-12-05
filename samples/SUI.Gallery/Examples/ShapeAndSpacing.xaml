@@ -8,80 +8,111 @@
     UseLayoutRounding="True"
     SnapsToDevicePixels="True">
     <UserControl.Resources>
-        <Style
-            x:Key="Example.Muted"
-            TargetType="TextBlock">
-            <Setter
-                Property="Foreground"
-                Value="{StaticResource SUI.Brush.TextSecondary}" />
-            <Setter
-                Property="FontSize"
-                Value="{StaticResource SUI.Font.Size.Caption}" />
-            <Setter
-                Property="TextWrapping"
-                Value="Wrap" />
+        <Style x:Key="Example.Muted" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextSecondary}" />
+            <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
-        <Style
-            x:Key="Example.Label"
-            TargetType="TextBlock"
-            BasedOn="{StaticResource Example.Muted}">
-            <Setter
-                Property="Margin"
-                Value="0,0,0,8" />
+        <Style x:Key="Example.Label" TargetType="TextBlock" BasedOn="{StaticResource Example.Muted}">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+            <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
     </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition
-                Width="24" />
-            <ColumnDefinition />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="24" />
+            <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <StackPanel>
-            <TextBlock
-                Text="圆角 / Corner radius"
-                Style="{StaticResource Example.Label}" />
-            <Border
-                Background="{StaticResource SUI.Brush.SurfaceAlt}"
-                BorderBrush="{StaticResource SUI.Brush.Border}"
-                BorderThickness="1"
-                CornerRadius="{StaticResource SUI.Radius.Control}"
-                Padding="16"
-                Margin="0,0,0,12">
-                <TextBlock
-                    Text="控件圆角 / 4 px" />
+
+        <StackPanel Grid.Column="0">
+            <TextBlock Text="圆角体系 / Corner radius" Style="{StaticResource Example.Label}" />
+            <Border Background="{StaticResource SUI.Brush.SurfaceAlt}"
+                    BorderBrush="{StaticResource SUI.Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource SUI.Radius.CheckBox}"
+                    Padding="12,9"
+                    Margin="0,0,0,8">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="CheckBox · 4 px" Style="{StaticResource Example.Muted}" />
+                    <TextBlock Text="勾选框与微徽标（SUI.Radius.CheckBox）" />
+                </DockPanel>
             </Border>
-            <Border
-                Background="{StaticResource SUI.Brush.SurfaceAlt}"
-                BorderBrush="{StaticResource SUI.Brush.Border}"
-                BorderThickness="1"
-                CornerRadius="{StaticResource SUI.Radius.Panel}"
-                Padding="16">
-                <TextBlock
-                    Text="面板圆角 / 8 px" />
+            <Border Background="{StaticResource SUI.Brush.SurfaceAlt}"
+                    BorderBrush="{StaticResource SUI.Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource SUI.Radius.Control}"
+                    Padding="12,10"
+                    Margin="0,0,0,8">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="Control · 6 px" Style="{StaticResource Example.Muted}" />
+                    <TextBlock Text="按钮、输入框与下拉框（SUI.Radius.Control）" />
+                </DockPanel>
+            </Border>
+            <Border Background="{StaticResource SUI.Brush.SurfaceAlt}"
+                    BorderBrush="{StaticResource SUI.Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource SUI.Radius.CardItem}"
+                    Padding="12,10"
+                    Margin="0,0,0,8">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="CardItem · 8 px" Style="{StaticResource Example.Muted}" />
+                    <TextBlock Text="卡片图标框与列表卡片项（SUI.Radius.CardItem）" />
+                </DockPanel>
+            </Border>
+            <Border Background="{StaticResource SUI.Brush.SurfaceAlt}"
+                    BorderBrush="{StaticResource SUI.Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource SUI.Radius.Panel}"
+                    Padding="12,12"
+                    Margin="0,0,0,8">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="Panel · 10 px" Style="{StaticResource Example.Muted}" />
+                    <TextBlock Text="卡片、浮层、折叠分组与弹窗（SUI.Radius.Panel）" />
+                </DockPanel>
+            </Border>
+            <Border Background="{StaticResource SUI.Brush.InfoSubtle}"
+                    BorderBrush="{StaticResource SUI.Brush.InfoSubtleBorder}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource SUI.Radius.Pill}"
+                    Padding="14,7">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="Pill · 14 px" Foreground="{StaticResource SUI.Brush.Info}" FontSize="12" />
+                    <TextBlock Text="筛选药丸与开关胶囊（SUI.Radius.Pill）" Foreground="{StaticResource SUI.Brush.Info}" />
+                </DockPanel>
             </Border>
         </StackPanel>
-        <StackPanel
-            Grid.Column="2">
-            <TextBlock
-                Text="间距 / Spacing scale"
-                Style="{StaticResource Example.Label}" />
-            <ItemsControl
-                x:Name="Spacing">
+
+        <StackPanel Grid.Column="2">
+            <TextBlock Text="间距阶梯 / Spacing scale" Style="{StaticResource Example.Label}" />
+            <ItemsControl x:Name="Spacing" Margin="0,0,0,18">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <DockPanel
-                            Margin="0,0,0,12">
-                            <TextBlock
-                                Text="{Binding Label}"
-                                Width="150"
-                                Style="{StaticResource Example.Muted}" />
-                            <Border
-                                Width="{Binding Value}"
-                                Height="16"
-                                Background="{StaticResource SUI.Brush.Accent}"
-                                HorizontalAlignment="Left"
-                                CornerRadius="2" />
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Text="{Binding Label}" Width="140" Style="{StaticResource Example.Muted}" VerticalAlignment="Center" />
+                            <Border Width="{Binding Value}" Height="14" Background="{StaticResource SUI.Brush.Accent}" HorizontalAlignment="Left" CornerRadius="3" />
+                        </DockPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="控件高度与密度 / Control heights" Style="{StaticResource Example.Label}" />
+            <ItemsControl x:Name="Heights">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock Text="{Binding Label}" Width="170" Style="{StaticResource Example.Muted}" VerticalAlignment="Center" />
+                            <Border Height="{Binding Value}"
+                                    Padding="10,0"
+                                    Background="{StaticResource SUI.Brush.ControlFill}"
+                                    BorderBrush="{StaticResource SUI.Brush.Border}"
+                                    BorderThickness="1"
+                                    CornerRadius="5"
+                                    HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding ValueText}" FontFamily="{StaticResource SUI.Font.Mono}" FontSize="11" VerticalAlignment="Center" />
+                            </Border>
                         </DockPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

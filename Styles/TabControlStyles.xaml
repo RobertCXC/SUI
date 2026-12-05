@@ -20,24 +20,44 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border x:Name="Chrome"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{StaticResource SUI.Radius.Control}"
-                            SnapsToDevicePixels="True">
+                    <Grid SnapsToDevicePixels="True">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="{StaticResource SUI.Radius.CheckBox}"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="HoverOverlay"
+                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                CornerRadius="{StaticResource SUI.Radius.CheckBox}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    FontFamily="{StaticResource SUI.Font.Icon}"
                                    FontSize="{StaticResource SUI.Font.Size.IconSmall}"
                                    Foreground="{TemplateBinding Foreground}"
                                    Text="&#xE711;" />
-                    </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Pressed}" />
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.11" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.BorderHover}" />
+                            <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Pressed}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
@@ -61,16 +81,36 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ButtonBase}">
-                    <Border x:Name="Chrome"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{StaticResource SUI.Radius.Control}"
-                            SnapsToDevicePixels="True">
+                    <Grid Margin="1,4" SnapsToDevicePixels="True">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="HoverOverlay"
+                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.11" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Pressed}" />
@@ -187,6 +227,7 @@
         <Setter Property="VerticalContentAlignment" Value="Stretch" />
         <Setter Property="FontFamily" Value="{StaticResource SUI.Font.Family}" />
         <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Body}" />
+        <Setter Property="Cursor" Value="Hand" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <!-- 默认继承所属 TabControl 的 IsClosable；在 TabItem 上显式设置可覆盖。 -->
         <Setter Property="local:TabControlAssist.IsClosable" Value="{Binding Path=(local:TabControlAssist.IsClosable), RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" />
@@ -194,6 +235,13 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type TabItem}">
                     <Grid Background="{TemplateBinding Background}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                        <Border x:Name="HoverPill"
+                                Margin="2,5"
+                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
                         <StackPanel Margin="{TemplateBinding Padding}"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
@@ -212,13 +260,23 @@
                         </StackPanel>
                         <Border x:Name="SelectedIndicator"
                                 Height="{StaticResource SUI.Control.TabIndicatorThickness}"
+                                Margin="8,0"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Bottom"
                                 Background="{StaticResource SUI.Brush.Accent}"
-                                Visibility="Collapsed" />
+                                CornerRadius="{StaticResource SUI.Radius.TabIndicator}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="IndicatorScale" ScaleX="1" ScaleY="1" />
+                            </Border.RenderTransform>
+                        </Border>
                         <Border x:Name="FocusOutline"
+                                Margin="2,4"
                                 BorderBrush="Transparent"
                                 BorderThickness="{StaticResource SUI.Border.Thickness}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
                                 IsHitTestVisible="False" />
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -227,7 +285,30 @@
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
-                            <Setter TargetName="SelectedIndicator" Property="Visibility" Value="Visible" />
+                            <Setter Property="FontWeight" Value="Medium" />
+                            <Setter TargetName="SelectedIndicator" Property="Opacity" Value="1" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="SelectedIndicator"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         From="0"
+                                                         To="1"
+                                                         Duration="0:0:0.14"
+                                                         FillBehavior="Stop" />
+                                        <DoubleAnimation Storyboard.TargetName="IndicatorScale"
+                                                         Storyboard.TargetProperty="ScaleX"
+                                                         From="0.3"
+                                                         To="1"
+                                                         Duration="0:0:0.18"
+                                                         FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
                         </Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
@@ -235,14 +316,28 @@
                                 <Condition Property="IsSelected" Value="False" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
+                            <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverPill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                            <MultiTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverPill" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.ExitActions>
                         </MultiTrigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="FocusOutline" Property="BorderBrush" Value="{StaticResource SUI.Brush.Focus}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Cursor" Value="Arrow" />
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
-                            <Setter Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

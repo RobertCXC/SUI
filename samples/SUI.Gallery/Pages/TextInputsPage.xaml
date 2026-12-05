@@ -1,0 +1,108 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:sui="clr-namespace:SUI;assembly=SUI"
+    xmlns:demo="clr-namespace:SuiExamples"
+    xmlns:g="clr-namespace:SUI.Gallery.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="SUI.Gallery.Pages.TextInputsPage">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Style="{StaticResource Gallery.Page}">
+            <TextBlock Text="COMPONENTS / TEXT &amp; NUMERIC INPUT" Style="{StaticResource Gallery.Eyebrow}" />
+            <TextBlock Text="文本与数值" Style="{StaticResource Gallery.PageTitle}" />
+            <TextBlock Text="纯粹的文字输入、密码录入、步进数值框与实时数据校验。与下拉选择、日期时间解耦展示，每类输入一目了然。"
+                       Style="{StaticResource Gallery.PageSubtitle}" />
+
+            <WrapPanel Style="{StaticResource Gallery.JumpStrip}">
+                <Button Content="TextBox &amp; PasswordBox" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=TextBoxExample}" />
+                <Button Content="Compact 28px 对齐" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=CompactInputExample}" />
+                <Button Content="数值输入 SUINumberBox" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=NumberBoxExample}" />
+                <Button Content="输入校验 Validation" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=ValidationExample}" />
+            </WrapPanel>
+
+            <g:Example x:Name="TextBoxExample"
+                       ManualSection="textbox-与-passwordbox"
+                       SearchKeywords="TextBox PasswordBox 文本框 密码框 占位符 只读 多行 FocusBottom 小眼睛 明文"
+                       ControlTag="TextBox · PasswordBox · TextBoxAssist"
+                       Title="文本框与密码框全状态"
+                       Description="覆盖占位提示、单行文本、密码占位与小眼睛明文切换、只读文本、多行滚动编辑与禁用态。已修正内部留白，确保占位文字、密文圆点、明文编辑与多行文本起点严格对齐。"
+                       Hint="点击任意输入框可观察底部 FocusBottom 蓝条展开；点击 PasswordBox 右侧小眼睛可在密文与可编辑明文间切换（设 TextBoxAssist.ShowPasswordReveal=&quot;False&quot; 可隐藏）。">
+                <demo:TextInputs />
+            </g:Example>
+
+            <g:Example x:Name="CompactInputExample"
+                       ManualSection="textbox-与-passwordbox"
+                       SearchKeywords="SUI.TextBox.Compact 紧凑输入 28px 参数网格"
+                       ControlTag="SUI.TextBox.Compact · SUI.NumberBox.Compact · SUI.Button.*.Compact"
+                       Title="28px 高密度工具条与参数网格对齐"
+                       Description="专门呈现紧凑变体（Height 28）与紧凑按钮在同一基线并排的视觉比例，适合工控参数配置行与表格工具栏。"
+                       Hint="左侧展示无值和实值两种紧凑文本框，右侧可直观对比同高按钮对齐精度。">
+                <WrapPanel>
+                    <TextBox Width="150"
+                             Margin="0,0,8,0"
+                             Style="{StaticResource SUI.TextBox.Compact}"
+                             sui:TextBoxAssist.PlaceholderText="寄存器地址"
+                             AutomationProperties.Name="紧凑文本框占位" />
+                    <TextBox Width="160"
+                             Margin="0,0,8,0"
+                             Style="{StaticResource SUI.TextBox.Compact}"
+                             Text="0x0040 · 校验帧"
+                             AutomationProperties.Name="紧凑文本框实值" />
+                    <sui:SUINumberBox Width="110"
+                                      Margin="0,0,8,0"
+                                      Style="{StaticResource SUI.NumberBox.Compact}"
+                                      Minimum="1"
+                                      Maximum="65535"
+                                      Value="500"
+                                      AutomationProperties.Name="紧凑数值框" />
+                    <Button Content="写入参数" Style="{StaticResource SUI.Button.Primary.Compact}" Margin="0,0,8,0" />
+                    <Button Content="读取" Style="{StaticResource SUI.Button.Compact}" />
+                </WrapPanel>
+            </g:Example>
+
+            <g:Example x:Name="NumberBoxExample"
+                       ManualSection="suinumberbox-数值输入框"
+                       SearchKeywords="SUINumberBox ValueChanged SUI.NumberBox.Compact 数值框 小数 步进"
+                       ControlTag="SUINumberBox · SUI.NumberBox.Compact"
+                       Title="数值输入框（SUINumberBox）"
+                       Description="支持整数大步进、小数精度格式化、允许空值并隐藏步进按钮、28px 紧凑形态、只读与禁用。"
+                       Hint="聚焦后可用上下方向键或鼠标滚轮微调数值；输入越界数字按 Enter 或失焦会自动规范化到边界内。">
+                <WrapPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="单文件上限 (Step=16)" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:SUINumberBox Width="160" Minimum="1" Maximum="1024" Step="16" Value="64" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="阈值比例 (DecimalPlaces=2)" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:SUINumberBox Width="160" Minimum="0" Maximum="1" Step="0.05" DecimalPlaces="2" Value="0.75" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="可空无按钮 (ShowButtons=False)" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:SUINumberBox Width="165" Minimum="0" Maximum="9999" AllowEmpty="True" ShowButtons="False" PlaceholderText="留空表示不限制" Value="{x:Null}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="紧凑尺寸 (28px Compact)" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:SUINumberBox Width="130" Style="{StaticResource SUI.NumberBox.Compact}" Minimum="0" Maximum="999" Value="120" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="只读状态" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:SUINumberBox Width="130" Value="42" IsReadOnly="True" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,12">
+                        <TextBlock Text="禁用状态" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:SUINumberBox Width="130" Value="30" IsEnabled="False" />
+                    </StackPanel>
+                </WrapPanel>
+            </g:Example>
+
+            <g:Example x:Name="ValidationExample"
+                       ManualSection="textbox-与-passwordbox"
+                       SearchKeywords="Validation.ErrorTemplate INotifyDataErrorInfo 校验 红框 错误提示"
+                       ControlTag="Validation.ErrorTemplate · NotifyOnValidationError"
+                       Title="表单校验与错误状态联动"
+                       Description="将名称清空或缩短至不足 3 字符、把端口设为 0 或清空时间参数，即时触发 Danger 描边与悬停错误提示。"
+                       Hint="所有 SUI 输入控件均自动显示验证错误边框并在 ToolTip 呈报首个 ErrorContent。">
+                <demo:InputValidation />
+            </g:Example>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

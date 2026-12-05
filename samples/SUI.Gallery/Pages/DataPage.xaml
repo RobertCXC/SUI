@@ -4,79 +4,71 @@
     xmlns:g="clr-namespace:SUI.Gallery.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     x:Class="SUI.Gallery.Pages.DataPage">
-    <ScrollViewer
-        VerticalScrollBarVisibility="Auto"
-        HorizontalScrollBarVisibility="Disabled">
-        <StackPanel
-            Style="{StaticResource Gallery.Page}">
-            <TextBlock
-                Text="COMPONENTS / DATA"
-                Style="{StaticResource Gallery.Eyebrow}" />
-            <TextBlock
-                Text="数据与布局"
-                Style="{StaticResource Gallery.PageTitle}" />
-            <TextBlock
-                Text="把分散的信息组织成可操作的工作区。树形导航、数据表格与分隔布局协同工作。"
-                Style="{StaticResource Gallery.PageSubtitle}" />
-            <Border
-                Style="{StaticResource Gallery.SectionCard}">
-                <UniformGrid
-                    Columns="3">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Style="{StaticResource Gallery.Page}">
+            <TextBlock Text="COMPONENTS / DATA, LIST &amp; TREE" Style="{StaticResource Gallery.Eyebrow}" />
+            <TextBlock Text="数据与列表" Style="{StaticResource Gallery.PageTitle}" />
+            <TextBlock Text="组织大规模层级数据、标准与紧凑编辑表格、多选列表、卡片列表及细滑块滚动容器。"
+                       Style="{StaticResource Gallery.PageSubtitle}" />
+
+            <WrapPanel Style="{StaticResource Gallery.JumpStrip}">
+                <Button Content="树表工作区 Tree + DataGrid" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=WorkspaceExample}" />
+                <Button Content="紧凑编辑表格 SUI.DataGrid.Compact" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=CompactGridExample}" />
+                <Button Content="列表框与滚动条 ListBox / ScrollBar" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=ListBoxExample}" />
+            </WrapPanel>
+
+            <Border Style="{StaticResource Gallery.SectionCard}">
+                <UniformGrid Columns="3">
                     <StackPanel>
-                        <TextBlock
-                            Text="示例设备"
-                            Style="{StaticResource Gallery.Label}" />
-                        <TextBlock
-                            Text="200"
-                            FontSize="28"
-                            FontWeight="SemiBold" />
+                        <TextBlock Text="示例设备" Style="{StaticResource Gallery.Label}" />
+                        <TextBlock Text="200" FontSize="28" FontWeight="SemiBold" />
                     </StackPanel>
                     <StackPanel>
-                        <TextBlock
-                            Text="在线"
-                            Style="{StaticResource Gallery.Label}" />
-                        <TextBlock
-                            Text="134"
-                            FontSize="28"
-                            FontWeight="SemiBold"
-                            Foreground="{StaticResource SUI.Brush.Success}" />
+                        <TextBlock Text="在线" Style="{StaticResource Gallery.Label}" />
+                        <TextBlock Text="134" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource SUI.Brush.Success}" />
                     </StackPanel>
                     <StackPanel>
-                        <TextBlock
-                            Text="离线"
-                            Style="{StaticResource Gallery.Label}" />
-                        <TextBlock
-                            Text="66"
-                            FontSize="28"
-                            FontWeight="SemiBold"
-                            Foreground="{StaticResource SUI.Brush.TextSecondary}" />
+                        <TextBlock Text="离线" Style="{StaticResource Gallery.Label}" />
+                        <TextBlock Text="66" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource SUI.Brush.TextSecondary}" />
                     </StackPanel>
                 </UniformGrid>
             </Border>
-            <g:Example
-                ManualSection="datagrid" SearchKeywords="DataGrid TreeView TreeStyles GridSplitter 树 表格 分隔线"
-                Title="设备工作区"
-                Description="点击树中的在线 / 离线节点筛选；点击表头排序；按住 Ctrl 或 Shift 选择多行。表头背景延伸到右侧滚动条槽位。"
-                Hint="拖动树与表格之间的竖线，或树下方的横线；拖动预览显示强调色细线与中央短握柄，松开后调整布局。">
+
+            <g:Example x:Name="WorkspaceExample"
+                       ManualSection="datagrid"
+                       SearchKeywords="DataGrid TreeView TreeStyles GridSplitter 树 表格 分隔线"
+                       ControlTag="TreeView · DataGrid · GridSplitter"
+                       Title="设备管理工作区（树表联动与可拖分隔线）"
+                       Description="点击树节点筛选在线/离线设备（单箭头平滑旋转）；表头采用左对齐浅底与 14px 短分隔线、表格以水平细线代网格；拖动分隔线体验强调色细线与短握柄。"
+                       Hint="点击表头支持排序，按住 Ctrl / Shift 选择多行；失去焦点后选中行保持柔和高亮。">
                 <demo:DeviceWorkspace />
             </g:Example>
-            <g:Example
-                ManualSection="datagrid" SearchKeywords="紧凑表格 表内编辑 高密度"
-                Title="高密度紧凑表格（SUI.DataGrid.Compact）"
-                Description="28px 紧凑行高，内置居中复选框（SUI.DataGrid.CheckBox）、表内紧凑编辑框（SUI.DataGrid.TextBox / SUI.DataGrid.ComboBox）、22px 行内操作按钮（SUI.DataGrid.Button*）与语义浅色状态高亮（SuccessSubtle / WarningSubtle / DangerSubtle / InfoSubtle / NeutralSubtle）。"
-                Hint="适合方案设置、通信参数列表与实时报文状态表格。">
+
+            <g:Example x:Name="CompactGridExample"
+                       ManualSection="datagrid"
+                       SearchKeywords="紧凑表格 表内编辑 高密度 SUI.DataGrid.Compact SUI.DataGrid.CheckBox"
+                       ControlTag="SUI.DataGrid.Compact · SUI.DataGrid.*"
+                       Title="高密度紧凑表格与表内控件（SUI.DataGrid.Compact）"
+                       Description="28px 紧凑行高，内置居中复选框（SUI.DataGrid.CheckBox）、表内编辑框（TextBox / ComboBox）、22px 行内操作按钮与 5 种语义浅色结果列。"
+                       Hint="双击对象名/延时单元格直接编辑，点选「操作类型」下拉；适合方案参数配置与状态比对清单。">
                 <demo:CompactDataGridDemo />
             </g:Example>
-            <Border
-                Style="{StaticResource Gallery.Note}">
+
+            <g:Example x:Name="ListBoxExample"
+                       ManualSection="listbox"
+                       SearchKeywords="ListBox ListBox.Card ScrollBar ScrollViewer 列表框 滚动条 卡片列表"
+                       ControlTag="ListBox · SUI.ListBox.Card · ScrollViewer"
+                       Title="列表框、卡片流列表与滚动条"
+                       Description="对比常规多选 ListBox（去蓝框柔和选区 + 3px Accent 左侧指示条）、对象卡片式列表（SUI.ListBox.Card）以及水平/垂直半透明滚动条。"
+                       Hint="支持 Ctrl 多选 / Shift 连选；鼠标悬停或拖动滚动条滑块时，滑块平滑放大至 1.5 倍。">
+                <demo:ListAndScroll />
+            </g:Example>
+
+            <Border Style="{StaticResource Gallery.Note}">
                 <StackPanel>
-                    <TextBlock
-                        Text="键盘也能完成工作"
-                        FontWeight="SemiBold"
-                        Margin="0,0,0,6" />
-                    <TextBlock
-                        Text="表格：方向键移动，Ctrl+C 复制选中行（含表头）。树：左右方向键展开与收起。点击外部输入框后，表格选中状态仍然清晰可见。"
-                        TextWrapping="Wrap" />
+                    <TextBlock Text="键盘也能完成工作" FontWeight="SemiBold" Margin="0,0,0,6" />
+                    <TextBlock Text="表格：方向键移动，Ctrl+C 复制选中行（含表头）。树：左右方向键展开与收起。列表框：方向键配合 Space / Shift 连选。"
+                               TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
         </StackPanel>

@@ -5,391 +5,293 @@
     xmlns:g="clr-namespace:SUI.Gallery.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     x:Class="SUI.Gallery.Pages.ContainersPage">
-    <Grid><ScrollViewer
-        VerticalScrollBarVisibility="Auto"
-        HorizontalScrollBarVisibility="Disabled">
-        <StackPanel
-            Style="{StaticResource Gallery.Page}">
-            <TextBlock
-                Text="COMPONENTS / FEEDBACK"
-                Style="{StaticResource Gallery.Eyebrow}" />
-            <TextBlock
-                Text="容器与反馈"
-                Style="{StaticResource Gallery.PageTitle}" />
-            <TextBlock
-                Text="组织内容，也传达状态。用卡片承载摘要，用标签页建立层次，用及时反馈串联操作。"
-                Style="{StaticResource Gallery.PageSubtitle}" />
-            <g:Example ManualSection="suibadge-状态徽标" SearchKeywords="SUIBadge SUI.Badge.Compact 徽章"
-                Title="状态徽标 Badge" Description="按参考图展示浅色胶囊：两端半圆，上下平直；支持语义颜色、圆角矩形及 ContentStringFormat 格式化。" Hint="切换下拉选项检查状态绑定更新。">
-                <StackPanel>
-                    <WrapPanel>
-                        <sui:SUIBadge Content="已连接" Variant="Success" Margin="0,0,12,12" />
-                        <sui:SUIBadge Content="未连接" Margin="0,0,12,12" />
-                        <sui:SUIBadge Content="连接中" Variant="Info" Margin="0,0,12,12" />
-                        <sui:SUIBadge Content="已断开" Variant="Danger" Margin="0,0,12,12" />
-                        <sui:SUIBadge Content="警告" Variant="Warning" Margin="0,0,12,12" />
-                    </WrapPanel>
-                    <WrapPanel>
-                        <sui:SUIBadge Content="圆角矩形" Variant="Success" Shape="Rounded" Margin="0,0,12,12" />
-                        <sui:SUIBadge Content="紧凑徽标" Variant="Info" Shape="Rounded" Style="{StaticResource SUI.Badge.Compact}" Margin="0,0,12,12" />
-                        <sui:SUIBadge Content="禁用" Variant="Success" IsEnabled="False" Margin="0,0,12,12" />
-                        <sui:SUIBadge Content="自定义" Background="Navy" Foreground="White" Padding="14,4" Margin="0,0,12,12" />
-                        <sui:SUIBadge Variant="Info" AutomationProperties.Name="运行中" Margin="0,0,12,12">
-                            <StackPanel Orientation="Horizontal"><TextBlock Text="●" Margin="0,0,5,0" /><TextBlock Text="运行中" /></StackPanel>
-                        </sui:SUIBadge>
-                    </WrapPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <ComboBox x:Name="BadgeStatus" SelectedIndex="0" Width="120" Margin="0,0,12,0">
-                            <ComboBoxItem Content="已连接" Tag="Success" />
-                            <ComboBoxItem Content="连接中" Tag="Info" />
-                            <ComboBoxItem Content="已断开" Tag="Danger" />
-                        </ComboBox>
-                        <sui:SUIBadge Content="{Binding SelectedItem.Content, ElementName=BadgeStatus}" Variant="{Binding SelectedItem.Tag, ElementName=BadgeStatus}" Margin="0,0,12,0" />
-                        <sui:SUIBadge Content="{Binding Items.Count, ElementName=BadgeStatus}" ContentStringFormat="共 {0} 种状态" Variant="Neutral" />
-                    </StackPanel>
-                </StackPanel>
-            </g:Example>
-            <g:Example ManualSection="suiinfobar-与-suitoasthost-提示控件" SearchKeywords="SUIInfoBar SUI.InfoBar.Compact"
-                Title="内嵌提示条 InfoBar 与轻提示 Toast" Description="用于保存结果、参数校验失败或环境变量覆盖告警；Toast 支持自动消失与手动关闭。" Hint="点击下方轻提示按钮可在页面右下角弹出 SUIToastHost 通知。">
-                <StackPanel>
-                    <sui:SUIInfoBar x:Name="InteractiveInfoBar" Title="提示" Message="已启用自动保存，修改会同步到本地配置。" Severity="Info" Margin="0,0,0,8">
-                        <sui:SUIInfoBar.ActionContent>
-                            <Button Content="查看详情" Click="OnInfoBarDetails" />
-                        </sui:SUIInfoBar.ActionContent>
-                    </sui:SUIInfoBar>
-                    <sui:SUIInfoBar Title="保存成功" Message="所有配置项已更新。" Severity="Success" IsClosable="False" Margin="0,0,0,8" />
-                    <sui:SUIInfoBar Title="环境变量覆盖" Message="LOG_LEVEL 当前受环境变量控制，页面修改暂不生效。" Severity="Warning" IsClosable="False" Margin="0,0,0,8" />
-                    <sui:SUIInfoBar Title="校验失败" Message="保留天数必须在 1 到 365 之间。" Severity="Error" IsClosable="False" Margin="0,0,0,8" />
-                    <sui:SUIInfoBar Style="{StaticResource SUI.InfoBar.Compact}"
-                                    Message="紧凑提示条（SUI.InfoBar.Compact）：检测到扩展包变体更匹配当前应答，适合行详情与弹出面板。"
-                                    Severity="Warning"
-                                    IsClosable="False"
-                                    Margin="0,0,0,12">
-                        <sui:SUIInfoBar.ActionContent>
-                            <Button Content="临时切换并重解" Style="{StaticResource SUI.Button.Primary.Compact}" Click="OnCompactInfoBarAction" />
-                        </sui:SUIInfoBar.ActionContent>
-                    </sui:SUIInfoBar>
-                    <WrapPanel>
-                        <Button Content="重新打开 InfoBar" Click="OnReopenInfoBar" Margin="0,0,8,8" />
-                        <Button Content="成功 Toast" Tag="Success" Click="OnShowToast" Margin="0,0,8,8" />
-                        <Button Content="告警 Toast" Tag="Warning" Click="OnShowToast" Margin="0,0,8,8" />
-                        <Button Content="错误 Toast" Tag="Error" Click="OnShowToast" Margin="0,0,8,8" />
-                        <Button Content="普通 Toast" Tag="Info" Click="OnShowToast" Margin="0,0,8,8" />
-                    </WrapPanel>
-                </StackPanel>
-            </g:Example>
-            <g:Example Title="对话框（SUIDialog）"
-                       Description="比较普通确认、危险确认、单行输入与可缩放的表单对话框。"
-                       Hint="在表单中提交空名称或 default 可触发校验；输入其他名称后可完成演示。"
-                       SearchKeywords="Dialog Prompt Confirm CanResize MessageBox 模态弹窗"
-                       ManualSection="suidialog-对话框">
-                <WrapPanel>
-                    <Button Content="确认弹窗" Click="OnOpenConfirmDialog" Margin="0,0,8,8" />
-                    <Button Content="危险确认弹窗" Style="{StaticResource SUI.Button.Danger}" Click="OnOpenDangerDialog" Margin="0,0,8,8" />
-                    <Button Content="单行输入弹窗" Click="OnOpenPromptDialog" Margin="0,0,8,8" />
-                    <Button Content="表单校验弹窗（可缩放）" Style="{StaticResource SUI.Button.Primary}" Click="OnOpenFormDialog" Margin="0,0,0,8" />
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Style="{StaticResource Gallery.Page}">
+                <TextBlock Text="COMPONENTS / CONTAINERS &amp; TABS" Style="{StaticResource Gallery.Eyebrow}" />
+                <TextBlock Text="容器与标签页" Style="{StaticResource Gallery.PageTitle}" />
+                <TextBlock Text="专注于排版承载与层级组织：标签页与文档切换、分组卡片、可折叠分组、信息卡与设置行（通知与弹窗请前往「反馈、弹窗与进度」）。"
+                           Style="{StaticResource Gallery.PageSubtitle}" />
+
+                <WrapPanel Style="{StaticResource Gallery.JumpStrip}">
+                    <Button Content="标签页与填充 TabControl" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=TabsExample}" />
+                    <Button Content="可关闭与溢出标签" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=ClosableTabsExample}" />
+                    <Button Content="分组框 GroupBox / Card" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=GroupBoxExample}" />
+                    <Button Content="可折叠分组 Expander" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=ExpanderExample}" />
+                    <Button Content="信息与交互卡片 SUICard" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=CardExample}" />
+                    <Button Content="设置卡片 SUISettingsCard" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=SettingsCardExample}" />
                 </WrapPanel>
-            </g:Example>
-            <g:Example
-                ManualSection="suistepper-流程步骤条" SearchKeywords="Stepper 向导"
-                Title="流程步骤条（SUIStepper）"
-                Description="支持步骤序号或图标、标题、副标题，清晰区分 Completed / Active / Pending / Error 四态，支持横向/纵向布局与点击已完成步骤回看。"
-                Hint="点击「上一步 / 下一步 / 切换异常态」观察状态流转；开启回看后可直接点击已完成的步骤序号回跳。">
-                <StackPanel>
-                    <sui:SUIStepper x:Name="UpgradeStepper"
-                                    CurrentStepIndex="2"
-                                    AllowCompletedClick="True"
-                                    StepClicked="OnStepperStepClicked"
-                                    Margin="0,0,0,14">
-                        <sui:SUIStepItem Title="参数准备" Description="校验固件与分包大小" />
-                        <sui:SUIStepItem Title="启动传输" Description="下发升级启动指令" />
-                        <sui:SUIStepItem Title="顺序写块" Description="写入第 128/256 帧" />
-                        <sui:SUIStepItem Title="位图检漏" Description="检查缺块并补发" />
-                        <sui:SUIStepItem Title="执行升级" Description="重启并运行 APP" />
-                    </sui:SUIStepper>
-                    <DockPanel Margin="0,0,0,14">
-                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-                            <Button Content="上一步" Style="{StaticResource SUI.Button.Compact}" Click="OnStepperPrev" Margin="0,0,8,0" />
-                            <Button Content="下一步" Style="{StaticResource SUI.Button.Primary.Compact}" Click="OnStepperNext" Margin="0,0,8,0" />
-                            <Button Content="切换异常态" Style="{StaticResource SUI.Button.Danger.Compact}" Click="OnStepperToggleError" Margin="0,0,8,0" />
-                            <Button Content="重置" Style="{StaticResource SUI.Button.Ghost.Compact}" Click="OnStepperReset" />
-                        </StackPanel>
-                        <TextBlock x:Name="StepperStatusText"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Style="{StaticResource SUI.Text.Caption}"
-                                   Text="当前处于第 3 步（顺序写块），可点击第 1–2 步回看。" />
-                    </DockPanel>
-                    <Border Style="{StaticResource SUI.Border.Card}" Padding="14">
-                        <StackPanel>
-                            <TextBlock Text="纵向步骤条（Orientation=Vertical，独立 SUIStepItem.Status 驱动）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,10" />
-                            <sui:SUIStepper Orientation="Vertical">
-                                <sui:SUIStepItem Title="鉴权验证" Description="已完成安全密码校验" Status="Completed" />
-                                <sui:SUIStepItem Title="差分块写入" Description="第 42 块 CRC 校验失败" Status="Error" />
-                                <sui:SUIStepItem Title="执行重启" Description="等待前序步骤通过" Status="Pending" />
-                            </sui:SUIStepper>
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-            </g:Example>
-            <g:Example
-                ManualSection="groupboxexpander-与卡片容器" SearchKeywords="手风琴"
-                Title="可折叠分组（Expander）"
-                Description="Expander 默认渲染为 SUI 圆角卡片与 Fluent 展开箭头；也可通过 SUI.Expander.Plain 嵌入已有卡片容器内，避免双重边框。"
-                Hint="点击标题栏或使用键盘 Space / Enter 展开收起次要高级参数。">
-                <StackPanel>
-                    <Expander Header="高级通信参数（独立圆角卡片）" IsExpanded="True" Margin="0,0,0,10">
-                        <WrapPanel>
-                            <StackPanel Margin="0,0,16,4">
-                                <TextBlock Text="重发超时 (ms)" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,4" />
-                                <sui:SUINumberBox Width="140" Style="{StaticResource SUI.NumberBox.Compact}" Value="1500" />
-                            </StackPanel>
-                            <StackPanel Margin="0,0,16,4">
-                                <TextBlock Text="最大重试次数" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,4" />
-                                <sui:SUINumberBox Width="120" Style="{StaticResource SUI.NumberBox.Compact}" Value="3" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="操作者代码" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,4" />
-                                <TextBox Width="140" Style="{StaticResource SUI.TextBox.Compact}" Text="ADMIN01" />
-                            </StackPanel>
-                        </WrapPanel>
-                    </Expander>
-                    <Border Style="{StaticResource SUI.Border.Card}" Margin="0,0,0,10">
-                        <Expander Header="运行 APP 扩展参数（SUI.Expander.Plain 嵌套在卡片中）" Style="{StaticResource SUI.Expander.Plain}" IsExpanded="False">
-                            <TextBlock Text="AppName / Argc / Argv 等次要参数默认收起，减少主工作台视觉干扰。" Style="{StaticResource SUI.Text.Caption}" />
-                        </Expander>
-                    </Border>
-                    <Expander Header="不可用分组（Disabled）" IsEnabled="False">
-                        <TextBlock Text="禁用内容" />
-                    </Expander>
-                </StackPanel>
-            </g:Example>
-            <g:Example
-                ManualSection="suicard-卡片控件" SearchKeywords="SUICard 静态卡片"
-                Title="信息卡片"
-                Description="图标、标题与描述组成清晰的信息摘要，适应不同宽度的内容区域。"
-                Hint="查看双列卡片与长描述卡片，比较不同内容的展示效果。">
-                <demo:InformationCards />
-            </g:Example>
-            <g:Example
-                ManualSection="suicard-卡片控件" SearchKeywords="ActionContent"
-                Title="交互式卡片与扩展插槽（SUICard）"
-                Description="支持 IsInteractive / Command / Click 交互状态、IconGlyph 字形图标、标题自动换行、BadgeContent 状态徽标与 ActionContent 操作插槽。"
-                Hint="点击卡片触发 Click 事件；点击右侧操作按钮不会误触发卡片点击；Tab 聚焦后可用 Enter / Space 触发。">
-                <UniformGrid Columns="2">
-                    <sui:SUICard
-                        Margin="0,0,12,12"
-                        Title="串口调试与帧分析工具"
-                        Description="支持自定义波特率、十六进制收发与指令队列管理。"
-                        IconGlyph="&#xE839;"
-                        IsInteractive="True"
-                        Click="OnInteractiveCardClick">
-                        <sui:SUICard.BadgeContent>
-                            <sui:SUIBadge Content="需串口" Variant="Info" />
-                        </sui:SUICard.BadgeContent>
-                        <sui:SUICard.ActionContent>
-                            <Button Content="配置" Style="{StaticResource SUI.Button.Ghost}" Click="OnCardActionClick" Tag="串口调试与帧分析工具" />
-                        </sui:SUICard.ActionContent>
-                    </sui:SUICard>
-                    <sui:SUICard
-                        Margin="0,0,0,12"
-                        Title="本地固件校验与差异比对（支持较长标题自动换行）"
-                        Description="纯离线运行，无需硬件连接即可计算 CRC32 与生成差异补丁。"
-                        IconGlyph="&#xE8B7;"
-                        IconColor="{StaticResource SUI.Brush.Success}"
-                        IsInteractive="True"
-                        Click="OnInteractiveCardClick">
-                        <sui:SUICard.BadgeContent>
-                            <sui:SUIBadge Content="纯本地" Variant="Success" />
-                        </sui:SUICard.BadgeContent>
-                    </sui:SUICard>
-                    <sui:SUICard
-                        Margin="0,0,12,0"
-                        Title="远程诊断同步（暂未开放）"
-                        Description="禁用态下不响应点击与悬停反馈。"
-                        IconGlyph="&#xE753;"
-                        IsInteractive="True"
-                        IsEnabled="False">
-                        <sui:SUICard.BadgeContent>
-                            <sui:SUIBadge Content="计划中" Variant="Warning" />
-                        </sui:SUICard.BadgeContent>
-                    </sui:SUICard>
-                </UniformGrid>
-            </g:Example>
-            <g:Example
-                ManualSection="groupboxexpander-与卡片容器" SearchKeywords="分组框"
-                Title="分组容器（GroupBox 与 SUI.Border.Card）"
-                Description="GroupBox 默认渲染为带标题栏的圆角卡片容器，适合组织多字段表单；轻量场景可直接使用 SUI.Border.Card。"
-                Hint="当 GroupBox.Header 为空时标题栏自动折叠。">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition Width="16" />
-                        <ColumnDefinition />
-                    </Grid.ColumnDefinitions>
-                    <GroupBox Grid.Column="0" Header="串口连接参数">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="端口" VerticalAlignment="Center" Margin="0,0,12,8" />
-                            <ComboBox Grid.Row="0" Grid.Column="1" Style="{StaticResource SUI.ComboBox.Compact}" SelectedIndex="0" Margin="0,0,0,8">
-                                <ComboBoxItem Content="COM3" />
-                                <ComboBoxItem Content="COM4" />
-                            </ComboBox>
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="超时 (ms)" VerticalAlignment="Center" Margin="0,0,12,0" />
-                            <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource SUI.TextBox.Compact}" Text="1500" />
-                        </Grid>
-                    </GroupBox>
-                    <Border Grid.Column="2" Style="{StaticResource SUI.Border.Card}" Padding="0">
-                        <StackPanel>
-                            <Border Style="{StaticResource SUI.Border.CardHeader}">
-                                <TextBlock Text="带内嵌标题栏的卡片（SUI.Border.CardHeader）" Style="{StaticResource SUI.Text.CardHeader}" />
-                            </Border>
-                            <StackPanel Margin="16">
-                                <TextBlock Text="通用表单卡片（SUI.Border.Card）" FontWeight="SemiBold" Margin="0,0,0,6" />
-                                <TextBlock Text="配合 SUI.Border.CardHeader 与 SUI.Text.CardHeader，可快速搭建多栏工作台与分段弹出卡片。" Style="{StaticResource SUI.Text.Caption}" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-                </Grid>
-            </g:Example>
-            <g:Example
-                ManualSection="suisettingscard-设置卡片" SearchKeywords="设置页"
-                Title="设置卡片、分组标题与分隔线"
-                Description="SUISettingsCard 统一左标题/副标题、右操作控件布局；配合 SUI.Text.SectionHeader 与 SUI.Separator 快速组织设置页。"
-                Hint="当未设置 Description 或 IconGlyph 时对应区域会自动折叠。">
-                <StackPanel>
-                    <TextBlock Text="常规偏好" Style="{StaticResource SUI.Text.SectionHeader}" Margin="0,0,0,8" />
-                    <sui:SUISettingsCard Title="启动时自动检查更新"
-                                         Description="仅在空闲时拉取版本清单，不阻塞启动。"
-                                         IconGlyph="&#xE895;"
-                                         Margin="0,0,0,8">
-                        <CheckBox Style="{StaticResource SUI.Switch}" IsChecked="True" />
-                    </sui:SUISettingsCard>
-                    <sui:SUISettingsCard Title="默认语言"
-                                         Description="更改后将在下次打开窗口时生效。"
-                                         IconGlyph="&#xE775;">
-                        <ComboBox Width="140" SelectedIndex="0">
-                            <ComboBoxItem Content="简体中文" />
-                            <ComboBoxItem Content="English" />
-                        </ComboBox>
-                    </sui:SUISettingsCard>
-                    <Separator Style="{StaticResource SUI.Separator}" />
-                    <TextBlock Text="维护与诊断" Style="{StaticResource SUI.Text.SectionHeader}" Margin="0,0,0,8" />
-                    <sui:SUISettingsCard Title="无图标精简条目">
-                        <Button Content="打开目录" />
-                    </sui:SUISettingsCard>
-                </StackPanel>
-            </g:Example>
-            <g:Example
-                ManualSection="tabcontrol" SearchKeywords="TabControl 标签页 选项卡"
-                Title="分组内容"
-                Description="用标签页组织同级信息，点击切换；禁用标签不会接收输入。"
-                Hint="选中标签以强调色下划线标识。Tab 与方向键可用于键盘操作。">
-                <demo:ContentTabs />
-            </g:Example>
-            <g:Example
-                ManualSection="tabcontrol" SearchKeywords="SUI.TabControl IsHeaderScrollable"
-                Title="可关闭文档页与横向滚动溢出（TabControlAssist）"
-                Description="通过 sui:TabControlAssist.IsClosable 开启关闭按钮（支持中键和 Ctrl+F4），通过 IsHeaderScrollable 在多标签溢出时提供左右滚动与全部标签下拉菜单。"
-                Hint="点击「新建标签页」增加标签观察溢出控制；首页标签已设置 IsClosable=False 保持常驻。">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <Button Content="新建标签页" Style="{StaticResource SUI.Button.Primary}" Click="OnAddClosableTab" Margin="0,0,8,0" />
-                        <Button Content="重置演示标签" Click="OnResetClosableTabs" />
+
+                <g:Example x:Name="TabsExample"
+                           ManualSection="tabcontrol"
+                           SearchKeywords="TabControl TabItem 选项卡 标签页 填充 居中"
+                           ControlTag="TabControl · TabItem"
+                           Title="标签页切换与内容默认填充"
+                           Description="选中项采用圆角收头强调条与展开动效，未选中态悬停呈圆角药丸底色；内容区支持自动撑满剩余空间（如星号行表格、普通 Grid 与简单文本）或显式居中。"
+                           Hint="可点击切换标签或使用方向键体验焦点与禁用态。">
+                    <StackPanel>
+                        <TextBlock Text="1. 基础分组切换与禁用标签" Style="{StaticResource Gallery.SubgroupLabel}" />
+                        <demo:ContentTabs Margin="0,0,0,18" />
+
+                        <TextBlock Text="2. 页面内容默认填充（表格 / 普通 Grid / 显式 Center 对照）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                        <TabControl Height="300">
+                            <TabItem>
+                                <TabItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="▤" Margin="0,0,6,0" />
+                                        <AccessText Text="多条发送(_M)" />
+                                    </StackPanel>
+                                </TabItem.Header>
+                                <Grid Margin="12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="命令" Binding="{Binding Content}" Width="*" />
+                                            <DataGridTextColumn Header="数据" Binding="{Binding Tag}" Width="*" />
+                                        </DataGrid.Columns>
+                                        <ContentControl Content="读取状态" Tag="01 03 00 00" />
+                                        <ContentControl Content="读取温度" Tag="01 03 00 01" />
+                                    </DataGrid>
+                                    <Button Grid.Row="1" Margin="0,12,0,0" Content="发送所选" HorizontalAlignment="Left" />
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="普通 Grid">
+                                <Grid Margin="12" Background="{StaticResource SUI.Brush.SurfaceAlt}">
+                                    <TextBlock Text="左上角" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                                    <TextBlock Text="右下角：Grid 填满内容区" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="简单文本" Content="默认页面内容宿主填充可用区域" />
+                            <TabItem Header="显式居中" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                                <TextBlock Text="显式 Center 仍然有效" />
+                            </TabItem>
+                            <TabItem Header="禁用" IsEnabled="False" />
+                        </TabControl>
                     </StackPanel>
-                    <TabControl x:Name="ClosableTabs"
-                                Height="170"
-                                sui:TabControlAssist.IsClosable="True"
-                                sui:TabControlAssist.IsHeaderScrollable="True">
-                        <TabItem Header="应用中心（常驻）" sui:TabControlAssist.IsClosable="False">
-                            <TextBlock Margin="12" Text="该标签显式设置了 sui:TabControlAssist.IsClosable=&quot;False&quot;，不会显示关闭按钮。" TextWrapping="Wrap" />
-                        </TabItem>
-                        <TabItem>
-                            <TabItem.Header>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Margin="0,0,6,0"
-                                               VerticalAlignment="Center"
-                                               FontFamily="{StaticResource SUI.Font.Icon}"
-                                               Text="&#xE839;" />
-                                    <TextBlock VerticalAlignment="Center" Text="串口监视器 #1" />
+                </g:Example>
+
+                <g:Example x:Name="ClosableTabsExample"
+                           ManualSection="tabcontrol"
+                           SearchKeywords="SUI.TabControl TabControlAssist IsClosable IsHeaderScrollable 可关闭 滚动溢出"
+                           ControlTag="TabControlAssist · IsClosable / IsHeaderScrollable"
+                           Title="可关闭文档页与横向滚动溢出"
+                           Description="通过 sui:TabControlAssist 开启标签右侧关闭钮（支持鼠标中键与 Ctrl+F4），多标签超出宽度时自动展示左右滚钮与全部标签下拉菜单。"
+                           Hint="连续点击「新建标签页」直到超过横向宽度，体验标题区滚轮与下拉切页。">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Button Content="新建标签页" Style="{StaticResource SUI.Button.Primary}" Click="OnAddClosableTab" Margin="0,0,8,0" />
+                            <Button Content="重置演示标签" Click="OnResetClosableTabs" />
+                        </StackPanel>
+                        <TabControl x:Name="ClosableTabs"
+                                    Height="164"
+                                    sui:TabControlAssist.IsClosable="True"
+                                    sui:TabControlAssist.IsHeaderScrollable="True">
+                            <TabItem Header="应用中心（常驻）" sui:TabControlAssist.IsClosable="False">
+                                <TextBlock Margin="12" Text="该标签显式设置了 sui:TabControlAssist.IsClosable=&quot;False&quot;，不会显示关闭按钮。" TextWrapping="Wrap" />
+                            </TabItem>
+                            <TabItem>
+                                <TabItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Margin="0,0,6,0"
+                                                   VerticalAlignment="Center"
+                                                   FontFamily="{StaticResource SUI.Font.Icon}"
+                                                   Text="&#xE839;" />
+                                        <TextBlock VerticalAlignment="Center" Text="串口监视器 #1" />
+                                    </StackPanel>
+                                </TabItem.Header>
+                                <TextBlock Margin="12" Text="点击标签右侧 ×、鼠标中键（在标签头按下并松开）或聚焦后按 Ctrl+F4 即可关闭此标签。" TextWrapping="Wrap" />
+                            </TabItem>
+                            <TabItem Header="帧解析工具 #2">
+                                <TextBlock Margin="12" Text="当标签总宽度超出容器宽度时，右侧自动出现左右滚动按钮与「全部标签」下拉菜单。" TextWrapping="Wrap" />
+                            </TabItem>
+                            <TabItem Header="固件烧录 #3">
+                                <TextBlock Margin="12" Text="标题栏区域支持直接滚动鼠标滚轮横向移动标签列表。" TextWrapping="Wrap" />
+                            </TabItem>
+                        </TabControl>
+                    </StackPanel>
+                </g:Example>
+
+                <g:Example x:Name="GroupBoxExample"
+                           ManualSection="groupboxexpander-与卡片容器"
+                           SearchKeywords="GroupBox SUI.Border.Card SUI.Border.CardHeader SUI.Text.CardHeader 分组框"
+                           ControlTag="GroupBox · SUI.Border.Card / CardHeader"
+                           Title="分组框与卡片面板（GroupBox &amp; SUI.Border.Card）"
+                           Description="GroupBox 采用 SurfaceAlt 浅底标题栏与 BorderSubtle 分隔线；无标题控件组或自定义分段面板可搭配 SUI.Border.Card 与 CardHeader。"
+                           Hint="当 GroupBox.Header 为空时标题栏自动折叠。">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <GroupBox Grid.Column="0" Header="串口连接参数">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="端口" VerticalAlignment="Center" Margin="0,0,12,8" />
+                                <ComboBox Grid.Row="0" Grid.Column="1" Style="{StaticResource SUI.ComboBox.Compact}" SelectedIndex="0" Margin="0,0,0,8">
+                                    <ComboBoxItem Content="COM3" />
+                                    <ComboBoxItem Content="COM4" />
+                                </ComboBox>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="超时 (ms)" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource SUI.TextBox.Compact}" Text="1500" />
+                            </Grid>
+                        </GroupBox>
+                        <Border Grid.Column="2" Style="{StaticResource SUI.Border.Card}" Padding="0">
+                            <StackPanel>
+                                <Border Style="{StaticResource SUI.Border.CardHeader}">
+                                    <TextBlock Text="带内嵌标题栏的卡片（SUI.Border.CardHeader）" Style="{StaticResource SUI.Text.CardHeader}" />
+                                </Border>
+                                <StackPanel Margin="16">
+                                    <TextBlock Text="通用表单卡片（SUI.Border.Card）" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                    <TextBlock Text="配合 SUI.Border.CardHeader 与 SUI.Text.CardHeader，可快速搭建多栏工作台与分段面板。" Style="{StaticResource SUI.Text.Caption}" />
                                 </StackPanel>
-                            </TabItem.Header>
-                            <TextBlock Margin="12" Text="点击标签右侧 ×、鼠标中键（在标签头按下并松开）或聚焦后按 Ctrl+F4 即可关闭此标签。" TextWrapping="Wrap" />
-                        </TabItem>
-                        <TabItem Header="帧解析工具 #2">
-                            <TextBlock Margin="12" Text="当标签总宽度超出容器宽度时，右侧自动出现左右滚动按钮与「全部标签」下拉菜单。" TextWrapping="Wrap" />
-                        </TabItem>
-                        <TabItem Header="固件烧录 #3">
-                            <TextBlock Margin="12" Text="标题栏区域支持直接滚动鼠标滚轮横向移动标签列表。" TextWrapping="Wrap" />
-                        </TabItem>
-                    </TabControl>
-                </StackPanel>
-            </g:Example>
-            <g:Example
-                ManualSection="tabcontrol" SearchKeywords="TabItem ContentTabItem 布局"
-                Title="Tab 页面默认填充"
-                Description="真实 WPF 示例：星号行表格占据剩余空间，底部操作栏保持在内容区底部。TabItem 无需显式 Stretch。"
-                Hint="切换普通 Grid、简单文本和显式居中页；缩放窗口，检查标题图标、焦点、禁用态与底部指示线。示例容器高度只用于在滚动展示页中提供有限布局空间。">
-                <TabControl Height="360">
-                    <TabItem>
-                        <TabItem.Header>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="▤" Margin="0,0,6,0" />
-                                <AccessText Text="多条发送(_M)" />
                             </StackPanel>
-                        </TabItem.Header>
-                        <Grid Margin="12">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="*" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="命令" Binding="{Binding Content}" Width="*" />
-                                    <DataGridTextColumn Header="数据" Binding="{Binding Tag}" Width="*" />
-                                </DataGrid.Columns>
-                                <ContentControl Content="读取状态" Tag="01 03 00 00" />
-                                <ContentControl Content="读取温度" Tag="01 03 00 01" />
-                            </DataGrid>
-                            <Button Grid.Row="1" Margin="0,12,0,0" Content="发送所选" />
-                        </Grid>
-                    </TabItem>
-                    <TabItem Header="普通 Grid">
-                        <Grid Margin="12" Background="{StaticResource SUI.Brush.SurfaceAlt}">
-                            <TextBlock Text="左上角" HorizontalAlignment="Left" VerticalAlignment="Top" />
-                            <TextBlock Text="右下角：Grid 填满内容区" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
-                        </Grid>
-                    </TabItem>
-                    <TabItem Header="简单文本" Content="默认页面内容宿主填充可用区域" />
-                    <TabItem Header="显式居中" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
-                        <TextBlock Text="显式 Center 仍然有效" />
-                    </TabItem>
-                    <TabItem Header="禁用" IsEnabled="False" />
-                </TabControl>
-            </g:Example>
-            <g:Example
-                ManualSection="menucontextmenumenuitemseparator" SearchKeywords="Menu ContextMenu MenuItem ToolTip 菜单 右键菜单"
-                Title="命令、上下文与提示"
-                Description="展开菜单或右键按钮，尝试子菜单、选中项与禁用项。悬停按钮查看两种 ToolTip。"
-                Hint="焦点位于本页时，也可使用 Ctrl+N / Ctrl+S 体验新建和保存的操作反馈。">
-                <demo:MenusAndTooltips />
-            </g:Example>
-            <g:Example
-                ManualSection="progressbar" SearchKeywords="ProgressBar SUI.ProgressBar.Medium 进度条"
-                Title="任务进度"
-                Description="启动模拟任务，体验确定进度、暂停与完成。没有可计算的进度时，使用不确定状态。"
-                Hint="模拟任务只更新本页状态；切换页面会暂停计时，隐藏后的不确定进度条停止动画。">
-                <demo:TaskProgressDemo />
-            </g:Example>
-        </StackPanel>
-    </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </g:Example>
+
+                <g:Example x:Name="ExpanderExample"
+                           ManualSection="groupboxexpander-与卡片容器"
+                           SearchKeywords="Expander SUI.Expander.Plain ExpandDirection 折叠 手风琴"
+                           ControlTag="Expander · SUI.Expander.Plain"
+                           Title="可折叠分组与展开方向（Expander）"
+                           Description="支持独立圆角卡片、嵌入卡片内的无边框样式（SUI.Expander.Plain）、四个展开方向与平滑箭头旋转及内容渐显动画。"
+                           Hint="点击标题栏或按 Space / Enter 展开收起；不同方向会自动适配对应圆角和箭头朝向。">
+                    <StackPanel>
+                        <TextBlock Text="1. 独立卡片、卡片内嵌套（Plain）与禁用态" Style="{StaticResource Gallery.SubgroupLabel}" />
+                        <Expander Header="高级通信参数（默认向下展开 · 独立圆角卡片）" IsExpanded="True" Margin="0,0,0,10">
+                            <WrapPanel>
+                                <StackPanel Margin="0,0,16,4">
+                                    <TextBlock Text="重发超时 (ms)" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,4" />
+                                    <sui:SUINumberBox Width="140" Style="{StaticResource SUI.NumberBox.Compact}" Value="1500" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,16,4">
+                                    <TextBlock Text="最大重试次数" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,4" />
+                                    <sui:SUINumberBox Width="120" Style="{StaticResource SUI.NumberBox.Compact}" Value="3" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="操作者代码" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,4" />
+                                    <TextBox Width="140" Style="{StaticResource SUI.TextBox.Compact}" Text="ADMIN01" />
+                                </StackPanel>
+                            </WrapPanel>
+                        </Expander>
+                        <Border Style="{StaticResource SUI.Border.Card}" Margin="0,0,0,10">
+                            <Expander Header="运行 APP 扩展参数（SUI.Expander.Plain 无双边框嵌套）" Style="{StaticResource SUI.Expander.Plain}" IsExpanded="False">
+                                <TextBlock Text="AppName / Argc / Argv 等次要参数默认收起，减少主工作台视觉干扰。" Style="{StaticResource SUI.Text.Caption}" />
+                            </Expander>
+                        </Border>
+                        <Expander Header="不可用分组（Disabled）" IsEnabled="False" Margin="0,0,0,16">
+                            <TextBlock Text="禁用内容" />
+                        </Expander>
+
+                        <TextBlock Text="2. 展开方向适配（Up / Left / Right）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                        <WrapPanel>
+                            <Expander Header="向上展开 (Up)" ExpandDirection="Up" Width="210" Margin="0,0,12,8" VerticalAlignment="Top">
+                                <TextBlock Text="圆角与分隔线自动翻至底部。" Style="{StaticResource SUI.Text.Caption}" />
+                            </Expander>
+                            <Expander Header="向左" ExpandDirection="Left" Height="64" Margin="0,0,12,8" VerticalAlignment="Top">
+                                <TextBlock Text="侧栏向左展开。" Width="110" TextWrapping="Wrap" Style="{StaticResource SUI.Text.Caption}" />
+                            </Expander>
+                            <Expander Header="向右" ExpandDirection="Right" Height="64" Margin="0,0,0,8" VerticalAlignment="Top">
+                                <TextBlock Text="侧栏向右展开。" Width="110" TextWrapping="Wrap" Style="{StaticResource SUI.Text.Caption}" />
+                            </Expander>
+                        </WrapPanel>
+                    </StackPanel>
+                </g:Example>
+
+                <g:Example x:Name="CardExample"
+                           ManualSection="suicard-卡片控件"
+                           SearchKeywords="SUICard 静态卡片 交互卡片 ActionContent BadgeContent"
+                           ControlTag="SUICard · IsInteractive / BadgeContent / ActionContent"
+                           Title="信息卡片与交互式卡片（SUICard）"
+                           Description="上方展示静态双列信息摘要卡；下方展示带交互悬停叠层、状态徽标与独立右侧操作插槽的入口卡片。"
+                           Hint="点击下方交互卡片会在本页右下角触发 Toast；点击「配置」按钮不会误触发整卡点击。">
+                    <StackPanel>
+                        <TextBlock Text="1. 基础信息卡片（IconText 与自适应宽度文本换行）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                        <demo:InformationCards Margin="0,0,0,18" />
+
+                        <TextBlock Text="2. 交互式入口卡（IconGlyph / BadgeContent / ActionContent 插槽 / 禁用）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                        <UniformGrid Columns="2">
+                            <sui:SUICard Margin="0,0,12,12"
+                                         Title="串口调试与帧分析工具"
+                                         Description="支持自定义波特率、十六进制收发与指令队列管理。"
+                                         IconGlyph="&#xE839;"
+                                         IsInteractive="True"
+                                         Click="OnInteractiveCardClick">
+                                <sui:SUICard.BadgeContent>
+                                    <sui:SUIBadge Content="需串口" Variant="Info" />
+                                </sui:SUICard.BadgeContent>
+                                <sui:SUICard.ActionContent>
+                                    <Button Content="配置" Style="{StaticResource SUI.Button.Ghost}" Click="OnCardActionClick" Tag="串口调试与帧分析工具" />
+                                </sui:SUICard.ActionContent>
+                            </sui:SUICard>
+                            <sui:SUICard Margin="0,0,0,12"
+                                         Title="本地固件校验与差异比对（标题自动换行）"
+                                         Description="纯离线运行，无需硬件连接即可计算 CRC32 与生成差异补丁。"
+                                         IconGlyph="&#xE8B7;"
+                                         IconColor="{StaticResource SUI.Brush.Success}"
+                                         IsInteractive="True"
+                                         Click="OnInteractiveCardClick">
+                                <sui:SUICard.BadgeContent>
+                                    <sui:SUIBadge Content="纯本地" Variant="Success" />
+                                </sui:SUICard.BadgeContent>
+                            </sui:SUICard>
+                            <sui:SUICard Margin="0,0,12,0"
+                                         Title="远程诊断同步（暂未开放）"
+                                         Description="禁用态下不响应点击与悬停反馈。"
+                                         IconGlyph="&#xE753;"
+                                         IsInteractive="True"
+                                         IsEnabled="False">
+                                <sui:SUICard.BadgeContent>
+                                    <sui:SUIBadge Content="计划中" Variant="Warning" />
+                                </sui:SUICard.BadgeContent>
+                            </sui:SUICard>
+                        </UniformGrid>
+                    </StackPanel>
+                </g:Example>
+
+                <g:Example x:Name="SettingsCardExample"
+                           ManualSection="suisettingscard-设置卡片"
+                           SearchKeywords="SUISettingsCard SUI.Separator SUI.Text.SectionHeader 设置页"
+                           ControlTag="SUISettingsCard · SUI.Separator"
+                           Title="设置条目卡片、分组标题与分隔线"
+                           Description="SUISettingsCard 统一左图标/标题/副标题与右操作控件布局；配合 SUI.Text.SectionHeader 与极细 SUI.Separator 快速搭建设置页面。"
+                           Hint="未设置 Description 或 IconGlyph 时对应占位区域自动折叠。">
+                    <StackPanel>
+                        <TextBlock Text="常规偏好" Style="{StaticResource SUI.Text.SectionHeader}" Margin="0,0,0,8" />
+                        <sui:SUISettingsCard Title="启动时自动检查更新"
+                                             Description="仅在空闲时拉取版本清单，不阻塞启动。"
+                                             IconGlyph="&#xE895;"
+                                             Margin="0,0,0,8">
+                            <CheckBox Style="{StaticResource SUI.Switch}" IsChecked="True" />
+                        </sui:SUISettingsCard>
+                        <sui:SUISettingsCard Title="默认语言"
+                                             Description="更改后将在下次打开窗口时生效。"
+                                             IconGlyph="&#xE775;">
+                            <ComboBox Width="140" SelectedIndex="0">
+                                <ComboBoxItem Content="简体中文" />
+                                <ComboBoxItem Content="English" />
+                            </ComboBox>
+                        </sui:SUISettingsCard>
+                        <Separator Style="{StaticResource SUI.Separator}" />
+                        <TextBlock Text="维护与诊断" Style="{StaticResource SUI.Text.SectionHeader}" Margin="0,0,0,8" />
+                        <sui:SUISettingsCard Title="无图标精简条目">
+                            <Button Content="打开目录" />
+                        </sui:SUISettingsCard>
+                    </StackPanel>
+                </g:Example>
+            </StackPanel>
+        </ScrollViewer>
         <sui:SUIToastHost x:Name="ToastHost" />
     </Grid>
 </UserControl>

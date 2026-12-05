@@ -19,21 +19,41 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border x:Name="Chrome"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{StaticResource SUI.Radius.Control}"
-                            SnapsToDevicePixels="True">
+                    <Grid SnapsToDevicePixels="True">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="HoverOverlay"
+                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    FontFamily="{StaticResource SUI.Font.Icon}"
                                    FontSize="10"
                                    Foreground="{TemplateBinding Foreground}"
                                    Text="&#xE711;" />
-                    </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.11" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Pressed}" />
@@ -46,7 +66,7 @@
 
     <Style TargetType="{x:Type local:SUIInfoBar}">
         <Setter Property="Background" Value="{StaticResource SUI.Brush.InfoSubtle}" />
-        <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+        <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.InfoSubtleBorder}" />
         <Setter Property="BorderThickness" Value="{StaticResource SUI.Border.Thickness}" />
         <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
         <Setter Property="FontFamily" Value="{StaticResource SUI.Font.Family}" />
@@ -115,16 +135,19 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="Severity" Value="Success">
                             <Setter Property="Background" Value="{StaticResource SUI.Brush.SuccessSubtle}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.SuccessSubtleBorder}" />
                             <Setter TargetName="SeverityIcon" Property="Foreground" Value="{StaticResource SUI.Brush.Success}" />
                             <Setter TargetName="SeverityIcon" Property="Text" Value="&#xE73E;" />
                         </Trigger>
                         <Trigger Property="Severity" Value="Warning">
                             <Setter Property="Background" Value="{StaticResource SUI.Brush.WarningSubtle}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.WarningSubtleBorder}" />
                             <Setter TargetName="SeverityIcon" Property="Foreground" Value="{StaticResource SUI.Brush.Warning}" />
                             <Setter TargetName="SeverityIcon" Property="Text" Value="&#xE7BA;" />
                         </Trigger>
                         <Trigger Property="Severity" Value="Error">
                             <Setter Property="Background" Value="{StaticResource SUI.Brush.DangerSubtle}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.DangerSubtleBorder}" />
                             <Setter TargetName="SeverityIcon" Property="Foreground" Value="{StaticResource SUI.Brush.Danger}" />
                             <Setter TargetName="SeverityIcon" Property="Text" Value="&#xEA39;" />
                         </Trigger>
@@ -201,55 +224,95 @@
         <Setter Property="ItemTemplate">
             <Setter.Value>
                 <DataTemplate DataType="{x:Type local:SUIToastMessage}">
-                    <Border x:Name="ToastCard"
-                            Width="320"
-                            Margin="0,8,0,0"
-                            Padding="14,10"
-                            Background="{StaticResource SUI.Brush.Surface}"
-                            BorderBrush="{StaticResource SUI.Brush.Border}"
-                            BorderThickness="{StaticResource SUI.Border.Thickness}"
-                            CornerRadius="{StaticResource SUI.Radius.Panel}"
-                            SnapsToDevicePixels="True">
-                        <Border.Effect>
-                            <DropShadowEffect BlurRadius="10"
-                                              ShadowDepth="2"
-                                              Opacity="0.14"
-                                              Color="{Binding Path=Color, Source={StaticResource SUI.Brush.Border}}" />
-                        </Border.Effect>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <Border x:Name="AccentPill"
-                                    Grid.Column="0"
-                                    Width="4"
-                                    Margin="0,2,10,2"
-                                    Background="{StaticResource SUI.Brush.Info}"
-                                    CornerRadius="2" />
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <TextBlock x:Name="ToastTitle"
-                                           FontFamily="{StaticResource SUI.Font.Family}"
-                                           FontSize="{StaticResource SUI.Font.Size.Body}"
-                                           FontWeight="SemiBold"
-                                           Foreground="{StaticResource SUI.Brush.Text}"
-                                           Text="{Binding Title}"
-                                           TextWrapping="Wrap" />
-                                <TextBlock FontFamily="{StaticResource SUI.Font.Family}"
-                                           FontSize="{StaticResource SUI.Font.Size.Caption}"
-                                           Foreground="{StaticResource SUI.Brush.TextSecondary}"
-                                           Text="{Binding Message}"
-                                           TextWrapping="Wrap" />
-                            </StackPanel>
-                            <Button Grid.Column="2"
-                                    Margin="8,-2,-4,0"
-                                    AutomationProperties.Name="关闭轻提示"
-                                    Command="{x:Static local:SUIToastHost.DismissCommand}"
-                                    CommandParameter="{Binding}"
-                                    Style="{StaticResource SUI.InfoCloseButtonStyle}" />
-                        </Grid>
-                    </Border>
+                    <Grid x:Name="ToastRoot"
+                          Width="320"
+                          Margin="0,8,0,0"
+                          RenderOptions.ClearTypeHint="Enabled"
+                          SnapsToDevicePixels="True">
+                        <Grid.RenderTransform>
+                            <TranslateTransform x:Name="ToastSlide" Y="0" />
+                        </Grid.RenderTransform>
+                        <Grid.Triggers>
+                            <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ToastRoot"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         From="0"
+                                                         To="1"
+                                                         Duration="0:0:0.18"
+                                                         FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ToastSlide"
+                                                         Storyboard.TargetProperty="Y"
+                                                         From="12"
+                                                         To="0"
+                                                         Duration="0:0:0.20"
+                                                         FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Grid.Triggers>
+                        <Border Background="{StaticResource SUI.Brush.Surface}"
+                                CornerRadius="{StaticResource SUI.Radius.Panel}"
+                                IsHitTestVisible="False">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="12"
+                                                  Direction="270"
+                                                  ShadowDepth="3"
+                                                  Opacity="0.14"
+                                                  Color="{Binding Path=Color, Source={StaticResource SUI.Brush.Shadow}}" />
+                            </Border.Effect>
+                        </Border>
+                        <Border x:Name="ToastCard"
+                                Padding="14,10"
+                                Background="{StaticResource SUI.Brush.Surface}"
+                                BorderBrush="{StaticResource SUI.Brush.Border}"
+                                BorderThickness="{StaticResource SUI.Border.Thickness}"
+                                CornerRadius="{StaticResource SUI.Radius.Panel}"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="AccentPill"
+                                        Grid.Column="0"
+                                        Width="4"
+                                        Margin="0,2,10,2"
+                                        Background="{StaticResource SUI.Brush.Info}"
+                                        CornerRadius="2" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="ToastTitle"
+                                               FontFamily="{StaticResource SUI.Font.Family}"
+                                               FontSize="{StaticResource SUI.Font.Size.Body}"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource SUI.Brush.Text}"
+                                               Text="{Binding Title}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock FontFamily="{StaticResource SUI.Font.Family}"
+                                               FontSize="{StaticResource SUI.Font.Size.Caption}"
+                                               Foreground="{StaticResource SUI.Brush.TextSecondary}"
+                                               Text="{Binding Message}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                                <Button Grid.Column="2"
+                                        Margin="8,-2,-4,0"
+                                        AutomationProperties.Name="关闭轻提示"
+                                        Command="{x:Static local:SUIToastHost.DismissCommand}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource SUI.InfoCloseButtonStyle}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
                     <DataTemplate.Triggers>
                         <DataTrigger Binding="{Binding Severity}" Value="Success">
                             <Setter TargetName="AccentPill" Property="Background" Value="{StaticResource SUI.Brush.Success}" />

@@ -72,7 +72,7 @@
                             Margin="{StaticResource SUI.Space.CardIconGap}"
                             VerticalAlignment="Center"
                             Background="{StaticResource SUI.Brush.Selected}"
-                            CornerRadius="{StaticResource SUI.Radius.Panel}">
+                            CornerRadius="{StaticResource SUI.Radius.CardItem}">
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    FontFamily="{StaticResource SUI.Font.Icon}"
@@ -266,7 +266,7 @@
 
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Foreground="{StaticResource SUI.Brush.TextDisabled}"
+                               Foreground="{StaticResource SUI.Brush.TextPlaceholder}"
                                Text="{Binding PlaceholderText, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                TextTrimming="CharacterEllipsis">
                         <TextBlock.Style>

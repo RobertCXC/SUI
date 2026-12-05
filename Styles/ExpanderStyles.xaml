@@ -21,49 +21,63 @@
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
                     <Grid SnapsToDevicePixels="True">
                         <Border x:Name="HeaderChrome"
-                                Padding="{TemplateBinding Padding}"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="{StaticResource SUI.Radius.PanelInner}"
-                                SnapsToDevicePixels="True">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <ContentPresenter Grid.Column="0"
-                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                  RecognizesAccessKey="True"
-                                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                                                  TextElement.FontFamily="{TemplateBinding FontFamily}"
-                                                  TextElement.FontSize="{TemplateBinding FontSize}"
-                                                  TextElement.FontWeight="SemiBold"
-                                                  TextElement.Foreground="{TemplateBinding Foreground}" />
-                                <Border Grid.Column="1"
-                                        Width="{StaticResource SUI.Control.ExpanderChevronSize}"
-                                        Height="{StaticResource SUI.Control.ExpanderChevronSize}"
-                                        Margin="8,0,0,0"
-                                        VerticalAlignment="Center"
-                                        Background="Transparent">
-                                    <Path x:Name="ChevronPath"
-                                          Width="8"
-                                          Height="4"
-                                          HorizontalAlignment="Center"
-                                          VerticalAlignment="Center"
-                                          Data="M 0,0 L 4,4 L 8,0"
-                                          Fill="Transparent"
-                                          RenderTransformOrigin="0.5,0.5"
-                                          Stretch="Fill"
-                                          Stroke="{StaticResource SUI.Brush.TextSecondary}"
-                                          StrokeEndLineCap="Round"
-                                          StrokeLineJoin="Round"
-                                          StrokeStartLineCap="Round"
-                                          StrokeThickness="1.5" />
-                                </Border>
-                            </Grid>
-                        </Border>
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="HoverOverlay"
+                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                CornerRadius="{StaticResource SUI.Radius.PanelInner}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="PressedOverlay"
+                                Background="{StaticResource SUI.Brush.OverlayPressed}"
+                                CornerRadius="{StaticResource SUI.Radius.PanelInner}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
+                        <Grid Margin="{TemplateBinding Padding}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ContentPresenter Grid.Column="0"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              RecognizesAccessKey="True"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                              TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                              TextElement.FontSize="{StaticResource SUI.Font.Size.Subtitle}"
+                                              TextElement.FontWeight="Medium"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                            <Border Grid.Column="1"
+                                    Width="{StaticResource SUI.Control.ExpanderChevronSize}"
+                                    Height="{StaticResource SUI.Control.ExpanderChevronSize}"
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent">
+                                <Path x:Name="ChevronPath"
+                                      Width="8"
+                                      Height="4.5"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      Data="M 0,0 L 4,4 L 8,0"
+                                      Fill="Transparent"
+                                      RenderTransformOrigin="0.5,0.5"
+                                      Stretch="Fill"
+                                      Stroke="{StaticResource SUI.Brush.TextSecondary}"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round"
+                                      StrokeThickness="1.5">
+                                    <Path.RenderTransform>
+                                        <RotateTransform x:Name="ChevronRotation" Angle="0" />
+                                    </Path.RenderTransform>
+                                </Path>
+                            </Border>
+                        </Grid>
                         <Border x:Name="FocusOutline"
                                 BorderBrush="Transparent"
                                 BorderThickness="{StaticResource SUI.Border.FocusThickness}"
@@ -77,12 +91,36 @@
                                 <Condition Binding="{Binding ExpandDirection, RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="Down" />
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="HeaderChrome" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Down}" />
+                            <Setter TargetName="HoverOverlay" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Down}" />
+                            <Setter TargetName="PressedOverlay" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Down}" />
                             <Setter TargetName="FocusOutline" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Down}" />
                             <Setter TargetName="ChevronPath" Property="RenderTransform">
                                 <Setter.Value>
                                     <RotateTransform Angle="180" />
                                 </Setter.Value>
                             </Setter>
+                            <MultiDataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ChevronPath" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" From="0" To="180" Duration="0:0:0.18" FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.EnterActions>
+                            <MultiDataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ChevronPath" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" From="180" To="0" Duration="0:0:0.18" FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.ExitActions>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -101,7 +139,14 @@
                                 <Condition Binding="{Binding ExpandDirection, RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="Up" />
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="HeaderChrome" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Up}" />
+                            <Setter TargetName="HoverOverlay" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Up}" />
+                            <Setter TargetName="PressedOverlay" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Up}" />
                             <Setter TargetName="FocusOutline" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Up}" />
+                            <Setter TargetName="ChevronPath" Property="RenderTransform">
+                                <Setter.Value>
+                                    <RotateTransform Angle="0" />
+                                </Setter.Value>
+                            </Setter>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -120,6 +165,8 @@
                                 <Condition Binding="{Binding ExpandDirection, RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="Left" />
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="HeaderChrome" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Left}" />
+                            <Setter TargetName="HoverOverlay" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Left}" />
+                            <Setter TargetName="PressedOverlay" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Left}" />
                             <Setter TargetName="FocusOutline" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Left}" />
                             <Setter TargetName="ChevronPath" Property="RenderTransform">
                                 <Setter.Value>
@@ -144,6 +191,8 @@
                                 <Condition Binding="{Binding ExpandDirection, RelativeSource={RelativeSource AncestorType={x:Type Expander}}}" Value="Right" />
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="HeaderChrome" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Right}" />
+                            <Setter TargetName="HoverOverlay" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Right}" />
+                            <Setter TargetName="PressedOverlay" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Right}" />
                             <Setter TargetName="FocusOutline" Property="CornerRadius" Value="{StaticResource SUI.Radius.ExpanderHeader.Right}" />
                             <Setter TargetName="ChevronPath" Property="RenderTransform">
                                 <Setter.Value>
@@ -156,15 +205,41 @@
                                 <Condition Property="IsMouseOver" Value="True" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="HeaderChrome" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
                             <Setter TargetName="ChevronPath" Property="Stroke" Value="{StaticResource SUI.Brush.Text}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.13" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                            <MultiTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.16" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.ExitActions>
                         </MultiTrigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsPressed" Value="True" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="HeaderChrome" Property="Background" Value="{StaticResource SUI.Brush.Pressed}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                            <MultiTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.ExitActions>
                         </MultiTrigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="FocusOutline" Property="BorderBrush" Value="{StaticResource SUI.Brush.Focus}" />
@@ -190,49 +265,63 @@
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
                     <Grid SnapsToDevicePixels="True">
                         <Border x:Name="HeaderChrome"
-                                Padding="{TemplateBinding Padding}"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="{StaticResource SUI.Radius.Control}"
-                                SnapsToDevicePixels="True">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <ContentPresenter Grid.Column="0"
-                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                  RecognizesAccessKey="True"
-                                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                                                  TextElement.FontFamily="{TemplateBinding FontFamily}"
-                                                  TextElement.FontSize="{TemplateBinding FontSize}"
-                                                  TextElement.FontWeight="SemiBold"
-                                                  TextElement.Foreground="{TemplateBinding Foreground}" />
-                                <Border Grid.Column="1"
-                                        Width="{StaticResource SUI.Control.ExpanderChevronSize}"
-                                        Height="{StaticResource SUI.Control.ExpanderChevronSize}"
-                                        Margin="8,0,0,0"
-                                        VerticalAlignment="Center"
-                                        Background="Transparent">
-                                    <Path x:Name="ChevronPath"
-                                          Width="8"
-                                          Height="4"
-                                          HorizontalAlignment="Center"
-                                          VerticalAlignment="Center"
-                                          Data="M 0,0 L 4,4 L 8,0"
-                                          Fill="Transparent"
-                                          RenderTransformOrigin="0.5,0.5"
-                                          Stretch="Fill"
-                                          Stroke="{StaticResource SUI.Brush.TextSecondary}"
-                                          StrokeEndLineCap="Round"
-                                          StrokeLineJoin="Round"
-                                          StrokeStartLineCap="Round"
-                                          StrokeThickness="1.5" />
-                                </Border>
-                            </Grid>
-                        </Border>
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="HoverOverlay"
+                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="PressedOverlay"
+                                Background="{StaticResource SUI.Brush.OverlayPressed}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
+                        <Grid Margin="{TemplateBinding Padding}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ContentPresenter Grid.Column="0"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              RecognizesAccessKey="True"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                              TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                              TextElement.FontSize="{TemplateBinding FontSize}"
+                                              TextElement.FontWeight="Medium"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                            <Border Grid.Column="1"
+                                    Width="{StaticResource SUI.Control.ExpanderChevronSize}"
+                                    Height="{StaticResource SUI.Control.ExpanderChevronSize}"
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent">
+                                <Path x:Name="ChevronPath"
+                                      Width="8"
+                                      Height="4.5"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      Data="M 0,0 L 4,4 L 8,0"
+                                      Fill="Transparent"
+                                      RenderTransformOrigin="0.5,0.5"
+                                      Stretch="Fill"
+                                      Stroke="{StaticResource SUI.Brush.TextSecondary}"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round"
+                                      StrokeThickness="1.5">
+                                    <Path.RenderTransform>
+                                        <RotateTransform x:Name="ChevronRotation" Angle="0" />
+                                    </Path.RenderTransform>
+                                </Path>
+                            </Border>
+                        </Grid>
                         <Border x:Name="FocusOutline"
                                 BorderBrush="Transparent"
                                 BorderThickness="{StaticResource SUI.Border.FocusThickness}"
@@ -250,6 +339,28 @@
                                     <RotateTransform Angle="180" />
                                 </Setter.Value>
                             </Setter>
+                            <MultiDataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ChevronPath" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" From="0" To="180" Duration="0:0:0.18" FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.EnterActions>
+                            <MultiDataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ChevronPath" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" From="180" To="0" Duration="0:0:0.18" FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.ExitActions>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -311,15 +422,41 @@
                                 <Condition Property="IsMouseOver" Value="True" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="HeaderChrome" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
                             <Setter TargetName="ChevronPath" Property="Stroke" Value="{StaticResource SUI.Brush.Text}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.13" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                            <MultiTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.16" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.ExitActions>
                         </MultiTrigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsPressed" Value="True" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="HeaderChrome" Property="Background" Value="{StaticResource SUI.Brush.Pressed}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                            <MultiTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.ExitActions>
                         </MultiTrigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="FocusOutline" Property="BorderBrush" Value="{StaticResource SUI.Brush.Focus}" />
@@ -371,7 +508,7 @@
                             <Border x:Name="HeaderDivider"
                                     DockPanel.Dock="Top"
                                     Height="{StaticResource SUI.Border.StrokeThickness}"
-                                    Background="{StaticResource SUI.Brush.Border}"
+                                    Background="{StaticResource SUI.Brush.BorderSubtle}"
                                     Visibility="Collapsed" />
                             <ContentPresenter x:Name="ExpandSite"
                                               Margin="{TemplateBinding Padding}"
@@ -379,13 +516,33 @@
                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                               Focusable="False"
                                               SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                                              Visibility="Collapsed" />
+                                              Visibility="Collapsed">
+                                <ContentPresenter.RenderTransform>
+                                    <TranslateTransform x:Name="ExpandSlide" Y="0" />
+                                </ContentPresenter.RenderTransform>
+                            </ContentPresenter>
                         </DockPanel>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsExpanded" Value="True">
                             <Setter TargetName="HeaderDivider" Property="Visibility" Value="Visible" />
                             <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ExpandSite" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.18" FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ExpandSlide" Storyboard.TargetProperty="Y" From="-5" To="0" Duration="0:0:0.18" FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
                         </Trigger>
                         <Trigger Property="ExpandDirection" Value="Up">
                             <Setter TargetName="HeaderSite" Property="DockPanel.Dock" Value="Bottom" />
@@ -406,7 +563,7 @@
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
                             <Setter TargetName="OuterBorder" Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
-                            <Setter TargetName="OuterBorder" Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                            <Setter TargetName="OuterBorder" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -447,7 +604,7 @@
                                     DockPanel.Dock="Top"
                                     Height="{StaticResource SUI.Border.StrokeThickness}"
                                     Margin="6,2,6,0"
-                                    Background="{StaticResource SUI.Brush.Border}"
+                                    Background="{StaticResource SUI.Brush.BorderSubtle}"
                                     Visibility="Collapsed" />
                             <ContentPresenter x:Name="ExpandSite"
                                               Margin="{TemplateBinding Padding}"
@@ -455,13 +612,33 @@
                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                               Focusable="False"
                                               SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                                              Visibility="Collapsed" />
+                                              Visibility="Collapsed">
+                                <ContentPresenter.RenderTransform>
+                                    <TranslateTransform x:Name="ExpandSlide" Y="0" />
+                                </ContentPresenter.RenderTransform>
+                            </ContentPresenter>
                         </DockPanel>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsExpanded" Value="True">
                             <Setter TargetName="HeaderDivider" Property="Visibility" Value="Visible" />
                             <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ExpandSite" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.18" FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ExpandSlide" Storyboard.TargetProperty="Y" From="-5" To="0" Duration="0:0:0.18" FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
                         </Trigger>
                         <Trigger Property="ExpandDirection" Value="Up">
                             <Setter TargetName="HeaderSite" Property="DockPanel.Dock" Value="Bottom" />

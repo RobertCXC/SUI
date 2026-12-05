@@ -7,216 +7,169 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary
-                    Source="/SUI;component/SUIStyles.xaml" />
+                <ResourceDictionary Source="/SUI;component/SUIStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
-            <Style
-                x:Key="Gallery.Page"
-                TargetType="StackPanel">
-                <Setter
-                    Property="Margin"
-                    Value="32,28,32,36" />
-                <Setter
-                    Property="MaxWidth"
-                    Value="1120" />
-                <Setter
-                    Property="HorizontalAlignment"
-                    Value="Stretch" />
+
+            <Style x:Key="Gallery.Page" TargetType="StackPanel">
+                <Setter Property="Margin" Value="32,28,32,36" />
+                <Setter Property="MaxWidth" Value="1120" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
             </Style>
-            <Style
-                x:Key="Gallery.Eyebrow"
-                TargetType="TextBlock">
-                <Setter
-                    Property="Foreground"
-                    Value="{StaticResource SUI.Brush.Accent}" />
-                <Setter
-                    Property="FontSize"
-                    Value="12" />
-                <Setter
-                    Property="FontWeight"
-                    Value="SemiBold" />
-                <Setter
-                    Property="Margin"
-                    Value="0,0,0,8" />
+
+            <Style x:Key="Gallery.Eyebrow" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Accent}" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Margin" Value="0,0,0,8" />
             </Style>
-            <Style
-                x:Key="Gallery.PageTitle"
-                TargetType="TextBlock">
-                <Setter
-                    Property="FontSize"
-                    Value="30" />
-                <Setter
-                    Property="FontWeight"
-                    Value="SemiBold" />
-                <Setter
-                    Property="Foreground"
-                    Value="{StaticResource SUI.Brush.Text}" />
+
+            <Style x:Key="Gallery.PageTitle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="28" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
             </Style>
-            <Style
-                x:Key="Gallery.Muted"
-                TargetType="TextBlock">
-                <Setter
-                    Property="Foreground"
-                    Value="{StaticResource SUI.Brush.TextSecondary}" />
-                <Setter
-                    Property="FontSize"
-                    Value="{StaticResource SUI.Font.Size.Caption}" />
-                <Setter
-                    Property="TextWrapping"
-                    Value="Wrap" />
+
+            <Style x:Key="Gallery.Muted" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextSecondary}" />
+                <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
             </Style>
-            <Style
-                x:Key="Gallery.PageSubtitle"
-                TargetType="TextBlock"
-                BasedOn="{StaticResource Gallery.Muted}">
-                <Setter
-                    Property="Margin"
-                    Value="0,10,0,28" />
-                <Setter
-                    Property="FontSize"
-                    Value="14" />
-                <Setter
-                    Property="LineHeight"
-                    Value="23" />
+
+            <Style x:Key="Gallery.PageSubtitle" TargetType="TextBlock" BasedOn="{StaticResource Gallery.Muted}">
+                <Setter Property="Margin" Value="0,8,0,20" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="LineHeight" Value="22" />
             </Style>
-            <Style
-                x:Key="Gallery.SectionTitle"
-                TargetType="TextBlock">
-                <Setter
-                    Property="FontSize"
-                    Value="{StaticResource SUI.Font.Size.Title}" />
-                <Setter
-                    Property="FontWeight"
-                    Value="SemiBold" />
-                <Setter
-                    Property="TextWrapping"
-                    Value="Wrap" />
-                <Setter
-                    Property="Margin"
-                    Value="0,0,0,6" />
+
+            <Style x:Key="Gallery.SectionTitle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Title}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Margin" Value="0,0,0,6" />
             </Style>
-            <Style
-                x:Key="Gallery.SectionDesc"
-                TargetType="TextBlock"
-                BasedOn="{StaticResource Gallery.Muted}">
-                <Setter
-                    Property="Margin"
-                    Value="0,0,0,16" />
-                <Setter
-                    Property="LineHeight"
-                    Value="20" />
+
+            <Style x:Key="Gallery.SubgroupLabel" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+                <Setter Property="Margin" Value="0,0,0,10" />
+                <Setter Property="TextWrapping" Value="Wrap" />
             </Style>
-            <Style
-                x:Key="Gallery.Label"
-                TargetType="TextBlock"
-                BasedOn="{StaticResource Gallery.Muted}">
-                <Setter
-                    Property="Margin"
-                    Value="0,0,0,8" />
+
+            <Style x:Key="Gallery.SectionDesc" TargetType="TextBlock" BasedOn="{StaticResource Gallery.Muted}">
+                <Setter Property="Margin" Value="0,0,0,14" />
+                <Setter Property="LineHeight" Value="20" />
             </Style>
-            <Style
-                x:Key="Gallery.SectionCard"
-                TargetType="Border">
-                <Setter
-                    Property="Margin"
-                    Value="0,0,0,20" />
-                <Setter
-                    Property="Padding"
-                    Value="24" />
-                <Setter
-                    Property="Background"
-                    Value="{StaticResource SUI.Brush.Surface}" />
-                <Setter
-                    Property="BorderBrush"
-                    Value="{StaticResource SUI.Brush.Border}" />
-                <Setter
-                    Property="BorderThickness"
-                    Value="1" />
-                <Setter
-                    Property="CornerRadius"
-                    Value="{StaticResource SUI.Radius.Panel}" />
+
+            <Style x:Key="Gallery.Label" TargetType="TextBlock" BasedOn="{StaticResource Gallery.Muted}">
+                <Setter Property="Margin" Value="0,0,0,8" />
             </Style>
-            <Style
-                x:Key="Gallery.Note"
-                TargetType="Border"
-                BasedOn="{StaticResource Gallery.SectionCard}">
-                <Setter
-                    Property="Background"
-                    Value="{StaticResource SUI.Brush.Selected}" />
-                <Setter
-                    Property="BorderThickness"
-                    Value="0" />
-                <Setter
-                    Property="Padding"
-                    Value="18" />
+
+            <Style x:Key="Gallery.SectionCard" TargetType="Border">
+                <Setter Property="Margin" Value="0,0,0,20" />
+                <Setter Property="Padding" Value="24" />
+                <Setter Property="Background" Value="{StaticResource SUI.Brush.Surface}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="{StaticResource SUI.Radius.Panel}" />
             </Style>
-            <Style
-                x:Key="Gallery.Tile"
-                TargetType="Button"
-                BasedOn="{StaticResource {x:Type Button}}">
-                <Setter
-                    Property="HorizontalContentAlignment"
-                    Value="Stretch" />
-                <Setter
-                    Property="VerticalContentAlignment"
-                    Value="Top" />
-                <Setter
-                    Property="Padding"
-                    Value="20" />
-                <Setter
-                    Property="Margin"
-                    Value="0,0,12,12" />
+
+            <Style x:Key="Gallery.Note" TargetType="Border" BasedOn="{StaticResource Gallery.SectionCard}">
+                <Setter Property="Background" Value="{StaticResource SUI.Brush.Selected}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.InfoSubtleBorder}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="18" />
             </Style>
-            <Style
-                TargetType="gallery:Example">
+
+            <Style x:Key="Gallery.JumpStrip" TargetType="WrapPanel">
+                <Setter Property="Margin" Value="0,0,0,20" />
+            </Style>
+
+            <Style x:Key="Gallery.JumpChip" TargetType="Button" BasedOn="{StaticResource SUI.Button.Compact}">
+                <Setter Property="Margin" Value="0,0,8,8" />
+                <Setter Property="Padding" Value="10,0" />
+                <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Caption}" />
+                <Setter Property="Background" Value="{StaticResource SUI.Brush.Surface}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextSecondary}" />
+            </Style>
+
+            <Style x:Key="Gallery.Tile" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="Background" Value="{StaticResource SUI.Brush.Surface}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Top" />
+                <Setter Property="Padding" Value="18,16" />
+                <Setter Property="Margin" Value="0,0,12,12" />
+            </Style>
+
+            <Style TargetType="gallery:Example">
                 <Setter Property="Focusable" Value="True" />
                 <Setter Property="IsTabStop" Value="False" />
-                <Setter
-                    Property="AutomationProperties.Name"
-                    Value="{Binding Title, RelativeSource={RelativeSource Self}}" />
-                <Setter
-                    Property="Margin"
-                    Value="0,0,0,24" />
-                <Setter
-                    Property="HorizontalContentAlignment"
-                    Value="Stretch" />
-                <Setter
-                    Property="Template">
+                <Setter Property="AutomationProperties.Name" Value="{Binding Title, RelativeSource={RelativeSource Self}}" />
+                <Setter Property="Margin" Value="0,0,0,26" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Template">
                     <Setter.Value>
-                        <ControlTemplate
-                            TargetType="gallery:Example">
+                        <ControlTemplate TargetType="gallery:Example">
                             <StackPanel>
-                                <DockPanel LastChildFill="True">
+                                <DockPanel LastChildFill="True" Margin="0,0,0,4">
                                     <Button x:Name="ManualLink"
                                             DockPanel.Dock="Right"
                                             Margin="12,0,0,0"
-                                            VerticalAlignment="Top"
+                                            VerticalAlignment="Center"
                                             Content="查看用法 ↗"
                                             AutomationProperties.Name="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, StringFormat='查看{0}的使用手册'}"
                                             Tag="{TemplateBinding ManualSection}"
                                             Style="{StaticResource SUI.Button.Ghost.Compact}" />
-                                    <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource Gallery.SectionTitle}" />
+                                    <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="{TemplateBinding Title}"
+                                                   Style="{StaticResource Gallery.SectionTitle}"
+                                                   VerticalAlignment="Center"
+                                                   Margin="0,0,10,0" />
+                                        <Border x:Name="TagPill"
+                                                Background="{StaticResource SUI.Brush.SurfaceAlt}"
+                                                BorderBrush="{StaticResource SUI.Brush.BorderSubtle}"
+                                                BorderThickness="1"
+                                                CornerRadius="4"
+                                                Padding="7,2"
+                                                VerticalAlignment="Center">
+                                            <TextBlock Text="{TemplateBinding ControlTag}"
+                                                       FontFamily="{StaticResource SUI.Font.Mono}"
+                                                       FontSize="11"
+                                                       Foreground="{StaticResource SUI.Brush.TextSecondary}" />
+                                        </Border>
+                                    </WrapPanel>
                                 </DockPanel>
-                                <TextBlock
-                                    Text="{TemplateBinding Description}"
-                                    Style="{StaticResource Gallery.SectionDesc}" />
-                                <Border
-                                    Background="{StaticResource SUI.Brush.Surface}"
-                                    BorderBrush="{StaticResource SUI.Brush.Border}"
-                                    BorderThickness="1"
-                                    CornerRadius="{StaticResource SUI.Radius.Panel}">
-                                    <ContentPresenter
-                                        Margin="24"
-                                        HorizontalAlignment="Stretch" />
+                                <TextBlock Text="{TemplateBinding Description}"
+                                           Style="{StaticResource Gallery.SectionDesc}" />
+                                <Border Background="{StaticResource SUI.Brush.Surface}"
+                                        BorderBrush="{StaticResource SUI.Brush.Border}"
+                                        BorderThickness="1"
+                                        CornerRadius="{StaticResource SUI.Radius.Panel}"
+                                        SnapsToDevicePixels="True">
+                                    <ContentPresenter Margin="24" HorizontalAlignment="Stretch" />
                                 </Border>
-                                <TextBlock
-                                    Text="{TemplateBinding Hint}"
-                                    Style="{StaticResource Gallery.Muted}"
-                                    Margin="2,8,0,0" />
+                                <TextBlock x:Name="HintText"
+                                           Text="{TemplateBinding Hint}"
+                                           Style="{StaticResource Gallery.Muted}"
+                                           Margin="2,8,0,0" />
                             </StackPanel>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="ManualSection" Value="{x:Null}">
                                     <Setter TargetName="ManualLink" Property="Visibility" Value="Collapsed" />
+                                </Trigger>
+                                <Trigger Property="ControlTag" Value="{x:Null}">
+                                    <Setter TargetName="TagPill" Property="Visibility" Value="Collapsed" />
+                                </Trigger>
+                                <Trigger Property="ControlTag" Value="">
+                                    <Setter TargetName="TagPill" Property="Visibility" Value="Collapsed" />
+                                </Trigger>
+                                <Trigger Property="Hint" Value="{x:Null}">
+                                    <Setter TargetName="HintText" Property="Visibility" Value="Collapsed" />
+                                </Trigger>
+                                <Trigger Property="Hint" Value="">
+                                    <Setter TargetName="HintText" Property="Visibility" Value="Collapsed" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>

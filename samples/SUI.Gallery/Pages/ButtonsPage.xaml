@@ -5,46 +5,58 @@
     xmlns:g="clr-namespace:SUI.Gallery.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     x:Class="SUI.Gallery.Pages.ButtonsPage">
-    <ScrollViewer
-        VerticalScrollBarVisibility="Auto"
-        HorizontalScrollBarVisibility="Disabled">
-        <StackPanel
-            Style="{StaticResource Gallery.Page}">
-            <TextBlock
-                Text="COMPONENTS / ACTION"
-                Style="{StaticResource Gallery.Eyebrow}" />
-            <TextBlock
-                Text="按钮与命令"
-                Style="{StaticResource Gallery.PageTitle}" />
-            <TextBlock
-                Text="让操作的主次一目了然。选择合适的视觉权重，用清晰反馈完成一次交互。"
-                Style="{StaticResource Gallery.PageSubtitle}" />
-            <g:Example
-                ManualSection="button-与-togglebutton" SearchKeywords="Button Primary Success Ghost Danger Subtle Compact Icon 按钮 权重"
-                Title="四种权重，一个操作语言"
-                Description="点击任意可用按钮查看反馈；悬停、按住或使用 Tab 键，检查真实控件状态。"
-                Hint="一个操作区域建议只保留一个 Primary。Danger 用于需要特别注意的操作。">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Style="{StaticResource Gallery.Page}">
+            <TextBlock Text="COMPONENTS / COMMAND &amp; ACTION" Style="{StaticResource Gallery.Eyebrow}" />
+            <TextBlock Text="按钮与菜单" Style="{StaticResource Gallery.PageTitle}" />
+            <TextBlock Text="命令触发、权重区分、状态切换以及弹出菜单与提示气泡。聚焦操作按钮与桌面浮层反馈。"
+                       Style="{StaticResource Gallery.PageSubtitle}" />
+
+            <WrapPanel Style="{StaticResource Gallery.JumpStrip}">
+                <Button Content="权重矩阵 Button" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=VariantsExample}" />
+                <Button Content="交互试验台" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=PlaygroundExample}" />
+                <Button Content="切换按钮 ToggleButton" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=ToggleExample}" />
+                <Button Content="下拉面板 SUIDropDownButton" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=DropDownExample}" />
+                <Button Content="菜单与提示 Menu / ToolTip" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=MenuExample}" />
+            </WrapPanel>
+
+            <g:Example x:Name="VariantsExample"
+                       ManualSection="button-与-togglebutton"
+                       SearchKeywords="Button Primary Success Ghost Danger Subtle Compact Icon 按钮 权重"
+                       ControlTag="Button · Default / Primary / Subtle / Compact / Icon"
+                       Title="按钮权重、语义与紧凑尺度"
+                       Description="在同一视图对比 5 种主次权重、4 种浅色语义、28px 紧凑工具栏尺寸与纯图标方钮（均附禁用态对照）。"
+                       Hint="悬停观察透明叠层，按住感受 0.985 微缩放与底部唇线（BottomLip），使用 Tab 键检查双圈外扩焦点环。">
                 <demo:ButtonVariants />
             </g:Example>
-            <g:Example
-                ManualSection="button-与-togglebutton" SearchKeywords="Button 按钮 试玩 禁用"
-                Title="交互试验台"
-                Description="换一段文字、切换变体或禁用按钮，观察同一个控件如何响应。"
-                Hint="修改按钮文字、切换视觉变体或禁用按钮，直接观察外观与交互变化。">
+
+            <g:Example x:Name="PlaygroundExample"
+                       ManualSection="button-与-togglebutton"
+                       SearchKeywords="Button 按钮 试玩 禁用 Compact"
+                       ControlTag="Button · Standard 32px / Compact 28px"
+                       Title="交互试验台"
+                       Description="自由修改按钮文字，切换全系列视觉样式、28px 紧凑模式与禁用状态，实时预览同一按钮的反应。"
+                       Hint="在左侧试验台点击按钮可统计触发次数，切至 Subtle 与实色样式观察顶部高光与描边差异。">
                 <demo:ButtonPlayground />
             </g:Example>
-            <g:Example
-                ManualSection="button-与-togglebutton" SearchKeywords="切换按钮 工具栏"
-                Title="有状态的操作"
-                Description="ToggleButton 保留选择状态，适合视图选项和工具栏；支持 28px 紧凑矩形（SUI.ToggleButton.Compact）与胶囊药丸（SUI.ToggleButton.Pill.Compact）。"
-                Hint="Tab 移动焦点；Space 切换状态。选中与禁用可以独立组合。">
+
+            <g:Example x:Name="ToggleExample"
+                       ManualSection="button-与-togglebutton"
+                       SearchKeywords="ToggleButton 切换按钮 工具栏 Compact"
+                       ControlTag="ToggleButton · SUI.ToggleButton.Compact"
+                       Title="有状态切换按钮（ToggleButton）"
+                       Description="保留按下激活状态的命令开关，适合工具栏「置顶 / 换行 / 分组树」等视图开关（提供 32px 标准与 28px 紧凑尺寸）。"
+                       Hint="筛选语义的胶囊药丸请前往「选择与开关」页查看；此处专注于工具栏矩形切换按钮。">
                 <demo:ToggleStates />
             </g:Example>
-            <g:Example
-                ManualSection="suidropdownbutton-下拉面板按钮" SearchKeywords="IsDropDownOpen 下拉面板"
-                Title="下拉弹出面板按钮（SUIDropDownButton）"
-                Description="点击按钮展开带圆角与轻阴影的 Popup 浮层，支持 DropDownPlacement 左右对齐、SUI.DropDownButton.Compact 紧凑变体、点击外部自动关闭与 Esc 收起。"
-                Hint="Tab 聚焦触发按钮，按 Space 打开并进入表单，Esc 收起并返回按钮。也可点击外部关闭。">
+
+            <g:Example x:Name="DropDownExample"
+                       ManualSection="suidropdownbutton-下拉面板按钮"
+                       SearchKeywords="SUIDropDownButton IsDropDownOpen 下拉面板 SUI.DropDownButton.Compact"
+                       ControlTag="SUIDropDownButton · DropDownPlacement"
+                       Title="下拉弹出面板按钮（SUIDropDownButton）"
+                       Description="按钮与富内容 Popup 浮层联动，支持 Bottom / BottomRight 对齐、28px 紧凑样式、独立兄弟阴影与 ClearType 清晰文字。"
+                       Hint="Tab 聚焦后按 Space 展开并进入内部表单，Esc 自动收起并归还焦点，点击外部亦可关闭。">
                 <WrapPanel>
                     <sui:SUIDropDownButton Content="连接参数配置" DropDownWidth="260" Margin="0,0,12,8">
                         <sui:SUIDropDownButton.DropDownContent>
@@ -78,6 +90,16 @@
                     </sui:SUIDropDownButton>
                     <sui:SUIDropDownButton Content="禁用弹层" IsEnabled="False" Margin="0,0,0,8" />
                 </WrapPanel>
+            </g:Example>
+
+            <g:Example x:Name="MenuExample"
+                       ManualSection="menucontextmenumenuitemseparator"
+                       SearchKeywords="Menu ContextMenu MenuItem ToolTip 菜单 右键菜单"
+                       ControlTag="Menu · ContextMenu · ToolTip"
+                       Title="顶部菜单、右键上下文与提示气泡"
+                       Description="涵盖多级子菜单、可选勾选、快捷键标注、禁用项，以及纯文本与多段富布局 ToolTip；均已应用 ClearType 清晰投影。"
+                       Hint="点击顶部菜单、右键按钮或鼠标悬停体验；本页焦点状态下也响应 Ctrl+N 与 Ctrl+S。">
+                <demo:MenusAndTooltips />
             </g:Example>
         </StackPanel>
     </ScrollViewer>

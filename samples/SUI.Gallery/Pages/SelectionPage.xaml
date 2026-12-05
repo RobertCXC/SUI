@@ -1,0 +1,86 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:demo="clr-namespace:SuiExamples"
+    xmlns:g="clr-namespace:SUI.Gallery.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="SUI.Gallery.Pages.SelectionPage">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Style="{StaticResource Gallery.Page}">
+            <TextBlock Text="COMPONENTS / SELECTION" Style="{StaticResource Gallery.Eyebrow}" />
+            <TextBlock Text="选择与开关" Style="{StaticResource Gallery.PageTitle}" />
+            <TextBlock Text="下拉选择、复选与三态、互斥单选、拨动开关与筛选药丸（Filter Pill）。聚焦离散状态与筛选组合。"
+                       Style="{StaticResource Gallery.PageSubtitle}" />
+
+            <WrapPanel Style="{StaticResource Gallery.JumpStrip}">
+                <Button Content="下拉选择 ComboBox" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=ComboBoxExample}" />
+                <Button Content="复选、单选与开关" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=CheckSwitchExample}" />
+                <Button Content="筛选药丸 Filter Pill" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=FilterPillExample}" />
+            </WrapPanel>
+
+            <g:Example x:Name="ComboBoxExample"
+                       ManualSection="combobox"
+                       SearchKeywords="ComboBox 下拉框 编辑 滚轮 SUI.ComboBox.Compact"
+                       ControlTag="ComboBox · SUI.ComboBox.Compact"
+                       Title="下拉选择与 ClearType 弹出面板"
+                       Description="涵盖标准 32px 与紧凑 28px 下拉框。长列表自动滚动，可编辑框内置 ArrowSpacer 避免文字碰撞右侧展开箭头。"
+                       Hint="打开下拉面板可看到圆角兄弟阴影、无外框柔和悬停、左侧 3px 蓝色选中条与流畅 180° 箭头旋转。">
+                <demo:ComboChoices />
+            </g:Example>
+
+            <g:Example x:Name="CheckSwitchExample"
+                       ManualSection="checkbox-与-radiobutton"
+                       SearchKeywords="CheckBox RadioButton SUI.Switch 复选框 三态 单选框 开关"
+                       ControlTag="CheckBox · RadioButton · SUI.Switch"
+                       Title="复选框、单选框与拨动开关"
+                       Description="三列对比多选（含三态 Indeterminate 与策略锁定）、互斥单选以及即时生效的拨动开关，操作结果实时汇总在下方状态栏。"
+                       Hint="开关（SUI.Switch）自带轨道平滑动效，按压时滑块圆形略微拉长。">
+                <demo:PreferenceSettings />
+            </g:Example>
+
+            <g:Example x:Name="FilterPillExample"
+                       ManualSection="checkbox-与-radiobutton"
+                       SearchKeywords="SUI.RadioButton.Pill SUI.ToggleButton.Pill Pill.Compact 筛选药丸"
+                       ControlTag="SUI.RadioButton.Pill · SUI.ToggleButton.Pill"
+                       Title="筛选药丸（Filter Pill）"
+                       Description="使用 SUI.RadioButton.Pill 实现互斥分栏，使用 SUI.ToggleButton.Pill 叠加多条件标签，均提供 28px 标准与 24px 紧凑尺寸。"
+                       Hint="点击任意分栏或条件药丸，下方筛选摘要立即同步更新结果。">
+                <StackPanel>
+                    <TextBlock Text="单选分栏筛选（SUI.RadioButton.Pill · 28px）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                    <WrapPanel x:Name="RadioPillGroup" Margin="0,0,0,14">
+                        <RadioButton Content="全部工具" GroupName="GalleryFilterPill" IsChecked="True" Style="{StaticResource SUI.RadioButton.Pill}" Checked="OnPillChanged" Margin="0,0,8,8" />
+                        <RadioButton Content="纯本地" GroupName="GalleryFilterPill" Style="{StaticResource SUI.RadioButton.Pill}" Checked="OnPillChanged" Margin="0,0,8,8" />
+                        <RadioButton Content="需串口" GroupName="GalleryFilterPill" Style="{StaticResource SUI.RadioButton.Pill}" Checked="OnPillChanged" Margin="0,0,8,8" />
+                        <RadioButton Content="已禁用" GroupName="GalleryFilterPill" IsEnabled="False" Style="{StaticResource SUI.RadioButton.Pill}" Margin="0,0,8,8" />
+                    </WrapPanel>
+
+                    <TextBlock Text="多选条件药丸（SUI.ToggleButton.Pill · 28px）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                    <WrapPanel x:Name="TogglePillGroup" Margin="0,0,0,14">
+                        <ToggleButton Content="仅看在线" IsChecked="True" Style="{StaticResource SUI.ToggleButton.Pill}" Checked="OnPillChanged" Unchecked="OnPillChanged" Margin="0,0,8,8" />
+                        <ToggleButton Content="自动重连" Style="{StaticResource SUI.ToggleButton.Pill}" Checked="OnPillChanged" Unchecked="OnPillChanged" Margin="0,0,8,8" />
+                        <ToggleButton Content="十六进制显示" IsChecked="True" Style="{StaticResource SUI.ToggleButton.Pill}" Checked="OnPillChanged" Unchecked="OnPillChanged" Margin="0,0,8,8" />
+                        <ToggleButton Content="不可用" IsEnabled="False" Style="{StaticResource SUI.ToggleButton.Pill}" Margin="0,0,0,8" />
+                    </WrapPanel>
+
+                    <TextBlock Text="紧凑标题栏药丸（24px · SUI.RadioButton.Pill.Compact / SUI.ToggleButton.Pill.Compact）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                    <WrapPanel x:Name="CompactPillGroup" Margin="0,0,0,16">
+                        <RadioButton Content="全部" GroupName="GalleryCompactPill" IsChecked="True" Style="{StaticResource SUI.RadioButton.Pill.Compact}" Checked="OnPillChanged" Margin="0,0,4,0" />
+                        <RadioButton Content="可读" GroupName="GalleryCompactPill" Style="{StaticResource SUI.RadioButton.Pill.Compact}" Checked="OnPillChanged" Margin="0,0,4,0" />
+                        <RadioButton Content="可写" GroupName="GalleryCompactPill" Style="{StaticResource SUI.RadioButton.Pill.Compact}" Checked="OnPillChanged" Margin="0,0,16,0" />
+                        <ToggleButton Content="置顶" IsChecked="True" Style="{StaticResource SUI.ToggleButton.Pill.Compact}" Checked="OnPillChanged" Unchecked="OnPillChanged" Margin="0,0,4,0" />
+                        <ToggleButton Content="过滤异常" Style="{StaticResource SUI.ToggleButton.Pill.Compact}" Checked="OnPillChanged" Unchecked="OnPillChanged" />
+                    </WrapPanel>
+
+                    <Border Background="{StaticResource SUI.Brush.SurfaceAlt}"
+                            BorderBrush="{StaticResource SUI.Brush.BorderSubtle}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource SUI.Radius.Control}"
+                            Padding="12,9">
+                        <TextBlock x:Name="PillSummary"
+                                   Style="{StaticResource SUI.Text.Caption}"
+                                   AutomationProperties.LiveSetting="Polite" />
+                    </Border>
+                </StackPanel>
+            </g:Example>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

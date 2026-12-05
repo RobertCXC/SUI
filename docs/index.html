@@ -57,7 +57,7 @@
 <ul>
 <li>主要面向 Windows 10 / 11，宿主项目启用 WPF。</li>
 <li>当前源码同时生成 <code>net48</code>、<code>net8.0-windows</code>、<code>net10.0-windows</code> 三个版本：分别供 .NET Framework 4.8 / 4.8.1、.NET 8 / 9、.NET 10 项目使用；现代 .NET 5～7 不在本次支持范围内。</li>
-<li>编译仓库源码需要 .NET SDK 10.0.302，以及 .NET Framework 4.8 目标包（Developer Pack / 引用程序集）。仓库明确使用 C# 12 编译；应用通过 NuGet 引用已编译的库时，无需因此升级其 C# 语言版本。</li>
+<li>编译仓库源码需要 .NET 10 SDK（如本机安装的 <code>10.0.402</code> 或更高版本），以及 .NET Framework 4.8 目标包（Developer Pack / 引用程序集）。仓库明确使用 C# 12 编译；应用通过 NuGet 引用已编译的库时，无需因此升级其 C# 语言版本。</li>
 <li>运行用户只需应用对应的运行时：Framework 应用使用 4.8 / 4.8.1，现代 WPF 应用使用对应的 .NET Desktop Runtime；不要求安装 SDK。自包含发布由宿主应用决定。</li>
 </ul>
 <h3 id="1-通过-nuget-安装-sui">1. 通过 NuGet 安装 SUI<a class="heading-link" href="#1-通过-nuget-安装-sui" aria-label="链接到：1. 通过 NuGet 安装 SUI">#</a></h3>
@@ -108,7 +108,7 @@
 <ul>
 <li><strong>快速定位</strong>：按 <code>Ctrl+K</code> 搜索控件名、资源键或关键词，例如 <code>SUIDialog</code>、<code>紧凑 表格</code>。可用鼠标点结果，或用方向键选中后按 <code>Enter</code>，直接定位到示例。按 <code>Esc</code> 清空。</li>
 <li><strong>从预览查用法</strong>：示例标题右侧的「查看用法」打开在线手册对应章节，可查阅接入方式、资源键和完整代码。</li>
-<li><strong>操作示例</strong>：按钮试验台切换变体和禁用态，紧凑表格可试用行内操作，反馈页可体验模态确认、输入与校验。切换分类后，返回仍能看到本次会话中的示例状态；离开反馈页后，正在运行的模拟任务会暂停。</li>
+<li><strong>操作示例</strong>：按钮试验台可切换变体、28px 紧凑与禁用态，筛选药丸与开关实时汇总状态，紧凑表格支持行内编辑与操作，「反馈、弹窗与进度」页可体验模态确认、输入、校验与流程步骤条。切换分类后返回仍保留本次会话状态；离开含计时器的示例页后，模拟任务会自动暂停。</li>
 </ul>
 </section>
 <section class="doc-section" aria-labelledby="按任务找控件"><div class="section-number">02 / SUI 手册</div><h2 id="按任务找控件">按任务找控件<a class="heading-link" href="#按任务找控件" aria-label="链接到：按任务找控件">#</a></h2>
@@ -178,8 +178,8 @@
 <td><code>SUI.FileUpload.Compact</code> 的 28px 紧凑样式、<code>SUI.Badge.Compact</code>、对话框缩放、Subtle 按钮、紧凑筛选药丸、紧凑 InfoBar、表格行内按钮。</td>
 </tr>
 <tr>
-<td>仓库源码</td>
-<td><code>SUIDropDownButton</code>、<code>SUIDialog.Prompt</code>、<code>SUI.ToggleButton.Compact</code>、<code>SUI.ListBox.Card</code> 和 <code>SUI.ListBoxItem.Card</code>。使用这些能力时可引用仓库源码，或核对后续发布说明。</td>
+<td><code>仓库源码</code></td>
+<td><code>SUIDropDownButton</code>、<code>SUIDialog.Prompt</code>、<code>SUI.ToggleButton.Compact</code>、<code>SUI.ListBox.Card</code> / <code>SUI.ListBoxItem.Card</code>、<code>TextBoxAssist.ShowPasswordReveal</code>（密码小眼睛）。使用这些能力时可引用仓库源码，或核对后续发布说明。</td>
 </tr>
 </tbody>
 </table></div>
@@ -682,7 +682,7 @@ var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 <tr>
 <td><code>SUI.DropDownButton.Compact</code></td>
 <td><code>Style</code></td>
-<td>28px 高、<code>8,0</code> 内边距紧凑变体，适合顶部工具栏。</td>
+<td>28px 高、<code>10,0</code> 内边距紧凑变体，适合顶部工具栏。</td>
 </tr>
 </tbody>
 </table></div>
@@ -694,7 +694,7 @@ var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 <li><strong>允许输入中间态</strong>：编辑过程中不强行覆盖文本，可自由删除、输入负号或小数点；仅在<strong>失去焦点</strong>或按 <strong><code>Enter</code></strong> 时解析并按 <code>[Minimum, Maximum]</code> 钳制、按 <code>DecimalPlaces</code> 四舍五入规范化。</li>
 <li><strong>撤销与步进</strong>：按 <code>Esc</code> 放弃当前未提交编辑并恢复 <code>Value</code>；按 <code>↑</code> / <code>↓</code>、鼠标悬停且聚焦时滚动滚轮、或点击/长按右侧 <code>RepeatButton</code> 步进按钮，按 <code>Step</code> 增量立即更新 <code>Value</code>。达到上下限时对应步进按钮自动禁用。</li>
 <li><strong>空值策略</strong>：<code>AllowEmpty=&quot;False&quot;</code>（默认）时若清空后提交，会自动恢复为钳制后的有效数值（如 <code>Minimum</code> 或 <code>0</code>），适合绑定 MVVM 中的非空 <code>int</code> / <code>double</code> 属性；设为 <code>True</code> 时清空后提交 <code>null</code>，并显示 <code>PlaceholderText</code>。</li>
-<li><strong>紧凑与校验态</strong>：支持 <code>Style=&quot;{StaticResource SUI.NumberBox.Compact}&quot;</code>（28px 高度、<code>6,0</code> 内边距）；绑定产生 <code>Validation.HasError</code>（如 <code>INotifyDataErrorInfo</code>）时边框与聚焦底边切换为红色 <code>SUI.Brush.Danger</code>，并通过 <code>ToolTip</code> 显示首条错误信息。</li>
+<li><strong>紧凑与校验态</strong>：支持 <code>Style=&quot;{StaticResource SUI.NumberBox.Compact}&quot;</code>（28px 高度、<code>8,0</code> 内边距）；绑定产生 <code>Validation.HasError</code>（如 <code>INotifyDataErrorInfo</code>）时边框与聚焦底边切换为红色 <code>SUI.Brush.Danger</code>，并通过 <code>ToolTip</code> 显示首条错误信息。</li>
 </ul>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;!-- 整型配置参数 --&gt;
 &lt;sui:SUINumberBox
@@ -848,7 +848,7 @@ var formResult = SUIDialog.Show(formInput, new SUIDialogOptions
 <tr>
 <td><code>IconColor</code></td>
 <td><code>Brush</code></td>
-<td><code>#4C79FF</code></td>
+<td><code>#0F6CBD</code></td>
 <td>左侧图标色块的背景画刷。</td>
 </tr>
 <tr>
@@ -1481,7 +1481,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 <p>注：<code>Themes/Metrics.xaml</code> 的独立拆分及下拉紧凑令牌（<code>SUI.Space.ComboBoxItemPadding</code>、<code>SUI.Control.ComboBoxItemMinHeight</code>）提交于 <code>v0.0.9</code> 之后（提交 <code>cad9212</code>）；在 NuGet <code>0.0.9</code> 包中，尺寸与字号令牌仍合并在 <code>Themes/Colors.xaml</code> 中，且尚未包含上述下拉紧凑令牌。</p>
 </blockquote>
 <p><code>Themes/Colors.xaml</code> 仅保存颜色和画刷，<code>Themes/Metrics.xaml</code> 保存字体、字号、高度、边框厚度、圆角与间距。资源键名保持不变；自行加载单个样式字典时，库内已同时合并两个基础字典。宿主手动组合基础资源时，先加载 Colors、再加载 Metrics、最后加载控件样式。直接只加载 Colors 不再提供尺寸资源。</p>
-<p>下拉列表项内边距资源 <code>SUI.Space.ComboBoxItemPadding</code> 默认是 <code>6,0</code>（左、右各 6，上、下为 0），与输入框内边距分开管理。下拉项最小高度资源 <code>SUI.Control.ComboBoxItemMinHeight</code> 默认为 28，独立于输入框的默认高度 32；文字垂直居中，内容较高时仍可撑开。</p>
+<p>下拉列表项内边距资源 <code>SUI.Space.ComboBoxItemPadding</code> 默认是 <code>8,0</code>（左、右各 8，上、下为 0），与输入框内边距分开管理。下拉项最小高度资源 <code>SUI.Control.ComboBoxItemMinHeight</code> 默认为 30，独立于输入框的默认高度 32；文字垂直居中，内容较高时仍可撑开。</p>
 <p>颜色与画刷定义在 <a href="https://github.com/RobertCXC/SUI/blob/main/Themes/Colors.xaml"><code>Themes/Colors.xaml</code></a>，字体、字号、圆角、间距及尺寸定义在 <a href="https://github.com/RobertCXC/SUI/blob/main/Themes/Metrics.xaml"><code>Themes/Metrics.xaml</code></a>，样式文件和你自己的界面都应该引用这些资源，不要写死颜色。引用方式统一为 <code>{StaticResource 键名}</code>。</p>
 <div class="table-scroll" role="region" aria-label="参考表格，可横向滚动" tabindex="0"><table>
 <thead>
@@ -1499,27 +1499,27 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </tr>
 <tr>
 <td>底色</td>
-<td><code>SUI.Brush.Background</code> / <code>Surface</code> / <code>SurfaceAlt</code></td>
-<td>窗口底、控件与卡片底、次级底（表头、交替行）。</td>
+<td><code>SUI.Brush.Background</code> / <code>Surface</code> / <code>SurfaceAlt</code> / <code>ControlFill</code> / <code>ControlFillSecondary</code></td>
+<td>窗口底、卡片表面、次级表面（表头、交替行、侧栏）与控件填充层。</td>
 </tr>
 <tr>
 <td>文字</td>
-<td><code>SUI.Brush.Text</code> / <code>TextSecondary</code> / <code>TextDisabled</code></td>
-<td>正文、次要文字、禁用文字。</td>
+<td><code>SUI.Brush.Text</code> / <code>TextSecondary</code> / <code>TextPlaceholder</code> / <code>TextDisabled</code></td>
+<td>正文、次要文字、占位提示、禁用文字。</td>
 </tr>
 <tr>
-<td>边框</td>
-<td><code>SUI.Brush.Border</code> / <code>BorderHover</code> / <code>Focus</code></td>
-<td>常态边框、悬停边框、键盘焦点外框。</td>
+<td>边框与阴影</td>
+<td><code>SUI.Brush.Border</code> / <code>BorderSubtle</code> / <code>BorderHover</code> / <code>ControlBorderBottom</code> / <code>Focus</code> / <code>FocusOuter</code> / <code>Shadow</code></td>
+<td>常态描边、极浅内分隔线、悬停描边、控件底边立体描边、双环焦点与弹出层阴影色。</td>
 </tr>
 <tr>
 <td>状态</td>
-<td><code>SUI.Brush.Hover</code> / <code>Pressed</code> / <code>Selected</code> / <code>Disabled</code></td>
-<td>悬停、按下、选中、禁用底色。</td>
+<td><code>SUI.Brush.Hover</code> / <code>Pressed</code> / <code>Selected</code> / <code>Disabled</code> / <code>OverlayHover</code> / <code>OverlayPressed</code> / <code>OverlayDarkHover</code> / <code>OverlayDarkPressed</code> / <code>ShineOverlay</code> / <code>ScrollBarThumb</code></td>
+<td>悬停、按下、选中、禁用底色及用于过渡动画与微高光的半透明叠加层。</td>
 </tr>
 <tr>
 <td>徽标/语义浅色背景</td>
-<td><code>SUI.Brush.SuccessSubtle</code> / <code>WarningSubtle</code> / <code>DangerSubtle</code> / <code>InfoSubtle</code> / <code>NeutralSubtle</code>（及对应 <code>*SubtleHover</code> / <code>*SubtlePressed</code>）</td>
+<td><code>SUI.Brush.SuccessSubtle</code> / <code>WarningSubtle</code> / <code>DangerSubtle</code> / <code>InfoSubtle</code> / <code>NeutralSubtle</code>（及 <code>*SubtleBorder</code> / <code>*SubtleHover</code> / <code>*SubtlePressed</code>）</td>
 <td>分别与成功、警告、危险、信息、中性语义文字配对，适用于 <code>SUIBadge</code>、<code>SUIInfoBar</code>、<code>SUI.Button.*Subtle</code> 与表格状态高亮单元格。</td>
 </tr>
 <tr>
@@ -1529,13 +1529,13 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </tr>
 <tr>
 <td>字体</td>
-<td><code>SUI.Font.Family</code> / <code>Mono</code> / <code>Icon</code>，<code>SUI.Font.Size.Body</code>(13) / <code>Caption</code>(12) / <code>Micro</code>(10) / <code>Title</code>(16)</td>
-<td>正文字体、等宽字体、图标字体与字号。</td>
+<td><code>SUI.Font.Family</code> / <code>Mono</code> / <code>Icon</code>，<code>SUI.Font.Size.Body</code>(13) / <code>Caption</code>(12) / <code>Micro</code>(10) / <code>Subtitle</code>(14) / <code>Title</code>(16) / <code>PageTitle</code>(22) / <code>Display</code>(28)</td>
+<td>正文字体、等宽字体、图标字体与多级字号。</td>
 </tr>
 <tr>
 <td>圆角</td>
-<td><code>SUI.Radius.Control</code>(4) / <code>Panel</code>(8) / <code>Pill</code>(14) / <code>Pill.Compact</code>(12)</td>
-<td>控件圆角、面板圆角与筛选药丸圆角。</td>
+<td><code>SUI.Radius.Control</code>(6) / <code>CheckBox</code>(4) / <code>CardItem</code>(8) / <code>Panel</code>(10) / <code>Pill</code>(14) / <code>Pill.Compact</code>(12)</td>
+<td>控件圆角、复选框圆角、卡片项圆角、面板圆角与筛选药丸圆角。</td>
 </tr>
 <tr>
 <td>尺寸与间距</td>
@@ -1557,7 +1557,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 <section class="doc-section" aria-labelledby="原生控件样式"><div class="section-number">16 / SUI 手册</div><h2 id="原生控件样式">原生控件样式<a class="heading-link" href="#原生控件样式" aria-label="链接到：原生控件样式">#</a></h2>
 <p>以下原生控件样式由 <code>SUIStyles.xaml</code> 统一加载。其中 <code>Switch</code> 和 <code>GridSplitter</code> 需要显式指定样式，其余按下文说明使用隐式样式。交互控件按适用场景提供悬停、按下、键盘焦点和禁用反馈，具体状态以对应控件实现为准。</p>
 <h3 id="button-与-togglebutton">Button 与 ToggleButton<a class="heading-link" href="#button-与-togglebutton" aria-label="链接到：Button 与 ToggleButton">#</a></h3>
-<p>默认按钮：<code>Surface</code> 底、1px 边框、圆角 4、最小高度 32，内边距 <code>12,0</code>。<code>ToggleButton</code> 选中时显示 <code>Selected</code> 底和强调色边框。</p>
+<p>默认按钮：<code>ControlFill</code> 底、1px 边框与底边立体描边、圆角 6、最小高度 32，内边距 <code>14,0</code>；悬停/按下带平滑透明叠加过渡，键盘焦点为白色内隙加强调色外环的双环焦点指示。<code>ToggleButton</code> 选中时显示 <code>Selected</code> 底和强调色边框。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;Button Content=&quot;普通按钮&quot; /&gt;
 &lt;Button Content=&quot;保存&quot; Style=&quot;{StaticResource SUI.Button.Primary}&quot; /&gt;
 &lt;Button Content=&quot;执行升级&quot; Style=&quot;{StaticResource SUI.Button.Success}&quot; /&gt;
@@ -1612,7 +1612,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </tr>
 <tr>
 <td><code>SUI.Button.Compact</code> / <code>Primary.Compact</code> / <code>Success.Compact</code> / <code>Ghost.Compact</code> / <code>Danger.Compact</code> / <code>*Subtle.Compact</code></td>
-<td>28px 高、<code>8,0</code> 内边距</td>
+<td>28px 高、<code>10,0</code> 内边距</td>
 <td>与 <code>SUI.TextBox.Compact</code> 对齐的高密度表单行尾或工具栏按钮。</td>
 </tr>
 <tr>
@@ -1622,7 +1622,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </tr>
 <tr>
 <td><code>SUI.ToggleButton.Compact</code></td>
-<td>28px 高、<code>8,0</code> 内边距、4px 圆角矩形，选中时 <code>Selected</code> 底 + <code>Accent</code> 边框与文字</td>
+<td>28px 高、<code>10,0</code> 内边距、6px 圆角矩形，选中时 <code>Selected</code> 底 + <code>Accent</code> 边框与文字</td>
 <td>工具栏中与 <code>SUI.Button.*.Compact</code> 并排的开关按钮。</td>
 </tr>
 <tr>
@@ -1633,20 +1633,21 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </tbody>
 </table></div>
 <h3 id="textbox-与-passwordbox">TextBox 与 PasswordBox<a class="heading-link" href="#textbox-与-passwordbox" aria-label="链接到：TextBox 与 PasswordBox">#</a></h3>
-<p><code>Surface</code> 底、1px 边框、圆角 4，文字垂直居中。悬停时边框变深；获得焦点时底边加粗为 2px 强调色；<code>IsReadOnly</code> 时底色为 <code>SurfaceAlt</code>；选区使用强调色。<code>AcceptsReturn=&quot;True&quot;</code> 的多行输入框会自动使用更大的上下内边距。</p>
+<p><code>ControlFill</code> 底、1px 边框与底边立体描边、圆角 6，文字垂直居中。悬停时边框变深；获得焦点时底边平滑展开为 2px 强调色；<code>IsReadOnly</code> 时底色为 <code>SurfaceAlt</code>；选区使用强调色。<code>AcceptsReturn=&quot;True&quot;</code> 的多行输入框会自动使用更大的上下内边距。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;TextBox
     sui:TextBoxAssist.PlaceholderText=&quot;输入设备名称或关键词...&quot;
     Text=&quot;{Binding Name, UpdateSourceTrigger=PropertyChanged}&quot; /&gt;
 &lt;PasswordBox sui:TextBoxAssist.PlaceholderText=&quot;输入访问密钥&quot; /&gt;
 &lt;TextBox AcceptsReturn=&quot;True&quot; Height=&quot;96&quot; TextWrapping=&quot;Wrap&quot; /&gt;
 
-&lt;!-- 紧凑参数网格（高度 28、左右内边距 6，避免直接设 Height=&quot;28&quot; 时与默认 MinHeight=32 冲突） --&gt;
+&lt;!-- 紧凑参数网格（高度 28、左右内边距 8，避免直接设 Height=&quot;28&quot; 时与默认 MinHeight=32 冲突） --&gt;
 &lt;TextBox Style=&quot;{StaticResource SUI.TextBox.Compact}&quot; sui:TextBoxAssist.PlaceholderText=&quot;寄存器地址&quot; /&gt;
 &lt;PasswordBox Style=&quot;{StaticResource SUI.PasswordBox.Compact}&quot; /&gt;
 </code></pre></div>
 <ul>
 <li><strong>占位提示</strong>：通过附加属性 <code>sui:TextBoxAssist.PlaceholderText</code>（<code>xmlns:sui=&quot;clr-namespace:SUI;assembly=SUI&quot;</code>）为 <code>TextBox</code>、<code>PasswordBox</code> 及 <code>DatePicker</code> 设置为空时的占位提示，无需外层叠放 <code>Grid</code>。</li>
-<li><strong>紧凑变体</strong>：<code>SUI.TextBox.Compact</code> 与 <code>SUI.PasswordBox.Compact</code> 将 <code>MinHeight</code> 设为 <code>SUI.Control.Height.Compact</code>（28）、<code>Padding</code> 设为 <code>SUI.Space.TextBox.Padding.Compact</code>（<code>6,0</code>），适合高密度参数表格。</li>
+<li><strong>密码明文切换（“小眼睛”）</strong>：<code>PasswordBox</code> 默认内置右侧明文查看/编辑切换按钮，可通过 <code>sui:TextBoxAssist.ShowPasswordReveal=&quot;False&quot;</code> 关闭；也可读取或双向绑定 <code>sui:TextBoxAssist.IsPasswordRevealed</code> 控制显示态，切换过程实时同步 <code>Password</code> 属性并在切回密文时清空内部临时文本框。</li>
+<li><strong>紧凑变体</strong>：<code>SUI.TextBox.Compact</code> 与 <code>SUI.PasswordBox.Compact</code> 将 <code>MinHeight</code> 设为 <code>SUI.Control.Height.Compact</code>（28）、<code>Padding</code> 设为 <code>SUI.Space.TextBox.Padding.Compact</code>（<code>8,0</code>），适合高密度参数表格。</li>
 <li><strong>数据校验</strong>：绑定校验失败（<code>Validation.HasError</code>）时，边框变红，并去掉系统默认的红色外框；把鼠标放在输入框上会通过 ToolTip 显示错误信息。校验规则（<code>ValidationRules</code>、<code>INotifyDataErrorInfo</code> 或 <code>IDataErrorInfo</code>）由你的绑定提供。</li>
 </ul>
 <h3 id="combobox">ComboBox<a class="heading-link" href="#combobox" aria-label="链接到：ComboBox">#</a></h3>
@@ -1658,8 +1659,8 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 
 &lt;ComboBox IsEditable=&quot;True&quot; ItemsSource=&quot;{Binding BaudRates}&quot; Text=&quot;{Binding BaudRate}&quot; /&gt;
 </code></pre></div>
-<p>普通模式点击框内任意位置即可展开；可编辑模式仅点击右侧按钮展开，输入区域仍可自由输入。在可编辑框的输入区域滚动鼠标滚轮可逐项切换可选项，无需先聚焦：向上选择上一项，向下选择下一项，跳过禁用项，到首尾停止；自定义文本尚未匹配选项时，向下从第一项、向上从最后一项开始。下拉面板展开后，滚轮保留列表滚动行为。此行为由隐式样式启用，可通过 <code>sui:ComboBoxAssist.EnableEditableMouseWheel=&quot;False&quot;</code> 关闭（<code>sui</code> 指向 <code>clr-namespace:SUI;assembly=SUI</code>）。</p>
-<p>用 <code>MaxDropDownHeight</code> 限制下拉面板高度，超出后出现细滚动条。支持方向键切换、Esc 关闭，并在绑定触发 <code>Validation.HasError</code> 时呈现红色边框、红色聚焦底线与错误 <code>ToolTip</code>（同时屏蔽系统默认红框）。高密度参数网格可使用 <code>SUI.ComboBox.Compact</code>（最小高度 28、左右内边距 6、下拉按钮宽 28）与 <code>SUI.TextBox.Compact</code> 对齐。</p>
+<p>普通模式点击框内任意位置即可展开；可编辑模式仅点击右侧按钮展开，输入区域保留右侧 <code>ArrowSpacer</code> 留白以防长文本遮挡箭头，且仍可自由输入。在可编辑框的输入区域滚动鼠标滚轮可逐项切换可选项，无需先聚焦：向上选择上一项，向下选择下一项，跳过禁用项，到首尾停止；自定义文本尚未匹配选项时，向下从第一项、向上从最后一项开始。下拉面板展开后，滚轮保留列表滚动行为。此行为由隐式样式启用，可通过 <code>sui:ComboBoxAssist.EnableEditableMouseWheel=&quot;False&quot;</code> 关闭（<code>sui</code> 指向 <code>clr-namespace:SUI;assembly=SUI</code>）。</p>
+<p>用 <code>MaxDropDownHeight</code> 限制下拉面板高度，超出后出现细滚动条。支持方向键切换、Esc 关闭；弹出层采用独立兄弟阴影层与 <code>ClearTypeHint=&quot;Enabled&quot;</code>，下拉条目选中态以柔和底色与左侧 <code>3px</code> 蓝色指示条标识（无硬质描边）。并在绑定触发 <code>Validation.HasError</code> 时呈现红色边框、红色聚焦底线与错误 <code>ToolTip</code>（同时屏蔽系统默认红框）。高密度参数网格可使用 <code>SUI.ComboBox.Compact</code>（最小高度 28、左右内边距 8、下拉按钮宽 28）与 <code>SUI.TextBox.Compact</code> 对齐。</p>
 <h3 id="checkbox-与-radiobutton">CheckBox 与 RadioButton<a class="heading-link" href="#checkbox-与-radiobutton" aria-label="链接到：CheckBox 与 RadioButton">#</a></h3>
 <p>18×18 的方框（CheckBox 圆角 4，RadioButton 为圆形）。选中后为强调色底，CheckBox 显示白色对勾，RadioButton 显示白色圆点；<code>IsThreeState=&quot;True&quot;</code> 的不确定态显示白色短横。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;CheckBox Content=&quot;记住我&quot; IsChecked=&quot;True&quot; /&gt;
@@ -1683,7 +1684,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 &lt;/StackPanel&gt;
 </code></pre></div>
 <h3 id="switch-开关">Switch 开关<a class="heading-link" href="#switch-开关" aria-label="链接到：Switch 开关">#</a></h3>
-<p><code>SwitchCheckBoxStyle</code> 把 <code>CheckBox</code> 显示为 40×20 的胶囊开关，需要显式指定样式（别名 <code>SUI.Switch</code>）。它与普通 <code>CheckBox</code> 样式互不影响。<code>IsChecked</code> 为 <code>null</code> 时按“关闭”显示。</p>
+<p><code>SwitchCheckBoxStyle</code> 把 <code>CheckBox</code> 显示为 40×20 的胶囊开关，需要显式指定样式（别名 <code>SUI.Switch</code>）。它与普通 <code>CheckBox</code> 样式互不影响。<code>IsChecked</code> 为 <code>null</code> 时按“关闭”显示；通过模板根节点 <code>VisualStateManager</code> 实现开合与 200ms 滑动过渡，并通过 <code>SUI.Switch.FocusVisualStyle</code> 在键盘 Tab 导航时显示双圈圆角焦点环。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;CheckBox Content=&quot;启用通知&quot; IsChecked=&quot;{Binding NotifyEnabled}&quot; Style=&quot;{StaticResource SwitchCheckBoxStyle}&quot; /&gt;
 </code></pre></div>
 <h3 id="tabcontrol">TabControl<a class="heading-link" href="#tabcontrol" aria-label="链接到：TabControl">#</a></h3>
@@ -1706,8 +1707,8 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
     &lt;/TabItem&gt;
 &lt;/TabControl&gt;
 </code></pre></div>
-<p><code>Commands</code> 由宿主提供。Gallery「容器与反馈」提供表格、普通 Grid、简单文本及显式 Center 的实际 WPF 展示；网页代码片段不是 WPF 渲染效果证明。</p>
-<p>顶部标签页。选中标签文字为 <code>Text</code> 色并带 2px 强调色下划线，未选中为 <code>TextSecondary</code>；内容区只有顶部一条分隔线。仅保证 <code>TabStripPlacement=&quot;Top&quot;</code>；其他方向不会崩溃，但不保证外观。</p>
+<p><code>Commands</code> 由宿主提供。Gallery「容器与标签页」提供表格、普通 Grid、简单文本及显式 Center 的实际 WPF 展示；网页代码片段不是 WPF 渲染效果证明。</p>
+<p>顶部标签页。选中标签文字为 <code>Text</code> 色并带圆角收头的 <code>2.5px</code> 强调色指示条（含展开动画），未选中为 <code>TextSecondary</code>（悬停显示圆角药丸底色）；内容区只有顶部一条分隔线。仅保证 <code>TabStripPlacement=&quot;Top&quot;</code>；其他方向不会崩溃，但不保证外观。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;TabControl&gt;
     &lt;TabItem Header=&quot;常规&quot;&gt;&lt;TextBlock Text=&quot;常规内容&quot; /&gt;&lt;/TabItem&gt;
     &lt;TabItem Header=&quot;高级&quot;&gt;&lt;TextBlock Text=&quot;高级内容&quot; /&gt;&lt;/TabItem&gt;
@@ -1786,13 +1787,13 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 &lt;/Border&gt;
 </code></pre></div>
 <h3 id="datepicker-与-calendar">DatePicker 与 Calendar<a class="heading-link" href="#datepicker-与-calendar" aria-label="链接到：DatePicker 与 Calendar">#</a></h3>
-<p>原生 <code>DatePicker</code>、<code>DatePickerTextBox</code> 与 <code>Calendar</code> 均已提供 SUI 隐式样式：输入框视觉与 <code>TextBox</code> 对齐（高 32、圆角 4、聚焦 2px 强调色底边），支持通过 <code>sui:TextBoxAssist.PlaceholderText</code> 自定义空值提示（默认“选择日期”）；弹出日历面板使用统一圆角、今日边框标记、强调色选中态与禁用/不可选日期划线。支持 <code>Style=&quot;{StaticResource SUI.DatePicker.Compact}&quot;</code>（28px 高度）与 <code>Validation.HasError</code> 红色错误边框及 <code>ToolTip</code> 提示。</p>
+<p>原生 <code>DatePicker</code>、<code>DatePickerTextBox</code> 与 <code>Calendar</code> 均已提供 SUI 隐式样式：输入框视觉与 <code>TextBox</code> 对齐（高 32、圆角 6、聚焦 2px 强调色底边），支持通过 <code>sui:TextBoxAssist.PlaceholderText</code> 自定义空值提示（默认“选择日期”）；弹出日历面板使用统一圆角、今日边框标记、强调色选中态与禁用/不可选日期划线。支持 <code>Style=&quot;{StaticResource SUI.DatePicker.Compact}&quot;</code>（28px 高度）与 <code>Validation.HasError</code> 红色错误边框及 <code>ToolTip</code> 提示。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;DatePicker Width=&quot;180&quot; sui:TextBoxAssist.PlaceholderText=&quot;选择开始日期&quot; SelectedDate=&quot;{Binding StartDate}&quot; /&gt;
 &lt;DatePicker Width=&quot;160&quot; Style=&quot;{StaticResource SUI.DatePicker.Compact}&quot; SelectedDate=&quot;{Binding StartDate}&quot; /&gt;
 &lt;Calendar SelectedDate=&quot;{Binding SelectedDate}&quot; /&gt;
 </code></pre></div>
 <h3 id="listbox">ListBox<a class="heading-link" href="#listbox" aria-label="链接到：ListBox">#</a></h3>
-<p><code>Surface</code> 底、1px 边框、圆角 4，条目最小高度 32。选中项为 <code>Selected</code> 底，窗口失去焦点后依然保持选中底色，<code>SelectionMode=&quot;Extended&quot;</code> 多选时可清楚辨认。</p>
+<p><code>Surface</code> 底、1px 边框、外层圆角 8，条目最小高度 32（6px 圆角）。选中项为 <code>Selected</code> 底并带左侧 3px <code>Accent</code> 指示条，窗口失去焦点后依然保持选中底色，<code>SelectionMode=&quot;Extended&quot;</code> 多选时可清楚辨认；仅在键盘导航时通过 <code>SUI.ListBoxItem.FocusVisualStyle</code> 绘制焦点框，鼠标点击不叠加生硬边框。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;ListBox ItemsSource=&quot;{Binding Items}&quot; SelectedItem=&quot;{Binding Current}&quot; SelectionMode=&quot;Extended&quot; /&gt;
 </code></pre></div>
 <p>若需要用于设置页或二级分类菜单（透明底、无外框、内边距紧凑、带左侧 3px <code>Accent</code> 选中指示条），可直接使用 <code>SUI.ListBox.Navigation</code>（容器样式为 <code>SUI.ListBoxItem.Navigation</code>），并按需配合 <code>SUIBadge</code> 定义内容模板：</p>
@@ -1815,7 +1816,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
     &lt;/ListBox.ItemTemplate&gt;
 &lt;/ListBox&gt;
 </code></pre></div>
-<p>若需要呈现可悬停/选中的独立卡片流列表（白底 1px 边框、6px 圆角、悬停微亮、选中 <code>Selected</code> 底与 <code>Accent</code> 边框），可使用 <code>SUI.ListBox.Card</code>（容器样式为 <code>SUI.ListBoxItem.Card</code>）：</p>
+<p>若需要呈现可悬停/选中的独立卡片流列表（白底 1px 边框、8px 圆角、悬停微亮、选中 <code>Selected</code> 底与 <code>Accent</code> 边框），可使用 <code>SUI.ListBox.Card</code>（容器样式为 <code>SUI.ListBoxItem.Card</code>）：</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;ListBox Style=&quot;{StaticResource SUI.ListBox.Card}&quot;
          ItemsSource=&quot;{Binding Cards}&quot;
          SelectedItem=&quot;{Binding CurrentCard}&quot;&gt;
@@ -1851,9 +1852,15 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </thead>
 <tbody>
 <tr>
+<td><code>SUI.Window</code></td>
+<td><code>Window</code></td>
+<td><code>Background</code>、<code>Text</code>、默认字体与字号、<code>UseLayoutRounding</code></td>
+<td>可选的宿主窗口视觉基准样式。</td>
+</tr>
+<tr>
 <td><code>SUI.Text.PageTitle</code></td>
 <td><code>TextBlock</code></td>
-<td>20px、<code>SemiBold</code>、<code>Text</code>、自动换行</td>
+<td>22px（<code>SUI.Font.Size.PageTitle</code>）、<code>SemiBold</code>、<code>Text</code>、自动换行</td>
 <td>子页面顶部主标题。</td>
 </tr>
 <tr>
@@ -1861,6 +1868,12 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 <td><code>TextBlock</code></td>
 <td>16px（<code>SUI.Font.Size.Title</code>）、<code>SemiBold</code>、<code>Margin=&quot;0,16,0,8&quot;</code></td>
 <td>设置分组、区块小标题。</td>
+</tr>
+<tr>
+<td><code>SUI.Text.Subtitle</code></td>
+<td><code>TextBlock</code></td>
+<td>14px（<code>SUI.Font.Size.Subtitle</code>）、<code>Medium</code>、<code>Text</code>、自动换行</td>
+<td>卡片/表单次级小标题。</td>
 </tr>
 <tr>
 <td><code>SUI.Text.Caption</code></td>
@@ -1871,8 +1884,8 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 <tr>
 <td><code>SUI.Separator</code></td>
 <td><code>Separator</code></td>
-<td>1px 高度、<code>SUI.Brush.Border</code>、横向拉伸、<code>Margin=&quot;0,12&quot;</code></td>
-<td>页面/分组之间的 1px 分隔线。</td>
+<td>1px 高度、<code>SUI.Brush.BorderSubtle</code>、横向拉伸、<code>Margin=&quot;0,12&quot;</code></td>
+<td>页面/分组之间的 1px 细分隔线。</td>
 </tr>
 </tbody>
 </table></div>
@@ -1899,7 +1912,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 &lt;/Button&gt;
 </code></pre></div>
 <h3 id="tooltip">ToolTip<a class="heading-link" href="#tooltip" aria-label="链接到：ToolTip">#</a></h3>
-<p><code>Surface</code> 底、1px 边框、圆角 4、带轻阴影，最大宽度 320，长文字自动换行。字符串和自定义内容都可使用。</p>
+<p><code>Surface</code> 底、1px 边框、圆角 6、带轻阴影（<code>ClearTypeHint=&quot;Enabled&quot;</code>），最大宽度 320，长文字自动换行。字符串和自定义内容都可使用。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;Button Content=&quot;提示&quot; ToolTip=&quot;这是一段提示文字&quot; /&gt;
 
 &lt;Button Content=&quot;自定义&quot;&gt;
@@ -1921,7 +1934,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 &lt;ProgressBar Value=&quot;30&quot; Style=&quot;{StaticResource SUI.ProgressBar.Medium.Danger}&quot; /&gt;
 </code></pre></div>
 <h3 id="datagrid">DataGrid<a class="heading-link" href="#datagrid" aria-label="链接到：DataGrid">#</a></h3>
-<p>隐式样式已覆盖 <code>DataGrid</code>，也可使用显式键 <code>CommonDataGridStyle</code>。表头为 <code>SurfaceAlt</code> 底，并延伸到右侧垂直滚动条槽位，使表格顶边连续铺满；行有交替底色；悬停为 <code>Hover</code> 底；选中行为 <code>Selected</code> 底，窗口失焦后依然保持；单元格编辑态（<code>IsEditing</code>）自动呈强调色边框；表头支持排序箭头（升序/降序小三角）。保持了行虚拟化，大数据量滚动流畅，不要在行或单元格里使用 <code>Effect</code>。</p>
+<p>隐式样式已覆盖 <code>DataGrid</code>，也可使用显式键 <code>CommonDataGridStyle</code>。表头为 <code>SurfaceAlt</code> 底、左对齐且带轻量化列分隔，并延伸到右侧垂直滚动条槽位，使表格顶边连续铺满；行有交替底色与极浅水平分隔线；悬停为 <code>Hover</code> 底；选中行为 <code>Selected</code> 底，窗口失焦后依然保持；单元格编辑态（<code>IsEditing</code>）自动呈强调色边框；表头支持排序箭头（升序/降序小三角）。保持了行虚拟化，大数据量滚动流畅，不要在行或单元格里使用 <code>Effect</code>。</p>
 <p>高密度场景可直接使用 <code>SUI.DataGrid.Compact</code>（行高 28、紧凑表头 <code>SUI.DataGridColumnHeader.Compact</code>、紧凑单元格 <code>SUI.DataGridCell.Compact</code>），并配套提供表内 <code>SUI.DataGrid.CheckBox</code>（无文字时自动水平居中且不撑高行高）、<code>SUI.DataGrid.TextBox</code>、<code>SUI.DataGrid.ComboBox</code> 与 <code>22px</code> 行内操作按钮（<code>SUI.DataGrid.Button</code>、<code>SUI.DataGrid.Button.Primary</code>、<code>SUI.DataGrid.Button.Ghost</code>、<code>SUI.DataGrid.Button.InfoSubtle</code>、<code>SUI.DataGrid.Button.Danger</code>、<code>SUI.DataGrid.Button.Icon.Ghost</code>）；状态高亮单元格可结合 <code>SUI.Brush.SuccessSubtle</code> / <code>WarningSubtle</code> / <code>DangerSubtle</code> / <code>InfoSubtle</code> / <code>NeutralSubtle</code> 浅色画刷使用。</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;DataGrid ItemsSource=&quot;{Binding Rows}&quot;
           Style=&quot;{StaticResource SUI.DataGrid.Compact}&quot;
@@ -2258,10 +2271,12 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </section>
 <section class="doc-section" aria-labelledby="构建与排查"><div class="section-number">20 / SUI 手册</div><h2 id="构建与排查">构建与排查<a class="heading-link" href="#构建与排查" aria-label="链接到：构建与排查">#</a></h2>
 <h3 id="构建命令">构建命令<a class="heading-link" href="#构建命令" aria-label="链接到：构建命令">#</a></h3>
-<p>在仓库根目录执行：</p>
-<div class="code-block"><div class="code-toolbar"><span>powershell</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="powershell 代码示例"><code class="language-powershell">$suiMsbuild = 'C:\Program Files\dotnet\sdk\10.0.302\MSBuild.exe'
-if (-not (Test-Path -LiteralPath $suiMsbuild -PathType Leaf)) {
-    throw '找不到 .NET SDK 10.0.302 的 MSBuild.exe'
+<p>在仓库根目录使用本机 .NET 10 SDK 的 <code>MSBuild.exe</code> 执行：</p>
+<div class="code-block"><div class="code-toolbar"><span>powershell</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="powershell 代码示例"><code class="language-powershell">$suiMsbuild = Get-ChildItem 'C:\Program Files\dotnet\sdk\10.0.*\MSBuild.exe' -ErrorAction SilentlyContinue |
+    Sort-Object { [version]$_.Directory.Name } -Descending |
+    Select-Object -First 1 -ExpandProperty FullName
+if (-not $suiMsbuild) {
+    throw '找不到 .NET 10 SDK 的 MSBuild.exe'
 }
 &amp; $suiMsbuild .\SUI.slnx /restore /t:Build /p:Configuration=Debug
 if ($LASTEXITCODE -ne 0) {

@@ -5,47 +5,53 @@
     xmlns:g="clr-namespace:SUI.Gallery.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     x:Class="SUI.Gallery.Pages.NavigationPage">
-    <ScrollViewer
-        VerticalScrollBarVisibility="Auto"
-        HorizontalScrollBarVisibility="Disabled">
-        <StackPanel
-            Style="{StaticResource Gallery.Page}">
-            <TextBlock
-                Text="COMPONENTS / NAVIGATION"
-                Style="{StaticResource Gallery.Eyebrow}" />
-            <TextBlock
-                Text="应用导航"
-                Style="{StaticResource Gallery.PageTitle}" />
-            <TextBlock
-                Text="体验紧凑侧栏与横向图文两种布局，帮助和设置等入口可以固定在侧栏底部。"
-                Style="{StaticResource Gallery.PageSubtitle}" />
-            <g:Example
-                ManualSection="固定在底部的导航入口" SearchKeywords="SUINavigationView SUINavigationItem Footer 底部导航"
-                Title="紧凑导航与底部入口"
-                Description="上方菜单可独立滚动，帮助和设置固定靠下。点击任意一组入口，右侧内容随之切换。"
-                Hint="两组菜单共用一个选中状态；Tab 可在分组间移动，方向键切换组内入口。">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Style="{StaticResource Gallery.Page}">
+            <TextBlock Text="COMPONENTS / NAVIGATION" Style="{StaticResource Gallery.Eyebrow}" />
+            <TextBlock Text="应用导航" Style="{StaticResource Gallery.PageTitle}" />
+            <TextBlock Text="SUINavigationView 紧凑侧栏 / 横向图文布局，以及局部设置面板使用的轻量二级导航列表 SUI.ListBox.Navigation。"
+                       Style="{StaticResource Gallery.PageSubtitle}" />
+
+            <WrapPanel Style="{StaticResource Gallery.JumpStrip}">
+                <Button Content="紧凑侧栏与底部入口" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=CompactNavExample}" />
+                <Button Content="横向图文与状态控制" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=HorizontalNavExample}" />
+                <Button Content="独立二级列表" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=ListNavExample}" />
+            </WrapPanel>
+
+            <g:Example x:Name="CompactNavExample"
+                       ManualSection="固定在底部的导航入口"
+                       SearchKeywords="SUINavigationView SUINavigationItem Footer 底部导航 紧凑侧栏"
+                       ControlTag="SUINavigationView · Compact + FooterItemsSource"
+                       Title="紧凑侧栏与底部固定入口"
+                       Description="上方主菜单可独立滚动，帮助和设置通过 FooterItemsSource 固定停靠在底部分隔线下方，两组共享同一个 SelectedItem。"
+                       Hint="Tab 可在上下分组间移动，方向键切换组内条目；选中条目展示左侧 3px Accent 胶囊指示器。">
                 <demo:CompactNavigation />
             </g:Example>
-            <g:Example
-                ManualSection="横向二级导航horizontal-模式" SearchKeywords="SUINavigationView SUINavigationItem PaneLayout Horizontal 二级导航"
-                Title="横向图文与入口状态"
-                Description="上方和底部入口共用横向图文布局。试试开关，隐藏底部帮助或启用底部设置。"
-                Hint="禁用入口不能通过点击选中；示例会在当前入口被隐藏或禁用时回到总览。">
+
+            <g:Example x:Name="HorizontalNavExample"
+                       ManualSection="横向二级导航horizontal-模式"
+                       SearchKeywords="SUINavigationView SUINavigationItem PaneLayout Horizontal 二级导航"
+                       ControlTag="SUINavigationView · PaneLayout=Horizontal"
+                       Title="横向图文布局与动态入口状态"
+                       Description="将图标与标签横排展示，适合中宽度二级工作区；右侧开关可动态切换底部入口可见性与禁用状态。"
+                       Hint="禁用入口不响应点击和选择；若当前激活页被隐藏或禁用，示例会自动安全回退至总览。">
                 <demo:CustomNavigation />
             </g:Example>
-            <g:Example
-                ManualSection="listbox" SearchKeywords="二级导航"
-                Title="独立二级导航列表（SUI.ListBox.Navigation）"
-                Description="无需 SUINavigationView 壳时，可直接给 ListBox 指定 SUI.ListBox.Navigation 样式获得无外框、带左侧 3px Accent 选中条的分类菜单。"
-                Hint="适合设置页或局部面板内部的二级分类列表，可自由组合图标与 SUIBadge。">
-                <Border
-                    Width="240"
-                    HorizontalAlignment="Left"
-                    Padding="0,6"
-                    Background="{StaticResource SUI.Brush.SurfaceAlt}"
-                    BorderBrush="{StaticResource SUI.Brush.Border}"
-                    BorderThickness="1"
-                    CornerRadius="{StaticResource SUI.Radius.Panel}">
+
+            <g:Example x:Name="ListNavExample"
+                       ManualSection="listbox"
+                       SearchKeywords="SUI.ListBox.Navigation 二级导航 菜单列表"
+                       ControlTag="SUI.ListBox.Navigation · SUI.ListBoxItem.Navigation"
+                       Title="独立二级导航列表（SUI.ListBox.Navigation）"
+                       Description="无需导航壳时可直接为 ListBox 指定 SUI.ListBox.Navigation，与右侧表单区域自由组合图标、Badge 计数与禁用项。"
+                       Hint="点击切换无硬质蓝框；使用 Tab / 方向键时显示双圈圆角焦点环。">
+                <Border Width="248"
+                        HorizontalAlignment="Left"
+                        Padding="0,6"
+                        Background="{StaticResource SUI.Brush.SurfaceAlt}"
+                        BorderBrush="{StaticResource SUI.Brush.Border}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource SUI.Radius.Panel}">
                     <ListBox Style="{StaticResource SUI.ListBox.Navigation}" SelectedIndex="0">
                         <ListBoxItem>
                             <Grid>
@@ -84,16 +90,12 @@
                     </ListBox>
                 </Border>
             </g:Example>
-            <Border
-                Style="{StaticResource Gallery.Note}">
+
+            <Border Style="{StaticResource Gallery.Note}">
                 <StackPanel>
-                    <TextBlock
-                        Text="体验提示"
-                        FontWeight="SemiBold"
-                        Margin="0,0,0,6" />
-                    <TextBlock
-                        Text="试试滚动上方菜单，再切换到底部帮助或设置。隐藏底部入口或切换分类后，继续观察选中状态与内容。"
-                        TextWrapping="Wrap" />
+                    <TextBlock Text="体验提示" FontWeight="SemiBold" Margin="0,0,0,6" />
+                    <TextBlock Text="本软件自身左侧栏即由 SUINavigationView（Horizontal 模板 + FooterItemsSource「设计基础」）真实搭建。"
+                               TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
         </StackPanel>

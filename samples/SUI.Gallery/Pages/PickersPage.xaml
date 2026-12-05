@@ -1,0 +1,174 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:sui="clr-namespace:SUI;assembly=SUI"
+    xmlns:g="clr-namespace:SUI.Gallery.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="SUI.Gallery.Pages.PickersPage">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Style="{StaticResource Gallery.Page}">
+            <TextBlock Text="COMPONENTS / DATE, TIME &amp; FILE" Style="{StaticResource Gallery.Eyebrow}" />
+            <TextBlock Text="日期、时间与文件" Style="{StaticResource Gallery.PageTitle}" />
+            <TextBlock Text="集中展示日历与日期框、时间框、日期时间联合选择器，以及 Win32 本地文件选择与拖放组件。"
+                       Style="{StaticResource Gallery.PageSubtitle}" />
+
+            <WrapPanel Style="{StaticResource Gallery.JumpStrip}">
+                <Button Content="日期与日历 DatePicker / Calendar" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=DatePickerExample}" />
+                <Button Content="时间选择 TimePicker" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=TimePickerExample}" />
+                <Button Content="日期时间 SUIDateTimePicker" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=DateTimePickerExample}" />
+                <Button Content="文件上传 FileUpload" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=FileUploadExample}" />
+            </WrapPanel>
+
+            <g:Example x:Name="DatePickerExample"
+                       ManualSection="datepicker-与-calendar"
+                       SearchKeywords="DatePicker Calendar SUI.DatePicker.Compact 日期 日历"
+                       ControlTag="DatePicker · Calendar · SUI.DatePicker.Compact"
+                       Title="原生日期框与内置日历面板（DatePicker &amp; Calendar）"
+                       Description="左侧为标准 32px、紧凑 28px 与禁用日期输入框；右侧直接内嵌展开态原生 Calendar，直观检查圆角日期格子、今天描边与 ClearType 排版。"
+                       Hint="点击右侧日历切换日期或顶部年月标题切换月视图；左侧 DatePicker 下拉弹出使用同样样式与独立兄弟阴影。">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="28" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="标准日期框 (32px · 带占位文字)" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <DatePicker Width="220" HorizontalAlignment="Left" sui:TextBoxAssist.PlaceholderText="选择开始日期" Margin="0,0,0,14" />
+
+                        <TextBlock Text="紧凑日期框 (28px · SUI.DatePicker.Compact)" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <DatePicker Width="200" HorizontalAlignment="Left" Style="{StaticResource SUI.DatePicker.Compact}" sui:TextBoxAssist.PlaceholderText="紧凑参数行日期" Margin="0,0,0,14" />
+
+                        <TextBlock Text="预设已选日期" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <DatePicker x:Name="SampleDatePicker" Width="220" HorizontalAlignment="Left" SelectedDate="2026-12-05" Margin="0,0,0,14" />
+
+                        <TextBlock Text="禁用日期框 (IsEnabled=False)" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <DatePicker Width="220" HorizontalAlignment="Left" IsEnabled="False" SelectedDate="2026-12-05" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="内嵌日历视图预览（Calendar 隐式样式）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,8" />
+                        <Border Background="{StaticResource SUI.Brush.SurfaceAlt}"
+                                BorderBrush="{StaticResource SUI.Brush.BorderSubtle}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource SUI.Radius.Panel}"
+                                Padding="8">
+                            <Calendar DisplayDate="2026-12-05" SelectedDate="2026-12-05" HorizontalAlignment="Left" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </g:Example>
+
+            <g:Example x:Name="TimePickerExample"
+                       ManualSection="timepicker-时间选择器"
+                       SearchKeywords="TimePicker SUI.TimePicker.Compact 时间选择 时分秒"
+                       ControlTag="TimePicker · SUI.TimePicker.Compact"
+                       Title="时间选择器（TimePicker）"
+                       Description="支持仅小时分钟（HH:mm）与精确到秒（HH:mm:ss）、自定义分钟步长（MinuteIncrement）、28px 紧凑模式、只读与禁用。"
+                       Hint="弹出面板采用时/分/秒分列滚选，输入框可直接键入 24 小时制时间并自动格式化。">
+                <WrapPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="HH:mm（5 分钟步长）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:TimePicker Width="165" MinuteIncrement="5" PlaceholderText="选择执行时间" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="含秒数（ShowSeconds=True）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:TimePicker Width="170" ShowSeconds="True" SelectedTime="09:30:15" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="紧凑尺寸（28px Compact）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:TimePicker Width="140" Style="{StaticResource SUI.TimePicker.Compact}" PlaceholderText="紧凑时间" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="只读时间" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:TimePicker Width="140" IsReadOnly="True" SelectedTime="18:00:00" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,12">
+                        <TextBlock Text="禁用时间" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:TimePicker Width="140" IsEnabled="False" SelectedTime="08:00:00" />
+                    </StackPanel>
+                </WrapPanel>
+            </g:Example>
+
+            <g:Example x:Name="DateTimePickerExample"
+                       ManualSection="suidatetimepicker-日期时间选择器"
+                       SearchKeywords="SUIDateTimePicker SUI.DateTimePicker.Compact 日期时间 此刻 清除"
+                       ControlTag="SUIDateTimePicker · SUI.DateTimePicker.Compact"
+                       Title="一体化日期时间选择器（SUIDateTimePicker）"
+                       Description="在同一输入框内编辑完整日期与时间；联合弹出面板集成日历与时分秒三列选择，底部提供「此刻 / 今天 / 清除」快捷栏。"
+                       Hint="默认精度为秒（yyyy-MM-dd HH:mm:ss），可设 ShowSeconds=&quot;False&quot; 切换至分钟精度。">
+                <WrapPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="完整精确到秒（默认）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:SUIDateTimePicker Width="220" PlaceholderText="yyyy-MM-dd HH:mm:ss" SelectedDateTime="2026-12-05 14:30:00" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="无秒模式（ShowSeconds=False）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:SUIDateTimePicker Width="200" ShowSeconds="False" PlaceholderText="yyyy-MM-dd HH:mm" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="紧凑模式（28px Compact）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:SUIDateTimePicker Width="200" Style="{StaticResource SUI.DateTimePicker.Compact}" PlaceholderText="立即执行可留空" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,12">
+                        <TextBlock Text="只读日期时间" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:SUIDateTimePicker Width="210" IsReadOnly="True" SelectedDateTime="2026-12-05 08:00:00" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,12">
+                        <TextBlock Text="禁用日期时间" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                        <sui:SUIDateTimePicker Width="210" IsEnabled="False" PlaceholderText="已锁定时间窗口" />
+                    </StackPanel>
+                </WrapPanel>
+            </g:Example>
+
+            <g:Example x:Name="FileUploadExample"
+                       ManualSection="fileupload-本地文件选择与拖放"
+                       SearchKeywords="FileUpload 文件上传 拖放 浏览文件 IsCompact SUI.FileUpload.Compact"
+                       ControlTag="FileUpload · IsCompact · SUI.FileUpload.Compact"
+                       Title="本地文件选择与拖放（FileUpload）"
+                       Description="内置 Win32 文件对话框扩展名过滤与拖放校验，涵盖单行模式（32px）、紧凑高密度模式（28px）、单选卡片及批量多选卡片。"
+                       Hint="点击「浏览 / 添加文件」或直接从资源管理器拖入 .bin / .txt 文件；非目标扩展名拖入将被拒绝。">
+                <StackPanel>
+                    <TextBlock Text="1. 紧凑单行模式（IsCompact=True · 32px 标准控件高度）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                    <sui:FileUpload IsCompact="True"
+                                    Title="选择升级固件"
+                                    PlaceholderText="选择或拖放 .bin / .hex 固件包..."
+                                    Filter="固件文件 (*.bin;*.hex)|*.bin;*.hex|所有文件 (*.*)|*.*"
+                                    Margin="0,0,0,16" />
+
+                    <TextBlock Text="2. 高密度参数行（Style=SUI.FileUpload.Compact · 28px 与紧凑输入/按钮对齐）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <sui:FileUpload Grid.Column="0"
+                                        Style="{StaticResource SUI.FileUpload.Compact}"
+                                        Title="选择差分补丁包"
+                                        PlaceholderText="选择 .bin 补丁文件..."
+                                        Filter="差分补丁 (*.bin)|*.bin|所有文件 (*.*)|*.*" />
+                        <TextBox Grid.Column="2"
+                                 Style="{StaticResource SUI.TextBox.Compact}"
+                                 sui:TextBoxAssist.PlaceholderText="目标版本号 (28px)" />
+                        <Button Grid.Column="4"
+                                Style="{StaticResource SUI.Button.Primary.Compact}"
+                                Content="校验包" />
+                    </Grid>
+
+                    <TextBlock Text="3. 单选拖放卡片（过滤 .bin / .txt）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                    <sui:FileUpload Title="选择固件或配置文件（单选卡片）"
+                                    Description="支持 .bin、.txt 文件；点击按钮或直接拖放到此虚线框内"
+                                    Filter="固件与文本 (*.bin;*.txt)|*.bin;*.txt|所有文件 (*.*)|*.*"
+                                    Margin="0,0,0,16" />
+
+                    <TextBlock Text="4. 多选批量卡片（AllowMultiple=True · 支持逐项移除与清空）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                    <sui:FileUpload Title="批量选择附件（多选卡片）"
+                                    Description="允许一次选择或拖入多个文件，底部自动列出文件清单"
+                                    AllowMultiple="True"
+                                    ButtonText="添加文件" />
+                </StackPanel>
+            </g:Example>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

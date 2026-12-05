@@ -4,39 +4,46 @@
     xmlns:g="clr-namespace:SUI.Gallery.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     x:Class="SUI.Gallery.Pages.TokensPage">
-    <ScrollViewer
-        VerticalScrollBarVisibility="Auto"
-        HorizontalScrollBarVisibility="Disabled">
-        <StackPanel
-            Style="{StaticResource Gallery.Page}">
-            <TextBlock
-                Text="DESIGN / FOUNDATION"
-                Style="{StaticResource Gallery.Eyebrow}" />
-            <TextBlock
-                Text="设计基础"
-                Style="{StaticResource Gallery.PageTitle}" />
-            <TextBlock
-                Text="Colors.xaml 管理颜色，Metrics.xaml 管理字体与尺寸。在这里查看界面使用的色彩与尺寸。"
-                Style="{StaticResource Gallery.PageSubtitle}" />
-            <g:Example
-                ManualSection="主题令牌" SearchKeywords="Colors SUI.Brush 颜色 主题 画刷"
-                Title="语义色板"
-                Description="查看主要操作、背景、文字与状态的色彩搭配。"
-                Hint="色板与所有控件使用相同的主题颜色。">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Style="{StaticResource Gallery.Page}">
+            <TextBlock Text="DESIGN / FOUNDATION" Style="{StaticResource Gallery.Eyebrow}" />
+            <TextBlock Text="设计基础" Style="{StaticResource Gallery.PageTitle}" />
+            <TextBlock Text="Colors.xaml 管理颜色画刷，Metrics.xaml 统一字号、圆角、控件高度与间距尺。全库所有控件共用同一套令牌。"
+                       Style="{StaticResource Gallery.PageSubtitle}" />
+
+            <WrapPanel Style="{StaticResource Gallery.JumpStrip}">
+                <Button Content="语义色板与分层" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=PaletteExample}" />
+                <Button Content="字号与字体阶梯" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=TypographyExample}" />
+                <Button Content="圆角、间距与控件高度" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=MetricsExample}" />
+            </WrapPanel>
+
+            <g:Example x:Name="PaletteExample"
+                       ManualSection="主题令牌"
+                       SearchKeywords="Colors SUI.Brush 颜色 主题 画刷 BorderSubtle ControlBorderBottom SubtleBorder"
+                       ControlTag="Colors.xaml · SUI.Brush.*"
+                       Title="语义色板与图层层次"
+                       Description="包含表面层级（Background / Surface / SurfaceAlt）、描边层次（Border / BorderSubtle / ControlBorderBottom）、交互叠加层及语义浅色柔边组合。"
+                       Hint="所有画刷均使用 po:Freeze=&quot;True&quot;，状态变化由前景或透明叠层驱动。">
                 <demo:ThemePalette />
             </g:Example>
-            <g:Example
-                ManualSection="主题令牌" SearchKeywords="SUI.Font 字号 排版"
-                Title="字体层次"
-                Description="用字重与字号建立阅读顺序。正文保持舒适，辅助信息保持清晰。"
-                Hint="比较标题、正文、辅助说明与数字信息的阅读效果。">
+
+            <g:Example x:Name="TypographyExample"
+                       ManualSection="主题令牌"
+                       SearchKeywords="SUI.Font Display PageTitle Title Subtitle Body Caption Micro Mono 字号 排版"
+                       ControlTag="Metrics.xaml · SUI.Font.*"
+                       Title="字体阶梯与等宽数字"
+                       Description="覆盖 Display (28) 至 Micro (10) 完整 7 级字号，以及 Cascadia Mono 等宽字体对齐时间、十六进制色值与寄存器地址。"
+                       Hint="中文与英文默认分别按 Segoe UI Variable / Microsoft YaHei UI 自动回退。">
                 <demo:Typography />
             </g:Example>
-            <g:Example
-                ManualSection="主题令牌" SearchKeywords="Metrics SUI.Radius SUI.Space 令牌 圆角 间距"
-                Title="形状与节奏"
-                Description="4 px 基础间距、轻量边框与两级圆角，构成界面中稳定的秩序。"
-                Hint="控件默认高度为 32 px。Gallery 展示区的留白服务于阅读，不改变组件本身的尺寸。">
+
+            <g:Example x:Name="MetricsExample"
+                       ManualSection="主题令牌"
+                       SearchKeywords="Metrics SUI.Radius SUI.Space Control.Height 令牌 圆角 间距 高度"
+                       ControlTag="Metrics.xaml · SUI.Radius.* / SUI.Control.*"
+                       Title="圆角、间距与密度高度"
+                       Description="四级圆角（4 / 6 / 8 / 10 / Pill 14）、4px 基础间距格以及两套表单密度基准（32 px 标准 / 28 px 紧凑）。"
+                       Hint="所有 SUI 控件均通过 StaticResource 引用这些尺寸键，改一处可联动整套主题风格。">
                 <demo:ShapeAndSpacing />
             </g:Example>
         </StackPanel>

@@ -220,7 +220,7 @@
             </MultiTrigger>
             <Trigger Property="IsEnabled" Value="False">
                 <Setter TargetName="StepBadge" Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
-                <Setter TargetName="StepBadge" Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                <Setter TargetName="StepBadge" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
                 <Setter TargetName="NumberText" Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
                 <Setter TargetName="GlyphText" Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
                 <Setter TargetName="CompletedMark" Property="Stroke" Value="{StaticResource SUI.Brush.TextDisabled}" />
@@ -424,7 +424,7 @@
             </MultiTrigger>
             <Trigger Property="IsEnabled" Value="False">
                 <Setter TargetName="StepBadge" Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
-                <Setter TargetName="StepBadge" Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                <Setter TargetName="StepBadge" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
                 <Setter TargetName="NumberText" Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
                 <Setter TargetName="GlyphText" Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
                 <Setter TargetName="CompletedMark" Property="Stroke" Value="{StaticResource SUI.Brush.TextDisabled}" />

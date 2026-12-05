@@ -2,18 +2,33 @@
 
 Gallery 用于展示控件的实际外观、状态与交互效果。使用说明和 API 参考统一放在仓库的 `doc/使用手册.md` 中。
 
-在仓库根目录按[手册中的构建命令](../../doc/使用手册.md#构建命令)使用固定 .NET SDK 10.0.302 构建 Debug 解决方案，再运行：
+在仓库根目录按[手册中的构建命令](../../doc/使用手册.md#构建命令)使用固定 .NET SDK 构建 Debug 解决方案，再运行：
 
 ```powershell
 & .\samples\SUI.Gallery\bin\Debug\net10.0-windows\SUI.Gallery.exe
 ```
+
+## 展示架构
+
+左侧导航采用 `SUINavigationView` 将高频组件按职责拆分为 **10 个独立专页**（顶部「概览」+ 8 个主区专题页 + 底部固定「设计基础」），每个专页顶部提供「本页直达」胶囊，所有 `Example` 标有控件/样式标签，避免控件重复与页面长篇杂糅：
+
+- **概览 (`home`)**：全控件分类索引卡片与设计高亮入口。
+- **按钮与菜单 (`buttons`)**：`Button` 权重矩阵、试验台（含 32/28px 切换）、`ToggleButton`、`SUIDropDownButton`、`Menu / ContextMenu / ToolTip`。
+- **文本与数值 (`text-inputs`)**：`TextBox`、`PasswordBox`、`28px Compact` 对齐、`SUINumberBox` 全变体与校验。
+- **选择与开关 (`selection`)**：`ComboBox`（标准与紧凑）、`CheckBox / RadioButton / SUI.Switch`、筛选药丸 `Filter Pill`。
+- **日期、时间与文件 (`pickers`)**：`DatePicker` & 内嵌 `Calendar`、`TimePicker`、`SUIDateTimePicker`、`FileUpload` 四种模式。
+- **数据与列表 (`data`)**：`TreeView + DataGrid + GridSplitter` 工作区、`SUI.DataGrid.Compact`、`ListBox / SUI.ListBox.Card / ScrollViewer`。
+- **容器与标签页 (`containers`)**：`TabControl`（基础/默认填充/`TabControlAssist`）、`GroupBox / SUI.Border.Card`、`Expander`（含四方向对照）、`SUICard`、`SUISettingsCard`。
+- **反馈、弹窗与进度 (`feedback`)**：`SUIBadge`、`SUIInfoBar` & `SUIToastHost`、`SUIDialog`、`SUIStepper`、`ProgressBar`。
+- **应用导航 (`navigation`)**：`SUINavigationView` 紧凑侧栏/横向模式、`SUI.ListBox.Navigation`。
+- **设计基础 (`tokens`)**：分组语义色板、7 级字号阶梯、四级圆角、间距尺与控件高度密度。
 
 ## 展示约定
 
 Gallery 与库同时面向 `net48`、`net8.0-windows`、`net10.0-windows`。运行时打开对应目标目录的 Debug EXE；首页显示当前编译目标。`net48` 使用 Framework 4.8 / 4.8.1，现代目标使用对应的 Desktop Runtime。主要验收系统为 Windows 10 / 11。
 
 - 使用真实库控件与主题资源，保持预览与实际实现一致。
-- `Examples/` 放置可操作的展示控件；页面使用 `Controls/Example` 组织标题、效果预览与操作提示。
+- `Examples/` 放置可操作的展示控件；页面使用 `Controls/Example` 组织标题、控件标签、效果预览与操作提示。
 - Gallery 不提供源码面板、代码生成、代码复制、项目导出或接入模板。
 - 展示说明应解释控件的用途、视觉状态与操作方式；接入方法、资源名和实现原理留在使用手册中。
 - 可用操作应有可见结果。模拟操作只修改会话数据，不读写业务文件。
@@ -25,11 +40,11 @@ Gallery 与库同时面向 `net48`、`net8.0-windows`、`net10.0-windows`。运�
 
 ## 验收
 
-1. 用固定 SDK 构建 `SUI.slnx` Debug 的全部目标，再启动当前目标的 Gallery EXE。
-2. 首页入口打开对应分类；用 Ctrl+K 搜索中英文名称、样式键或多个词，按方向键、Enter 或点击结果直接滚动到示例。无结果时有提示，Esc 返回当前分类。
-3. 示例的「查看用法」打开对应在线章节。按钮试验台即时更新预览。下拉面板按钮用 Space 打开后应进入表单，用 Esc 收起后焦点应返回触发器。
-4. 输入页校验无效名称、修正并保存；检查下拉键盘操作、复选与单选摘要、多选列表和滚动条。
-5. 数据页检查 200 行数据、搜索、空结果、树筛选、表头排序、多选、Ctrl+C、横竖分隔线与失焦后的选中效果。
-6. 反馈页检查徽标的五种语义颜色、胶囊与圆角矩形、禁用态、自定义内容，并切换下拉选项验证文字和颜色同步更新；胶囊两端为半圆、上下平直。继续检查卡片换行、标签切换、菜单与子菜单、右键菜单、ToolTip、任务开始 / 暂停 / 完成 / 重置；运行中离开再返回应保持暂停。
-7. 导航页检查上方菜单独立滚动时帮助、设置仍固定在底部；上下分组共用选中状态与页面切换，自定义图文模板同时应用于两组。检查内嵌导航只更新内嵌内容，以及入口隐藏、禁用、重新启用和示例的选择回退。
-8. 设计基础页检查色板、字体、圆角和间距的实际视觉效果；以默认窗口、最小窗口和最大化窗口检查裁切与滚动。
+1. 用指定 SDK 构建 `SUI.slnx` Debug 的全部目标，再启动当前目标的 Gallery EXE。
+2. 首页索引打开对应专页；用 `Ctrl+K` 搜索中英文名称、控件标签或样式键（如 `SUINumberBox`、`Expander`），按方向键、Enter 或点击结果直接定位；页面顶部「本页直达」胶囊可快速滚动到指定示例。
+3. 「查看用法」打开对应在线章节。按钮试验台支持即时改字、切换视觉变体、切换 28px Compact 与禁用态。下拉面板按钮用 `Space` 打开后应进入表单，用 `Esc` 收起后焦点应返回触发器。
+4. 「文本与数值」页验证单行/多行/密码对齐、数值框步进与越界修正及校验报错；「选择与开关」页检查下拉键盘/滚轮、复选三态、开关与筛选药丸摘要联动；「日期、时间与文件」页检查日历、时间与文件上传。
+5. 「数据与列表」页检查 200 行数据、树筛选、排序、多选、`Ctrl+C`、横竖分隔线、紧凑编辑表格，以及 `ListBox` 多选、`SUI.ListBox.Card` 与滚动条效果。
+6. 「容器与标签页」页检查基础/填充/可关闭与溢出滚动标签页、`GroupBox`、`Expander`（卡片/`Plain`/四方向）与 `SUICard` / `SUISettingsCard`；「反馈、弹窗与进度」页检查 `SUIBadge`、`SUIInfoBar`/`SUIToastHost`、`SUIDialog`、`SUIStepper` 与 `ProgressBar` 模拟任务暂停与重置。
+7. 「应用导航」页检查顶部滚动与底部固定入口、`Horizontal` 布局与动态显示/禁用回退，以及 `SUI.ListBox.Navigation`。
+8. 「设计基础」页检查三组色板、7 级字号阶梯、圆角、间距尺与控件高度密度，并在不同窗口宽度下检查滚动与裁切。

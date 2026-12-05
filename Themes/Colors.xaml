@@ -9,55 +9,74 @@
 
     <!-- 强调色 -->
     <SolidColorBrush x:Key="SUI.Brush.Accent" po:Freeze="True" Color="#0F6CBD" />
-    <SolidColorBrush x:Key="SUI.Brush.AccentHover" po:Freeze="True" Color="#115EA3" />
-    <SolidColorBrush x:Key="SUI.Brush.AccentPressed" po:Freeze="True" Color="#0C3B5E" />
+    <SolidColorBrush x:Key="SUI.Brush.AccentHover" po:Freeze="True" Color="#0D5FA8" />
+    <SolidColorBrush x:Key="SUI.Brush.AccentPressed" po:Freeze="True" Color="#094780" />
     <SolidColorBrush x:Key="SUI.Brush.TextOnAccent" po:Freeze="True" Color="#FFFFFF" />
 
-    <!-- 表面 -->
-    <SolidColorBrush x:Key="SUI.Brush.Background" po:Freeze="True" Color="#F3F3F3" />
+    <!-- 表面层级 -->
+    <SolidColorBrush x:Key="SUI.Brush.Background" po:Freeze="True" Color="#F4F5F7" />
     <SolidColorBrush x:Key="SUI.Brush.Surface" po:Freeze="True" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="SUI.Brush.SurfaceAlt" po:Freeze="True" Color="#FAFAFA" />
+    <SolidColorBrush x:Key="SUI.Brush.SurfaceAlt" po:Freeze="True" Color="#F8F9FB" />
+    <SolidColorBrush x:Key="SUI.Brush.ControlFill" po:Freeze="True" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SUI.Brush.ControlFillSecondary" po:Freeze="True" Color="#F3F5F8" />
 
     <!-- 文字 -->
-    <SolidColorBrush x:Key="SUI.Brush.Text" po:Freeze="True" Color="#1A1A1A" />
-    <SolidColorBrush x:Key="SUI.Brush.TextSecondary" po:Freeze="True" Color="#616161" />
-    <SolidColorBrush x:Key="SUI.Brush.TextDisabled" po:Freeze="True" Color="#A6A6A6" />
+    <SolidColorBrush x:Key="SUI.Brush.Text" po:Freeze="True" Color="#181A1F" />
+    <SolidColorBrush x:Key="SUI.Brush.TextSecondary" po:Freeze="True" Color="#5E6572" />
+    <SolidColorBrush x:Key="SUI.Brush.TextPlaceholder" po:Freeze="True" Color="#8A919E" />
+    <SolidColorBrush x:Key="SUI.Brush.TextDisabled" po:Freeze="True" Color="#9CA3AF" />
 
-    <!-- 边框 -->
-    <SolidColorBrush x:Key="SUI.Brush.Border" po:Freeze="True" Color="#D1D1D1" />
-    <SolidColorBrush x:Key="SUI.Brush.BorderHover" po:Freeze="True" Color="#B3B3B3" />
+    <!-- 边框与层次描边 -->
+    <SolidColorBrush x:Key="SUI.Brush.Border" po:Freeze="True" Color="#E3E6EC" />
+    <SolidColorBrush x:Key="SUI.Brush.BorderSubtle" po:Freeze="True" Color="#ECEEF2" />
+    <SolidColorBrush x:Key="SUI.Brush.BorderHover" po:Freeze="True" Color="#C3C8D2" />
+    <SolidColorBrush x:Key="SUI.Brush.ControlBorderBottom" po:Freeze="True" Color="#C6CCD6" />
     <SolidColorBrush x:Key="SUI.Brush.Focus" po:Freeze="True" Color="#0F6CBD" />
+    <SolidColorBrush x:Key="SUI.Brush.FocusOuter" po:Freeze="True" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SUI.Brush.Shadow" po:Freeze="True" Color="#000000" />
 
-    <!-- 交互状态底色 -->
-    <SolidColorBrush x:Key="SUI.Brush.Hover" po:Freeze="True" Color="#F0F0F0" />
-    <SolidColorBrush x:Key="SUI.Brush.Pressed" po:Freeze="True" Color="#E0E0E0" />
-    <SolidColorBrush x:Key="SUI.Brush.Selected" po:Freeze="True" Color="#E5F1FB" />
-    <SolidColorBrush x:Key="SUI.Brush.Disabled" po:Freeze="True" Color="#F5F5F5" />
+    <!-- 交互状态底色与半透明叠加层 -->
+    <SolidColorBrush x:Key="SUI.Brush.Hover" po:Freeze="True" Color="#F3F4F6" />
+    <SolidColorBrush x:Key="SUI.Brush.Pressed" po:Freeze="True" Color="#E6E8ED" />
+    <SolidColorBrush x:Key="SUI.Brush.Selected" po:Freeze="True" Color="#EBF3FC" />
+    <SolidColorBrush x:Key="SUI.Brush.Disabled" po:Freeze="True" Color="#F5F6F8" />
+    <SolidColorBrush x:Key="SUI.Brush.OverlayHover" po:Freeze="True" Color="#0B000000" />
+    <SolidColorBrush x:Key="SUI.Brush.OverlayPressed" po:Freeze="True" Color="#16000000" />
+    <SolidColorBrush x:Key="SUI.Brush.OverlayDarkHover" po:Freeze="True" Color="#12000000" />
+    <SolidColorBrush x:Key="SUI.Brush.OverlayDarkPressed" po:Freeze="True" Color="#26000000" />
+    <SolidColorBrush x:Key="SUI.Brush.ShineOverlay" po:Freeze="True" Color="#24FFFFFF" />
+    <SolidColorBrush x:Key="SUI.Brush.ScrollBarThumb" po:Freeze="True" Color="#33000000" />
+    <SolidColorBrush x:Key="SUI.Brush.ScrollBarThumbHover" po:Freeze="True" Color="#59000000" />
 
     <!-- 状态色 -->
     <SolidColorBrush x:Key="SUI.Brush.Success" po:Freeze="True" Color="#107C10" />
-    <SolidColorBrush x:Key="SUI.Brush.SuccessHover" po:Freeze="True" Color="#0E6F0E" />
-    <SolidColorBrush x:Key="SUI.Brush.SuccessPressed" po:Freeze="True" Color="#0B5A0B" />
-    <SolidColorBrush x:Key="SUI.Brush.Warning" po:Freeze="True" Color="#BC4B09" />
-    <SolidColorBrush x:Key="SUI.Brush.Danger" po:Freeze="True" Color="#C50F1F" />
-    <SolidColorBrush x:Key="SUI.Brush.DangerHover" po:Freeze="True" Color="#A4262C" />
-    <SolidColorBrush x:Key="SUI.Brush.DangerPressed" po:Freeze="True" Color="#751D24" />
+    <SolidColorBrush x:Key="SUI.Brush.SuccessHover" po:Freeze="True" Color="#0D6B0D" />
+    <SolidColorBrush x:Key="SUI.Brush.SuccessPressed" po:Freeze="True" Color="#0A540A" />
+    <SolidColorBrush x:Key="SUI.Brush.Warning" po:Freeze="True" Color="#C45100" />
+    <SolidColorBrush x:Key="SUI.Brush.Danger" po:Freeze="True" Color="#C42B1C" />
+    <SolidColorBrush x:Key="SUI.Brush.DangerHover" po:Freeze="True" Color="#A82418" />
+    <SolidColorBrush x:Key="SUI.Brush.DangerPressed" po:Freeze="True" Color="#871C12" />
     <SolidColorBrush x:Key="SUI.Brush.Info" po:Freeze="True" Color="#0F6CBD" />
 
-    <!-- 语义浅色背景，与对应语义文字配对。 -->
-    <SolidColorBrush x:Key="SUI.Brush.SuccessSubtle" po:Freeze="True" Color="#EDF7ED" />
-    <SolidColorBrush x:Key="SUI.Brush.WarningSubtle" po:Freeze="True" Color="#FFF4E5" />
-    <SolidColorBrush x:Key="SUI.Brush.DangerSubtle" po:Freeze="True" Color="#FDE7E9" />
-    <SolidColorBrush x:Key="SUI.Brush.InfoSubtle" po:Freeze="True" Color="#E5F1FB" />
-    <SolidColorBrush x:Key="SUI.Brush.NeutralSubtle" po:Freeze="True" Color="#F0F0F0" />
+    <!-- 语义浅色背景与柔化描边，与对应语义文字配对。 -->
+    <SolidColorBrush x:Key="SUI.Brush.SuccessSubtle" po:Freeze="True" Color="#EEF7F0" />
+    <SolidColorBrush x:Key="SUI.Brush.WarningSubtle" po:Freeze="True" Color="#FFF5E6" />
+    <SolidColorBrush x:Key="SUI.Brush.DangerSubtle" po:Freeze="True" Color="#FDECEE" />
+    <SolidColorBrush x:Key="SUI.Brush.InfoSubtle" po:Freeze="True" Color="#EBF3FC" />
+    <SolidColorBrush x:Key="SUI.Brush.NeutralSubtle" po:Freeze="True" Color="#F2F4F7" />
+
+    <SolidColorBrush x:Key="SUI.Brush.SuccessSubtleBorder" po:Freeze="True" Color="#B8DEC0" />
+    <SolidColorBrush x:Key="SUI.Brush.WarningSubtleBorder" po:Freeze="True" Color="#F2D2A2" />
+    <SolidColorBrush x:Key="SUI.Brush.DangerSubtleBorder" po:Freeze="True" Color="#F0B9BF" />
+    <SolidColorBrush x:Key="SUI.Brush.InfoSubtleBorder" po:Freeze="True" Color="#B4D4F4" />
 
     <!-- 语义浅色交互态（Subtle 按钮悬停与按下） -->
-    <SolidColorBrush x:Key="SUI.Brush.InfoSubtleHover" po:Freeze="True" Color="#D3E7FA" />
-    <SolidColorBrush x:Key="SUI.Brush.InfoSubtlePressed" po:Freeze="True" Color="#C0DCF7" />
-    <SolidColorBrush x:Key="SUI.Brush.SuccessSubtleHover" po:Freeze="True" Color="#DCEFE0" />
-    <SolidColorBrush x:Key="SUI.Brush.SuccessSubtlePressed" po:Freeze="True" Color="#CBE6CE" />
-    <SolidColorBrush x:Key="SUI.Brush.WarningSubtleHover" po:Freeze="True" Color="#FDE8CC" />
-    <SolidColorBrush x:Key="SUI.Brush.WarningSubtlePressed" po:Freeze="True" Color="#FADBB0" />
-    <SolidColorBrush x:Key="SUI.Brush.DangerSubtleHover" po:Freeze="True" Color="#FAD4D8" />
-    <SolidColorBrush x:Key="SUI.Brush.DangerSubtlePressed" po:Freeze="True" Color="#F6BFC5" />
+    <SolidColorBrush x:Key="SUI.Brush.InfoSubtleHover" po:Freeze="True" Color="#DCEAF9" />
+    <SolidColorBrush x:Key="SUI.Brush.InfoSubtlePressed" po:Freeze="True" Color="#CAE0F7" />
+    <SolidColorBrush x:Key="SUI.Brush.SuccessSubtleHover" po:Freeze="True" Color="#E0F0E3" />
+    <SolidColorBrush x:Key="SUI.Brush.SuccessSubtlePressed" po:Freeze="True" Color="#CFE8D4" />
+    <SolidColorBrush x:Key="SUI.Brush.WarningSubtleHover" po:Freeze="True" Color="#FDEBD0" />
+    <SolidColorBrush x:Key="SUI.Brush.WarningSubtlePressed" po:Freeze="True" Color="#FADDB3" />
+    <SolidColorBrush x:Key="SUI.Brush.DangerSubtleHover" po:Freeze="True" Color="#FAD9DC" />
+    <SolidColorBrush x:Key="SUI.Brush.DangerSubtlePressed" po:Freeze="True" Color="#F5C4C9" />
 </ResourceDictionary>

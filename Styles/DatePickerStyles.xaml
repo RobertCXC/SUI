@@ -13,7 +13,7 @@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Height" Value="{StaticResource SUI.Control.CalendarDaySize}" />
         <Setter Property="MinWidth" Value="{StaticResource SUI.Control.CalendarDaySize}" />
-        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="Padding" Value="8,0" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="FontFamily" Value="{StaticResource SUI.Font.Family}" />
@@ -22,21 +22,41 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border x:Name="Chrome"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{StaticResource SUI.Radius.Control}"
-                            SnapsToDevicePixels="True">
+                    <Grid SnapsToDevicePixels="True">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="HoverOverlay"
+                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center" />
-                    </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsMouseOver" Value="True" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.11" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                            <MultiTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.ExitActions>
                         </MultiTrigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
@@ -92,6 +112,11 @@
                                 BorderBrush="Transparent"
                                 BorderThickness="{StaticResource SUI.Border.Thickness}"
                                 CornerRadius="{StaticResource SUI.Radius.Control}" />
+                        <Border x:Name="HoverOverlay"
+                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                IsHitTestVisible="False"
+                                Opacity="0" />
                         <ContentPresenter x:Name="NormalText"
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
@@ -118,7 +143,20 @@
                                 <Condition Property="IsSelected" Value="False" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.10" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                            <MultiTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.13" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.ExitActions>
                         </MultiTrigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Accent}" />
@@ -200,7 +238,7 @@
                                        VerticalAlignment="Center"
                                        FontFamily="{StaticResource SUI.Font.Family}"
                                        FontSize="{StaticResource SUI.Font.Size.Caption}"
-                                       FontWeight="SemiBold"
+                                       FontWeight="Medium"
                                        Foreground="{StaticResource SUI.Brush.TextSecondary}"
                                        Text="{Binding}" />
                         </DataTemplate>
@@ -251,7 +289,7 @@
                             <Border Grid.Row="1"
                                     Height="{StaticResource SUI.Border.StrokeThickness}"
                                     Margin="0,0,0,4"
-                                    Background="{StaticResource SUI.Brush.Border}" />
+                                    Background="{StaticResource SUI.Brush.BorderSubtle}" />
 
                             <Grid x:Name="PART_MonthView" Grid.Row="2" Visibility="Visible">
                                 <Grid.ColumnDefinitions>
@@ -328,12 +366,18 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Calendar}">
-                    <Grid Margin="8,0,8,12" SnapsToDevicePixels="True">
+                    <Grid Margin="{StaticResource SUI.Space.PopupMargin}"
+                          RenderOptions.ClearTypeHint="Enabled"
+                          SnapsToDevicePixels="True">
                         <Border Background="{TemplateBinding Background}"
                                 CornerRadius="{StaticResource SUI.Radius.Panel}"
                                 IsHitTestVisible="False">
                             <Border.Effect>
-                                <DropShadowEffect BlurRadius="10" Direction="270" Opacity="0.14" ShadowDepth="2" />
+                                <DropShadowEffect BlurRadius="12"
+                                                  Direction="270"
+                                                  ShadowDepth="3"
+                                                  Opacity="0.14"
+                                                  Color="{Binding Path=Color, Source={StaticResource SUI.Brush.Shadow}}" />
                             </Border.Effect>
                         </Border>
                         <StackPanel x:Name="PART_Root" HorizontalAlignment="Center">
@@ -359,7 +403,7 @@
         <Setter Property="FontFamily" Value="{StaticResource SUI.Font.Family}" />
         <Setter Property="FontSize" Value="{StaticResource SUI.Font.Size.Body}" />
         <Setter Property="SelectionBrush" Value="{StaticResource SUI.Brush.Accent}" />
-        <Setter Property="SelectionOpacity" Value="0.3" />
+        <Setter Property="SelectionOpacity" Value="0.24" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
@@ -369,13 +413,13 @@
                                    Margin="{TemplateBinding Padding}"
                                    Padding="{StaticResource SUI.Space.PlaceholderInset}"
                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                   Foreground="{StaticResource SUI.Brush.TextDisabled}"
+                                   Foreground="{StaticResource SUI.Brush.TextPlaceholder}"
                                    IsHitTestVisible="False"
                                    Text="{Binding Path=(local:TextBoxAssist.PlaceholderText), RelativeSource={RelativeSource AncestorType={x:Type DatePicker}}, TargetNullValue='选择日期'}"
                                    TextTrimming="CharacterEllipsis"
                                    Visibility="Collapsed" />
                         <ScrollViewer x:Name="PART_ContentHost"
-                                      Margin="{TemplateBinding Padding}"
+                                      Margin="0"
                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                       HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                       SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -403,22 +447,41 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border x:Name="Chrome"
-                            Margin="2"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{StaticResource SUI.Radius.Control}"
-                            SnapsToDevicePixels="True">
+                    <Grid Margin="2" SnapsToDevicePixels="True">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="{StaticResource SUI.Radius.CheckBox}"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="HoverOverlay"
+                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                CornerRadius="{StaticResource SUI.Radius.CheckBox}"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    FontFamily="{StaticResource SUI.Font.Icon}"
                                    FontSize="{StaticResource SUI.Font.Size.Body}"
                                    Foreground="{TemplateBinding Foreground}"
                                    Text="&#xE787;" />
-                    </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.11" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Pressed}" />
@@ -438,7 +501,7 @@
     </ControlTemplate>
 
     <Style TargetType="{x:Type DatePicker}">
-        <Setter Property="Background" Value="{StaticResource SUI.Brush.Surface}" />
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.ControlFill}" />
         <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
         <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
         <Setter Property="BorderThickness" Value="{StaticResource SUI.Border.Thickness}" />
@@ -453,51 +516,66 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type DatePicker}">
-                    <Border x:Name="Chrome"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource SUI.Radius.Control}"
-                            SnapsToDevicePixels="True">
-                        <Grid x:Name="PART_Root">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
+                    <Grid SnapsToDevicePixels="True">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                SnapsToDevicePixels="True">
+                            <Grid x:Name="PART_Root">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
 
-                            <DatePickerTextBox x:Name="PART_TextBox"
-                                               Grid.Column="0"
-                                               Padding="{TemplateBinding Padding}"
-                                               Focusable="{TemplateBinding Focusable}"
-                                               Foreground="{TemplateBinding Foreground}"
-                                               FontFamily="{TemplateBinding FontFamily}"
-                                               FontSize="{TemplateBinding FontSize}"
-                                               VerticalContentAlignment="Center" />
+                                <DatePickerTextBox x:Name="PART_TextBox"
+                                                   Grid.Column="0"
+                                                   Padding="{TemplateBinding Padding}"
+                                                   Focusable="{TemplateBinding Focusable}"
+                                                   Foreground="{TemplateBinding Foreground}"
+                                                   FontFamily="{TemplateBinding FontFamily}"
+                                                   FontSize="{TemplateBinding FontSize}"
+                                                   VerticalContentAlignment="Center" />
 
-                            <Button x:Name="PART_Button"
-                                    Grid.Column="1"
-                                    AutomationProperties.Name="打开日历"
-                                    Style="{StaticResource SUI.DatePicker.DropDownButtonStyle}" />
+                                <Button x:Name="PART_Button"
+                                        Grid.Column="1"
+                                        AutomationProperties.Name="打开日历"
+                                        Style="{StaticResource SUI.DatePicker.DropDownButtonStyle}" />
 
-                            <Border x:Name="FocusBottom"
-                                    Grid.ColumnSpan="2"
-                                    Height="2"
-                                    Margin="{StaticResource SUI.Border.Thickness}"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Bottom"
-                                    Background="{StaticResource SUI.Brush.Accent}"
-                                    IsHitTestVisible="False"
-                                    Visibility="Collapsed" />
+                                <Popup x:Name="PART_Popup"
+                                       AllowsTransparency="True"
+                                       HorizontalOffset="-10"
+                                       Placement="Bottom"
+                                       PlacementTarget="{Binding ElementName=Chrome}"
+                                       PopupAnimation="Fade"
+                                       StaysOpen="False"
+                                       VerticalOffset="0" />
+                            </Grid>
+                        </Border>
 
-                            <Popup x:Name="PART_Popup"
-                                   AllowsTransparency="True"
-                                   HorizontalOffset="-8"
-                                   Placement="Bottom"
-                                   PlacementTarget="{Binding ElementName=Chrome}"
-                                   StaysOpen="False"
-                                   VerticalOffset="4" />
-                        </Grid>
-                    </Border>
+                        <Border x:Name="BottomLip"
+                                BorderBrush="{StaticResource SUI.Brush.ControlBorderBottom}"
+                                BorderThickness="0,0,0,1"
+                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                IsHitTestVisible="False"
+                                SnapsToDevicePixels="True" />
+
+                        <Border x:Name="FocusBottom"
+                                Height="2"
+                                Margin="1,0,1,0"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Bottom"
+                                Background="{StaticResource SUI.Brush.Accent}"
+                                CornerRadius="0,0,5,5"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                RenderTransformOrigin="0.5,1">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="FocusScale" ScaleX="1" ScaleY="1" />
+                            </Border.RenderTransform>
+                        </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
@@ -511,13 +589,29 @@
                                 <Condition Property="IsKeyboardFocusWithin" Value="True" />
                                 <Condition Property="IsEnabled" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="FocusBottom" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="FocusBottom" Property="Opacity" Value="1" />
+                            <Setter TargetName="BottomLip" Property="BorderBrush" Value="Transparent" />
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderHover}" />
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="FocusBottom" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.12" FillBehavior="Stop" />
+                                        <DoubleAnimation Storyboard.TargetName="FocusScale" Storyboard.TargetProperty="ScaleX" From="0.25" To="1" Duration="0:0:0.18" FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
                         </MultiTrigger>
                         <Trigger Property="IsDropDownOpen" Value="True">
-                            <Setter TargetName="FocusBottom" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="FocusBottom" Property="Opacity" Value="1" />
+                            <Setter TargetName="BottomLip" Property="BorderBrush" Value="Transparent" />
                         </Trigger>
                         <Trigger Property="Validation.HasError" Value="True">
                             <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
+                            <Setter TargetName="BottomLip" Property="BorderBrush" Value="{StaticResource SUI.Brush.Danger}" />
                             <Setter TargetName="FocusBottom" Property="Background" Value="{StaticResource SUI.Brush.Danger}" />
                         </Trigger>
                         <Trigger Property="MinHeight" Value="{StaticResource SUI.Control.Height.Compact}">
@@ -525,9 +619,10 @@
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
+                            <Setter TargetName="BottomLip" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
-                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
-                            <Setter TargetName="FocusBottom" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
+                            <Setter TargetName="FocusBottom" Property="Opacity" Value="0" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

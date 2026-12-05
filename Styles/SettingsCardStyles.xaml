@@ -49,7 +49,7 @@
                                 <TextBlock x:Name="TitleText"
                                            FontFamily="{TemplateBinding FontFamily}"
                                            FontSize="{TemplateBinding FontSize}"
-                                           FontWeight="SemiBold"
+                                           FontWeight="Medium"
                                            Foreground="{TemplateBinding Foreground}"
                                            Text="{TemplateBinding Title}"
                                            TextWrapping="Wrap" />
@@ -90,6 +90,7 @@
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
                             <Setter TargetName="CardBorder" Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
+                            <Setter TargetName="CardBorder" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
                             <Setter TargetName="IconText" Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
                             <Setter TargetName="DescriptionText" Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
                         </Trigger>

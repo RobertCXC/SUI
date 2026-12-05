@@ -9,58 +9,85 @@
 
     <Geometry x:Key="SUITreeFolderIconGeometry">M 3,5 C 3,3.895 3.895,3 5,3 H 9 L 11,5 H 19 C 20.105,5 21,5.895 21,7 V 17 C 21,18.105 20.105,19 19,19 H 5 C 3.895,19 3,18.105 3,17 Z</Geometry>
     <Geometry x:Key="SUITreeLeafIconGeometry">M 5,3 H 19 C 20.105,3 21,3.895 21,5 V 19 C 21,20.105 21,21 19,21 H 5 C 3.895,21 3,20.105 3,19 V 5 C 3,3.895 3.895,3 5,3 Z M 7,7 H 17 V 9 H 7 Z M 7,11 H 15 V 13 H 7 Z M 7,15 H 12 V 17 H 7 Z</Geometry>
-    <Geometry x:Key="SUITreeChevronRightGeometry">M 8,5 L 14,11 L 8,17</Geometry>
-    <Geometry x:Key="SUITreeChevronDownGeometry">M 5,8 L 11,14 L 17,8</Geometry>
+    <Geometry x:Key="SUITreeChevronGeometry">M 1,0 L 5,4 L 1,8</Geometry>
 
     <Style x:Key="SUITreeExpanderStyle" TargetType="{x:Type ToggleButton}">
         <Setter Property="Width" Value="22" />
+        <Setter Property="Height" Value="22" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
                     <Grid Background="Transparent" SnapsToDevicePixels="True">
-                        <Path x:Name="RightChevron"
-                              Width="8"
-                              Height="12"
+                        <Path x:Name="Chevron"
+                              Width="5"
+                              Height="8"
                               HorizontalAlignment="Center"
                               VerticalAlignment="Center"
-                              Data="{StaticResource SUITreeChevronRightGeometry}"
+                              Data="{StaticResource SUITreeChevronGeometry}"
                               Fill="Transparent"
+                              RenderTransformOrigin="0.5,0.5"
                               Stretch="Fill"
                               Stroke="{StaticResource SUI.Brush.TextSecondary}"
                               StrokeEndLineCap="Round"
                               StrokeLineJoin="Round"
                               StrokeStartLineCap="Round"
-                              StrokeThickness="1.5" />
-                        <Path x:Name="DownChevron"
-                              Width="12"
-                              Height="8"
-                              HorizontalAlignment="Center"
-                              VerticalAlignment="Center"
-                              Data="{StaticResource SUITreeChevronDownGeometry}"
-                              Fill="Transparent"
-                              Stretch="Fill"
-                              Stroke="{StaticResource SUI.Brush.Accent}"
-                              StrokeEndLineCap="Round"
-                              StrokeLineJoin="Round"
-                              StrokeStartLineCap="Round"
-                              StrokeThickness="1.5"
-                              Visibility="Collapsed" />
+                              StrokeThickness="1.5">
+                            <Path.RenderTransform>
+                                <RotateTransform x:Name="ChevronRotation" Angle="0" />
+                            </Path.RenderTransform>
+                        </Path>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="RightChevron" Property="Visibility" Value="Collapsed" />
-                            <Setter TargetName="DownChevron" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Chevron" Property="Stroke" Value="{StaticResource SUI.Brush.Accent}" />
+                            <Setter TargetName="Chevron" Property="RenderTransform">
+                                <Setter.Value>
+                                    <RotateTransform Angle="90" />
+                                </Setter.Value>
+                            </Setter>
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Chevron"
+                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                         From="0"
+                                                         To="90"
+                                                         Duration="0:0:0.16"
+                                                         FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Chevron"
+                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                         From="90"
+                                                         To="0"
+                                                         Duration="0:0:0.16"
+                                                         FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="RightChevron" Property="Stroke" Value="{StaticResource SUI.Brush.Accent}" />
+                            <Setter TargetName="Chevron" Property="Stroke" Value="{StaticResource SUI.Brush.Accent}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="RightChevron" Property="Stroke" Value="{StaticResource SUI.Brush.TextDisabled}" />
-                            <Setter TargetName="DownChevron" Property="Stroke" Value="{StaticResource SUI.Brush.TextDisabled}" />
+                            <Setter TargetName="Chevron" Property="Stroke" Value="{StaticResource SUI.Brush.TextDisabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -90,7 +117,7 @@
 
                         <Border x:Name="ItemBorder"
                                 Grid.Row="0"
-                                Margin="0,2,4,2"
+                                Margin="0,1.5,4,1.5"
                                 Padding="0"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
@@ -99,19 +126,36 @@
                                 SnapsToDevicePixels="True">
                             <Grid MinHeight="{TemplateBinding MinHeight}">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="3" />
+                                    <ColumnDefinition Width="4" />
                                     <ColumnDefinition Width="22" />
-                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="22" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
+
+                                <Border x:Name="HoverOverlay"
+                                        Grid.ColumnSpan="4"
+                                        Background="{StaticResource SUI.Brush.OverlayHover}"
+                                        CornerRadius="{Binding RelativeSource={RelativeSource AncestorType={x:Type TreeView}}, Path=(sui:TreeStyles.ItemCornerRadius)}"
+                                        IsHitTestVisible="False"
+                                        Opacity="0"
+                                        SnapsToDevicePixels="True" />
 
                                 <Border x:Name="SelectionIndicator"
                                         Grid.Column="0"
                                         Width="3"
+                                        Height="16"
+                                        Margin="1,0,0,0"
                                         HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
                                         Background="{StaticResource SUI.Brush.Accent}"
-                                        CornerRadius="{StaticResource SUI.Radius.Control}"
-                                        Visibility="Collapsed" />
+                                        CornerRadius="1.5"
+                                        IsHitTestVisible="False"
+                                        Opacity="0"
+                                        RenderTransformOrigin="0.5,0.5">
+                                    <Border.RenderTransform>
+                                        <ScaleTransform x:Name="IndicatorScale" ScaleX="1" ScaleY="1" />
+                                    </Border.RenderTransform>
+                                </Border>
 
                                 <ToggleButton x:Name="Expander"
                                               Grid.Column="1"
@@ -155,9 +199,9 @@
                               Margin="0"
                               Visibility="Collapsed">
                             <Border Width="1"
-                                    Margin="16,0,0,0"
+                                    Margin="15,0,0,0"
                                     HorizontalAlignment="Left"
-                                    Background="{StaticResource SUI.Brush.Border}" />
+                                    Background="{StaticResource SUI.Brush.BorderSubtle}" />
                             <ItemsPresenter Margin="18,0,4,0" />
                         </Grid>
                     </Grid>
@@ -172,14 +216,43 @@
                         <Trigger Property="IsExpanded" Value="True">
                             <Setter TargetName="ChildrenContainer" Property="Visibility" Value="Visible" />
                         </Trigger>
-                        <Trigger SourceName="ItemBorder" Property="IsMouseOver" Value="True">
-                            <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
-                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition SourceName="ItemBorder" Property="IsMouseOver" Value="True" />
+                                <Condition Property="IsEnabled" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                            <MultiTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.ExitActions>
+                        </MultiTrigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource SUI.Brush.Selected}" />
-                            <Setter TargetName="SelectionIndicator" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="HeaderHost" Property="TextElement.FontWeight" Value="SemiBold" />
+                            <Setter TargetName="SelectionIndicator" Property="Opacity" Value="1" />
+                            <Setter TargetName="HeaderHost" Property="TextElement.FontWeight" Value="Medium" />
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="SelectionIndicator" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.14" FillBehavior="Stop" />
+                                        <DoubleAnimation Storyboard.TargetName="IndicatorScale" Storyboard.TargetProperty="ScaleY" From="0.4" To="1" Duration="0:0:0.16" FillBehavior="Stop">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource SUI.Brush.Focus}" />
@@ -187,7 +260,7 @@
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
-                            <Setter TargetName="SelectionIndicator" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="SelectionIndicator" Property="Opacity" Value="0" />
                             <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>

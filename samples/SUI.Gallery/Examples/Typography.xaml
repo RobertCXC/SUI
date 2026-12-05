@@ -8,50 +8,130 @@
     UseLayoutRounding="True"
     SnapsToDevicePixels="True">
     <UserControl.Resources>
-        <Style
-            x:Key="Example.Muted"
-            TargetType="TextBlock">
-            <Setter
-                Property="Foreground"
-                Value="{StaticResource SUI.Brush.TextSecondary}" />
-            <Setter
-                Property="FontSize"
-                Value="{StaticResource SUI.Font.Size.Caption}" />
-            <Setter
-                Property="TextWrapping"
-                Value="Wrap" />
+        <Style x:Key="Example.SpecKey" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource SUI.Brush.TextSecondary}" />
+            <Setter Property="FontFamily" Value="{StaticResource SUI.Font.Mono}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Example.RowDivider" TargetType="Border">
+            <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Padding" Value="0,10" />
         </Style>
     </UserControl.Resources>
+
     <StackPanel>
-        <TextBlock
-            Text="标题 / Small UI. Sharp Experience."
-            FontSize="{StaticResource SUI.Font.Size.Title}"
-            FontWeight="SemiBold" />
-        <TextBlock
-            Text="标题 · 16 px"
-            Style="{StaticResource Example.Muted}"
-            Margin="0,4,0,20" />
-        <TextBlock
-            Text="正文 / 用小而可靠的组件，构建桌面体验。"
-            FontSize="{StaticResource SUI.Font.Size.Body}" />
-        <TextBlock
-            Text="正文 · 13 px"
-            Style="{StaticResource Example.Muted}"
-            Margin="0,4,0,20" />
-        <TextBlock
-            Text="辅助说明 / 最后同步于今天 09:41"
-            FontSize="{StaticResource SUI.Font.Size.Caption}"
-            Foreground="{StaticResource SUI.Brush.TextSecondary}" />
-        <TextBlock
-            Text="辅助说明 · 12 px"
-            Style="{StaticResource Example.Muted}"
-            Margin="0,4,0,20" />
-        <TextBlock
-            Text="09:41:28  /  2026-10-17"
-            FontFamily="{StaticResource SUI.Font.Mono}" />
-        <TextBlock
-            Text="等宽数字 · 时间与编号"
-            Style="{StaticResource Example.Muted}"
-            Margin="0,4,0,0" />
+        <Border Style="{StaticResource Example.RowDivider}" Padding="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Display · 28 px SemiBold" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Text="SUI.Font.Size.Display" Style="{StaticResource Example.SpecKey}" Margin="0,2,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="SUI Design System" FontSize="{StaticResource SUI.Font.Size.Display}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <Border Style="{StaticResource Example.RowDivider}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="PageTitle · 22 px SemiBold" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Text="SUI.Font.Size.PageTitle" Style="{StaticResource Example.SpecKey}" Margin="0,2,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="页面主标题与工作区概览" FontSize="{StaticResource SUI.Font.Size.PageTitle}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <Border Style="{StaticResource Example.RowDivider}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Title · 16 px SemiBold" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Text="SUI.Font.Size.Title" Style="{StaticResource Example.SpecKey}" Margin="0,2,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="分组标题 / Small UI. Sharp Experience." FontSize="{StaticResource SUI.Font.Size.Title}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <Border Style="{StaticResource Example.RowDivider}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Subtitle · 14 px Medium" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Text="SUI.Font.Size.Subtitle" Style="{StaticResource Example.SpecKey}" Margin="0,2,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="容器小标题与卡片主标题（SUI.Text.Subtitle）" FontSize="{StaticResource SUI.Font.Size.Subtitle}" FontWeight="Medium" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <Border Style="{StaticResource Example.RowDivider}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Body · 13 px Regular" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Text="SUI.Font.Size.Body" Style="{StaticResource Example.SpecKey}" Margin="0,2,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="常规正文、按钮标签与输入框文字均默认使用 13 px。" FontSize="{StaticResource SUI.Font.Size.Body}" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <Border Style="{StaticResource Example.RowDivider}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Caption · 12 px Regular" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Text="SUI.Font.Size.Caption" Style="{StaticResource Example.SpecKey}" Margin="0,2,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="辅助说明、表头文字与标签页头部 · 最后同步于 09:41" FontSize="{StaticResource SUI.Font.Size.Caption}" Foreground="{StaticResource SUI.Brush.TextSecondary}" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <Border Style="{StaticResource Example.RowDivider}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Micro · 10 px Medium" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Text="SUI.Font.Size.Micro" Style="{StaticResource Example.SpecKey}" Margin="0,2,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="SUI · COMPACT INDICATOR · 10 PX" FontSize="{StaticResource SUI.Font.Size.Micro}" FontWeight="Medium" Foreground="{StaticResource SUI.Brush.TextSecondary}" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <Border Padding="0,12,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Mono · 等宽数字与代码" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Text="SUI.Font.Mono" Style="{StaticResource Example.SpecKey}" Margin="0,2,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="09:41:28  ·  #0F6CBD  ·  40000200  ·  2026-12-05" FontFamily="{StaticResource SUI.Font.Mono}" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
     </StackPanel>
 </UserControl>

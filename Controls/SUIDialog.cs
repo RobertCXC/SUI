@@ -8,6 +8,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
 
 namespace SUI;
@@ -195,21 +196,63 @@ public class SUIDialog : Window
     {
         var panelRadius = (CornerRadius)FindResource("SUI.Radius.Panel");
         var borderBrush = (Brush)FindResource("SUI.Brush.Border");
+        var subtleBorderBrush = (Brush)FindResource("SUI.Brush.BorderSubtle");
+        var surfaceBrush = (Brush)FindResource("SUI.Brush.Surface");
+        var shadowMargin = new Thickness(16);
+
+        var shadowLayer = new Border
+        {
+            Background = surfaceBrush,
+            CornerRadius = panelRadius,
+            IsHitTestVisible = false,
+            Effect = new DropShadowEffect
+            {
+                BlurRadius = 18,
+                Direction = 270,
+                ShadowDepth = 4,
+                Opacity = 0.16,
+                Color = Colors.Black,
+            },
+        };
+
         var rootBorder = new Border
         {
-            Background = (Brush)FindResource("SUI.Brush.Surface"),
+            Background = surfaceBrush,
             BorderBrush = borderBrush,
             BorderThickness = (Thickness)FindResource("SUI.Border.Thickness"),
             CornerRadius = panelRadius,
-            Margin = new Thickness(12),
             SnapsToDevicePixels = true,
-            Effect = new DropShadowEffect
+        };
+        RenderOptions.SetClearTypeHint(rootBorder, ClearTypeHint.Enabled);
+
+        var dialogScale = new ScaleTransform(1, 1);
+        var dialogFrame = new Grid
+        {
+            Margin = shadowMargin,
+            RenderTransformOrigin = new Point(0.5, 0.5),
+            RenderTransform = dialogScale,
+            SnapsToDevicePixels = true,
+        };
+        dialogFrame.Children.Add(shadowLayer);
+        dialogFrame.Children.Add(rootBorder);
+        dialogFrame.Loaded += (_, _) =>
+        {
+            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+            dialogFrame.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(140))
             {
-                BlurRadius = 12,
-                ShadowDepth = 3,
-                Opacity = 0.18,
-                Color = borderBrush is SolidColorBrush scb ? scb.Color : Colors.Black,
-            },
+                EasingFunction = ease,
+                FillBehavior = FillBehavior.Stop,
+            });
+            dialogScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.97, 1, TimeSpan.FromMilliseconds(160))
+            {
+                EasingFunction = ease,
+                FillBehavior = FillBehavior.Stop,
+            });
+            dialogScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.97, 1, TimeSpan.FromMilliseconds(160))
+            {
+                EasingFunction = ease,
+                FillBehavior = FillBehavior.Stop,
+            });
         };
 
         var rootGrid = new Grid();
@@ -311,7 +354,7 @@ public class SUIDialog : Window
         var footerBorder = new Border
         {
             Background = (Brush)FindResource("SUI.Brush.SurfaceAlt"),
-            BorderBrush = borderBrush,
+            BorderBrush = subtleBorderBrush,
             BorderThickness = new Thickness(0, 1, 0, 0),
             CornerRadius = new CornerRadius(0, 0, panelRadius.BottomRight, panelRadius.BottomLeft),
             Padding = new Thickness(20, 12, 20, 12),
@@ -376,11 +419,11 @@ public class SUIDialog : Window
         rootBorder.Child = rootGrid;
         if (!options.CanResize)
         {
-            return rootBorder;
+            return dialogFrame;
         }
 
         var hostGrid = new Grid { SnapsToDevicePixels = true };
-        hostGrid.Children.Add(rootBorder);
+        hostGrid.Children.Add(dialogFrame);
         hostGrid.Children.Add(new System.Windows.Shapes.Path
         {
             Data = Geometry.Parse("M 0,8 L 8,0 M 4,8 L 8,4"),
@@ -390,18 +433,18 @@ public class SUIDialog : Window
             Height = 8,
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Bottom,
-            Margin = new Thickness(0, 0, 16, 16),
+            Margin = new Thickness(0, 0, 20, 20),
             IsHitTestVisible = false,
         });
 
-        AddResizeThumb(hostGrid, -1, 0, HorizontalAlignment.Left, VerticalAlignment.Stretch, 6, double.NaN, new Thickness(9, 18, 0, 18), Cursors.SizeWE);
-        AddResizeThumb(hostGrid, 1, 0, HorizontalAlignment.Right, VerticalAlignment.Stretch, 6, double.NaN, new Thickness(0, 18, 9, 18), Cursors.SizeWE);
-        AddResizeThumb(hostGrid, 0, -1, HorizontalAlignment.Stretch, VerticalAlignment.Top, double.NaN, 6, new Thickness(18, 9, 18, 0), Cursors.SizeNS);
-        AddResizeThumb(hostGrid, 0, 1, HorizontalAlignment.Stretch, VerticalAlignment.Bottom, double.NaN, 6, new Thickness(18, 0, 18, 9), Cursors.SizeNS);
-        AddResizeThumb(hostGrid, -1, -1, HorizontalAlignment.Left, VerticalAlignment.Top, 10, 10, new Thickness(8, 8, 0, 0), Cursors.SizeNWSE);
-        AddResizeThumb(hostGrid, 1, -1, HorizontalAlignment.Right, VerticalAlignment.Top, 10, 10, new Thickness(0, 8, 8, 0), Cursors.SizeNESW);
-        AddResizeThumb(hostGrid, -1, 1, HorizontalAlignment.Left, VerticalAlignment.Bottom, 10, 10, new Thickness(8, 0, 0, 8), Cursors.SizeNESW);
-        AddResizeThumb(hostGrid, 1, 1, HorizontalAlignment.Right, VerticalAlignment.Bottom, 10, 10, new Thickness(0, 0, 8, 8), Cursors.SizeNWSE);
+        AddResizeThumb(hostGrid, -1, 0, HorizontalAlignment.Left, VerticalAlignment.Stretch, 6, double.NaN, new Thickness(13, 22, 0, 22), Cursors.SizeWE);
+        AddResizeThumb(hostGrid, 1, 0, HorizontalAlignment.Right, VerticalAlignment.Stretch, 6, double.NaN, new Thickness(0, 22, 13, 22), Cursors.SizeWE);
+        AddResizeThumb(hostGrid, 0, -1, HorizontalAlignment.Stretch, VerticalAlignment.Top, double.NaN, 6, new Thickness(22, 13, 22, 0), Cursors.SizeNS);
+        AddResizeThumb(hostGrid, 0, 1, HorizontalAlignment.Stretch, VerticalAlignment.Bottom, double.NaN, 6, new Thickness(22, 0, 22, 13), Cursors.SizeNS);
+        AddResizeThumb(hostGrid, -1, -1, HorizontalAlignment.Left, VerticalAlignment.Top, 10, 10, new Thickness(12, 12, 0, 0), Cursors.SizeNWSE);
+        AddResizeThumb(hostGrid, 1, -1, HorizontalAlignment.Right, VerticalAlignment.Top, 10, 10, new Thickness(0, 12, 12, 0), Cursors.SizeNESW);
+        AddResizeThumb(hostGrid, -1, 1, HorizontalAlignment.Left, VerticalAlignment.Bottom, 10, 10, new Thickness(12, 0, 0, 12), Cursors.SizeNESW);
+        AddResizeThumb(hostGrid, 1, 1, HorizontalAlignment.Right, VerticalAlignment.Bottom, 10, 10, new Thickness(0, 0, 12, 12), Cursors.SizeNWSE);
 
         return hostGrid;
     }

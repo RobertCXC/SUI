@@ -9,7 +9,7 @@
     </ResourceDictionary.MergedDictionaries>
 
     <Style TargetType="{x:Type local:SUIDropDownButton}">
-        <Setter Property="Background" Value="{StaticResource SUI.Brush.Surface}" />
+        <Setter Property="Background" Value="{StaticResource SUI.Brush.ControlFill}" />
         <Setter Property="Foreground" Value="{StaticResource SUI.Brush.Text}" />
         <Setter Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
         <Setter Property="BorderThickness" Value="{StaticResource SUI.Border.Thickness}" />
@@ -43,42 +43,74 @@
                                       IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
                             <ToggleButton.Template>
                                 <ControlTemplate TargetType="{x:Type ToggleButton}">
-                                    <Grid SnapsToDevicePixels="True">
+                                    <Grid RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
+                                        <Grid.RenderTransform>
+                                            <ScaleTransform x:Name="PressScale" ScaleX="1" ScaleY="1" />
+                                        </Grid.RenderTransform>
                                         <Border x:Name="Chrome"
                                                 Background="{TemplateBinding Background}"
                                                 BorderBrush="{TemplateBinding BorderBrush}"
                                                 BorderThickness="{TemplateBinding BorderThickness}"
                                                 CornerRadius="{StaticResource SUI.Radius.Control}"
-                                                SnapsToDevicePixels="True">
-                                            <Grid Margin="{TemplateBinding Padding}"
-                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
-                                                <ContentPresenter x:Name="PART_Content"
-                                                                  Grid.Column="0"
-                                                                  Content="{Binding Content, RelativeSource={RelativeSource AncestorType={x:Type local:SUIDropDownButton}}}"
-                                                                  ContentTemplate="{Binding ContentTemplate, RelativeSource={RelativeSource AncestorType={x:Type local:SUIDropDownButton}}}"
-                                                                  ContentStringFormat="{Binding ContentStringFormat, RelativeSource={RelativeSource AncestorType={x:Type local:SUIDropDownButton}}}"
-                                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                                  RecognizesAccessKey="True"
-                                                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                                <Path x:Name="Chevron"
-                                                      Grid.Column="1"
-                                                      Width="8"
-                                                      Height="4"
-                                                      Margin="8,0,0,0"
-                                                      VerticalAlignment="Center"
-                                                      Data="M 0,0 L 4,4 L 8,0"
-                                                      Fill="Transparent"
-                                                      Stretch="Fill"
-                                                      Stroke="{StaticResource SUI.Brush.TextSecondary}"
-                                                      StrokeThickness="1.5" />
-                                            </Grid>
-                                        </Border>
+                                                SnapsToDevicePixels="True" />
+                                        <Border x:Name="BottomLip"
+                                                BorderBrush="{StaticResource SUI.Brush.ControlBorderBottom}"
+                                                BorderThickness="0,0,0,1"
+                                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                                IsHitTestVisible="False"
+                                                SnapsToDevicePixels="True" />
+                                        <Border x:Name="HoverOverlay"
+                                                Background="{StaticResource SUI.Brush.OverlayHover}"
+                                                BorderBrush="{StaticResource SUI.Brush.BorderHover}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                                IsHitTestVisible="False"
+                                                Opacity="0"
+                                                SnapsToDevicePixels="True" />
+                                        <Border x:Name="PressedOverlay"
+                                                Background="{StaticResource SUI.Brush.OverlayPressed}"
+                                                BorderBrush="{StaticResource SUI.Brush.BorderHover}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="{StaticResource SUI.Radius.Control}"
+                                                IsHitTestVisible="False"
+                                                Opacity="0"
+                                                SnapsToDevicePixels="True" />
+                                        <Grid Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <ContentPresenter x:Name="PART_Content"
+                                                              Grid.Column="0"
+                                                              Content="{Binding Content, RelativeSource={RelativeSource AncestorType={x:Type local:SUIDropDownButton}}}"
+                                                              ContentTemplate="{Binding ContentTemplate, RelativeSource={RelativeSource AncestorType={x:Type local:SUIDropDownButton}}}"
+                                                              ContentStringFormat="{Binding ContentStringFormat, RelativeSource={RelativeSource AncestorType={x:Type local:SUIDropDownButton}}}"
+                                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                              RecognizesAccessKey="True"
+                                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                            <Path x:Name="Chevron"
+                                                  Grid.Column="1"
+                                                  Width="8"
+                                                  Height="4.5"
+                                                  Margin="8,0,0,0"
+                                                  VerticalAlignment="Center"
+                                                  Data="M 0,0 L 4,4 L 8,0"
+                                                  Fill="Transparent"
+                                                  RenderTransformOrigin="0.5,0.5"
+                                                  Stretch="Fill"
+                                                  Stroke="{StaticResource SUI.Brush.TextSecondary}"
+                                                  StrokeEndLineCap="Round"
+                                                  StrokeLineJoin="Round"
+                                                  StrokeStartLineCap="Round"
+                                                  StrokeThickness="1.5">
+                                                <Path.RenderTransform>
+                                                    <RotateTransform x:Name="ChevronRotation" Angle="0" />
+                                                </Path.RenderTransform>
+                                            </Path>
+                                        </Grid>
                                         <Border x:Name="FocusOutline"
                                                 BorderBrush="Transparent"
                                                 BorderThickness="{StaticResource SUI.Border.FocusThickness}"
@@ -95,34 +127,97 @@
                                                 <Condition Property="IsChecked" Value="False" />
                                                 <Condition Property="IsEnabled" Value="True" />
                                             </MultiTrigger.Conditions>
-                                            <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Hover}" />
-                                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderHover}" />
+                                            <MultiTrigger.EnterActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.13" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </MultiTrigger.EnterActions>
+                                            <MultiTrigger.ExitActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.16" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </MultiTrigger.ExitActions>
                                         </MultiTrigger>
                                         <MultiTrigger>
                                             <MultiTrigger.Conditions>
                                                 <Condition Property="IsPressed" Value="True" />
                                                 <Condition Property="IsEnabled" Value="True" />
                                             </MultiTrigger.Conditions>
-                                            <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Pressed}" />
+                                            <MultiTrigger.EnterActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetName="PressedOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
+                                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="0.985" Duration="0:0:0.08" />
+                                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="0.985" Duration="0:0:0.08" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </MultiTrigger.EnterActions>
+                                            <MultiTrigger.ExitActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetName="PressedOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
+                                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.14" />
+                                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.14" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </MultiTrigger.ExitActions>
                                         </MultiTrigger>
                                         <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="BottomLip" Property="Visibility" Value="Collapsed" />
                                             <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Selected}" />
                                             <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.Accent}" />
                                             <Setter TargetName="Chevron" Property="Stroke" Value="{StaticResource SUI.Brush.Accent}" />
                                             <Setter TargetName="Chevron" Property="RenderTransform">
                                                 <Setter.Value>
-                                                    <RotateTransform Angle="180" CenterX="4" CenterY="2" />
+                                                    <RotateTransform Angle="180" />
                                                 </Setter.Value>
                                             </Setter>
+                                            <Trigger.EnterActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetName="Chevron"
+                                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                                         From="0"
+                                                                         To="180"
+                                                                         Duration="0:0:0.16"
+                                                                         FillBehavior="Stop">
+                                                            <DoubleAnimation.EasingFunction>
+                                                                <CubicEase EasingMode="EaseOut" />
+                                                            </DoubleAnimation.EasingFunction>
+                                                        </DoubleAnimation>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </Trigger.EnterActions>
+                                            <Trigger.ExitActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetName="Chevron"
+                                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                                         From="180"
+                                                                         To="0"
+                                                                         Duration="0:0:0.16"
+                                                                         FillBehavior="Stop">
+                                                            <DoubleAnimation.EasingFunction>
+                                                                <CubicEase EasingMode="EaseOut" />
+                                                            </DoubleAnimation.EasingFunction>
+                                                        </DoubleAnimation>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </Trigger.ExitActions>
                                         </Trigger>
                                         <Trigger Property="IsKeyboardFocused" Value="True">
                                             <Setter TargetName="FocusOutline" Property="BorderBrush" Value="{StaticResource SUI.Brush.Focus}" />
                                         </Trigger>
                                         <Trigger Property="IsEnabled" Value="False">
                                             <Setter Property="Cursor" Value="Arrow" />
+                                            <Setter TargetName="BottomLip" Property="Visibility" Value="Collapsed" />
                                             <Setter TargetName="PART_Content" Property="TextElement.Foreground" Value="{StaticResource SUI.Brush.TextDisabled}" />
                                             <Setter TargetName="Chrome" Property="Background" Value="{StaticResource SUI.Brush.Disabled}" />
-                                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.Border}" />
+                                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SUI.Brush.BorderSubtle}" />
                                             <Setter TargetName="Chevron" Property="Stroke" Value="{StaticResource SUI.Brush.TextDisabled}" />
                                         </Trigger>
                                     </ControlTemplate.Triggers>
@@ -149,14 +244,33 @@
                                PopupAnimation="Fade"
                                StaysOpen="False"
                                SnapsToDevicePixels="True">
-                            <Border Style="{StaticResource SUI.Border.Popup}"
-                                    Width="{TemplateBinding DropDownWidth}"
-                                    MinWidth="{TemplateBinding DropDownMinWidth}"
-                                    MaxHeight="{TemplateBinding DropDownMaxHeight}"
-                                    Padding="{TemplateBinding DropDownPadding}">
-                                <ContentPresenter Content="{TemplateBinding DropDownContent}"
-                                                  ContentTemplate="{TemplateBinding DropDownContentTemplate}" />
-                            </Border>
+                            <Grid Margin="{StaticResource SUI.Space.PopupMargin}"
+                                  RenderOptions.ClearTypeHint="Enabled"
+                                  SnapsToDevicePixels="True">
+                                <Border Background="{StaticResource SUI.Brush.Surface}"
+                                        CornerRadius="{StaticResource SUI.Radius.Panel}"
+                                        IsHitTestVisible="False">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="12"
+                                                          Direction="270"
+                                                          ShadowDepth="3"
+                                                          Opacity="0.14"
+                                                          Color="{Binding Path=Color, Source={StaticResource SUI.Brush.Shadow}}" />
+                                    </Border.Effect>
+                                </Border>
+                                <Border Background="{StaticResource SUI.Brush.Surface}"
+                                        BorderBrush="{StaticResource SUI.Brush.Border}"
+                                        BorderThickness="{StaticResource SUI.Border.Thickness}"
+                                        CornerRadius="{StaticResource SUI.Radius.Panel}"
+                                        Width="{TemplateBinding DropDownWidth}"
+                                        MinWidth="{TemplateBinding DropDownMinWidth}"
+                                        MaxHeight="{TemplateBinding DropDownMaxHeight}"
+                                        Padding="{TemplateBinding DropDownPadding}"
+                                        SnapsToDevicePixels="True">
+                                    <ContentPresenter Content="{TemplateBinding DropDownContent}"
+                                                      ContentTemplate="{TemplateBinding DropDownContentTemplate}" />
+                                </Border>
+                            </Grid>
                         </Popup>
                     </Grid>
                     <ControlTemplate.Triggers>
