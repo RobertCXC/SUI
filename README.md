@@ -10,7 +10,7 @@
 
 [GitHub 项目](https://github.com/RobertCXC/SUI) · [在线网页说明书](https://robertcxc.github.io/SUI/) · [NuGet 包](https://www.nuget.org/packages/SUI)
 
-[Markdown 手册](https://github.com/RobertCXC/SUI/blob/main/doc/使用手册.md) · [许可证](https://github.com/RobertCXC/SUI/blob/main/LICENSE)
+[Markdown 手册](https://github.com/RobertCXC/SUI/blob/main/manual/使用手册.md) · [许可证](https://github.com/RobertCXC/SUI/blob/main/LICENSE)
 
 </div>
 
@@ -79,7 +79,7 @@ NuGet 会通过 `PackageReference` 管理包内的 `SUI.dll` 引用。安装后�
 
 ```xml
 <ItemGroup>
-    <ProjectReference Include="..\SUI\SUI.csproj" />
+    <ProjectReference Include="..\SUI\src\SUI\SUI.csproj" />
 </ItemGroup>
 ```
 
@@ -137,7 +137,7 @@ NuGet 会通过 `PackageReference` 管理包内的 `SUI.dll` 引用。安装后�
 
 </div>
 
-手册包含命名空间、控件属性、导航接入、主题资源和常见问题。Markdown 正文位于 [GitHub 上的 `doc/使用手册.md`](https://github.com/RobertCXC/SUI/blob/main/doc/使用手册.md)，在线网页由默认分支上的 GitHub Actions 自动部署。
+手册包含命名空间、控件属性、导航接入、主题资源和常见问题。Markdown 正文位于 [GitHub 上的 `manual/使用手册.md`](https://github.com/RobertCXC/SUI/blob/main/manual/使用手册.md)，在线网页由默认分支上的 GitHub Actions 自动部署。
 
 网页说明书支持章节目录、本地全文搜索、代码复制和文档明暗主题，无需安装前端依赖。克隆仓库后也可以直接打开 `docs/index.html` 离线阅读；该文件由 Markdown 手册生成，请勿手工编辑。
 
@@ -151,8 +151,8 @@ pwsh -File scripts/Build-Docs.ps1 -Check
 ## 🧭 文档导航
 
 - [在线网页说明书](https://robertcxc.github.io/SUI/) —— GitHub Pages 上的在线版本；克隆后也可打开 `docs/index.html` 离线阅读。
-- [使用手册](https://github.com/RobertCXC/SUI/blob/main/doc/使用手册.md) —— 完整接入流程、设计令牌与控件 API（唯一正文源）。
-- [网页说明书维护规范](https://github.com/RobertCXC/SUI/blob/main/doc/网页说明书维护规范.md) —— 生成脚本、链接校验与验收规范。
+- [使用手册](https://github.com/RobertCXC/SUI/blob/main/manual/使用手册.md) —— 完整接入流程、设计令牌与控件 API（唯一正文源）。
+- [网页说明书维护规范](https://github.com/RobertCXC/SUI/blob/main/manual/网页说明书维护规范.md) —— 生成脚本、链接校验与验收规范。
 - [Gallery 示例指南](https://github.com/RobertCXC/SUI/blob/main/samples/SUI.Gallery/README.md) —— 10 个分类专页与本地交互验收清单。
 - [许可证](https://github.com/RobertCXC/SUI/blob/main/LICENSE) —— SUI UI License 1.0 自定义授权条款。
 
@@ -161,21 +161,23 @@ pwsh -File scripts/Build-Docs.ps1 -Check
 ```text
 SUI/
 ├─ .github/workflows/   # 文档站部署与版本发布流程
-├─ Converters/          # WPF 值转换器
-├─ Controls/            # 自定义与增强控件（SUIBadge / SUIInfoBar / SUIToastHost / SUIDialog / SUINumberBox 等）
-├─ Navigation/          # SUINavigationView 与 SUINavigationItem
-├─ Styles/              # WPF 原生控件与附加行为样式资源（含 TextBoxAssist / ComboBoxAssist / TabControlAssist）
-├─ Themes/              # Colors.xaml（颜色画刷）、Metrics.xaml（字体/圆角/间距/尺寸）与 Generic.xaml
-├─ doc/                 # Markdown 使用手册与维护规范
 ├─ docs/                # 自动生成的网页说明书及静态资源
+├─ manual/              # Markdown 使用手册与维护规范
 ├─ samples/
 │  └─ SUI.Gallery/      # 按控件职责分区的 10 专题展示程序（Controls / Pages / Examples）
 ├─ scripts/             # 文档生成脚本与 Release Notes 脚本
-├─ SUICard.xaml(.cs)    # 信息与交互卡片控件
-├─ FileUpload.xaml(.cs) # 本地文件选择与拖放控件
-├─ TimePicker.xaml(.cs) # 时间选择控件
-├─ SUIStyles.xaml       # 宿主应用统一样式入口
-├─ SUI.csproj           # WPF 控件库项目
+├─ src/
+│  └─ SUI/
+│     ├─ Assist/        # 附加行为与辅助类（TextBoxAssist / ComboBoxAssist / TabControlAssist / TreeStyles）
+│     ├─ Controls/      # 自定义与复合控件（SUICard / FileUpload / TimePicker / SUIBadge / SUIDialog 等）
+│     ├─ Converters/    # WPF 值转换器
+│     ├─ Navigation/    # SUINavigationView 与 SUINavigationItem
+│     ├─ Styles/        # WPF 原生与自定义控件样式字典（含 NavigationViewStyles.xaml）
+│     ├─ Themes/        # Colors.xaml（颜色画刷）、Metrics.xaml（字体/圆角/间距/尺寸）与 Generic.xaml
+│     ├─ SUIStyles.xaml # 宿主应用统一样式入口
+│     └─ SUI.csproj     # WPF 控件库项目
+├─ tests/
+│  └─ SUI.TabLayoutChecks/ # Tab 布局 NuGet 回归校验工具
 └─ SUI.slnx             # 控件库与 Gallery 解决方案
 ```
 

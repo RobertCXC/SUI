@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\SUI.csproj" />
+    <ProjectReference Include="..\..\src\SUI\SUI.csproj" />
   </ItemGroup>
 
 </Project>

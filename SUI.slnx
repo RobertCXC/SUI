@@ -2,5 +2,5 @@
   <Folder Name="/samples/">
     <Project Path="samples/SUI.Gallery/SUI.Gallery.csproj" />
   </Folder>
-  <Project Path="SUI.csproj" />
+  <Project Path="src/SUI/SUI.csproj" />
 </Solution>

@@ -1,0 +1,19 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/SUI;component/Themes/Colors.xaml" />
+        <ResourceDictionary Source="/SUI;component/Themes/Metrics.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/BadgeStyles.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/SettingsCardStyles.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/InfoBarStyles.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/NumberBoxStyles.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/StepperStyles.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/TimePickerStyles.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/DateTimePickerStyles.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/FileUploadStyles.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/DropDownButtonStyles.xaml" />
+        <ResourceDictionary Source="/SUI;component/Styles/NavigationViewStyles.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

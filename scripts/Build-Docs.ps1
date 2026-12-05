@@ -1,10 +1,10 @@
-#requires -Version 7.0
+﻿#requires -Version 7.0
 [CmdletBinding()]
 param([switch]$Check)
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
-$sourcePath = Join-Path $repo 'doc/使用手册.md'
+$sourcePath = Join-Path $repo 'manual/使用手册.md'
 $templatePath = Join-Path $PSScriptRoot 'docs/template.html'
 $outputPath = Join-Path $repo 'docs/index.html'
 $source = [IO.File]::ReadAllText($sourcePath).Replace("`r`n", "`n")

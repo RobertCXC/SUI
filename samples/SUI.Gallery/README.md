@@ -1,8 +1,8 @@
 # SUI Gallery
 
-Gallery 用于展示控件的实际外观、状态与交互效果。使用说明和 API 参考统一放在仓库的 `doc/使用手册.md` 中。
+Gallery 用于展示控件的实际外观、状态与交互效果。使用说明和 API 参考统一放在仓库的 `manual/使用手册.md` 中。
 
-在仓库根目录按[手册中的构建命令](../../doc/使用手册.md#构建命令)使用固定 .NET SDK 构建 Debug 解决方案，再运行：
+在仓库根目录按[手册中的构建命令](../../manual/使用手册.md#构建命令)使用固定 .NET SDK 构建 Debug 解决方案，再运行：
 
 ```powershell
 & .\samples\SUI.Gallery\bin\Debug\net10.0-windows\SUI.Gallery.exe

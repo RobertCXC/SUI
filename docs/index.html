@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- 此文件由 scripts/Build-Docs.ps1 生成。正文请编辑 doc/使用手册.md。 -->
+<!-- 此文件由 scripts/Build-Docs.ps1 生成。正文请编辑 manual/使用手册.md。 -->
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -183,7 +183,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>NuGet 包按宿主目标框架自动选取 DLL。手动引用时，请使用 <code>bin/Release/&lt;目标框架&gt;/</code> 中对应的 <code>SUI.dll</code>。</p>
+<p>NuGet 包按宿主目标框架自动选取 DLL。手动引用时，请使用 <code>src/SUI/bin/Release/&lt;目标框架&gt;/</code> 中对应的 <code>SUI.dll</code>。</p>
 <h3 id="nuget-包引用推荐">NuGet 包引用（推荐）<a class="heading-link" href="#nuget-包引用推荐" aria-label="链接到：NuGet 包引用（推荐）">#</a></h3>
 <p>常规应用集成使用 <a href="https://www.nuget.org/packages/SUI">SUI NuGet 包</a>。在宿主 WPF 项目目录执行：</p>
 <div class="code-block"><div class="code-toolbar"><span>powershell</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="powershell 代码示例"><code class="language-powershell">dotnet add package SUI --version 0.1.3
@@ -195,7 +195,7 @@
 <h3 id="本地项目引用源码开发">本地项目引用（源码开发）<a class="heading-link" href="#本地项目引用源码开发" aria-label="链接到：本地项目引用（源码开发）">#</a></h3>
 <p>需要修改 SUI 源码或验证仓库中尚未发布的改动时，可以克隆仓库，并在宿主 WPF 项目的 <code>.csproj</code> 中引用库项目：</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;ItemGroup&gt;
-    &lt;ProjectReference Include=&quot;..\SUI\SUI.csproj&quot; /&gt;
+    &lt;ProjectReference Include=&quot;..\SUI\src\SUI\SUI.csproj&quot; /&gt;
 &lt;/ItemGroup&gt;
 </code></pre></div>
 <p>路径需要根据宿主项目和 SUI 的实际目录层级调整。仓库中的 Gallery 使用这种方式，便于实时验证库的改动。同一宿主项目选择 <code>PackageReference</code> 或 <code>ProjectReference</code> 中的一种，避免同时引用两份 SUI。</p>
@@ -217,7 +217,7 @@
     &lt;/ResourceDictionary&gt;
 &lt;/Application.Resources&gt;
 </code></pre></div>
-<p><code>SUINavigationView</code> 的默认样式位于 <a href="https://github.com/RobertCXC/SUI/blob/main/Themes/Generic.xaml"><code>../Themes/Generic.xaml</code></a>，WPF 会通过默认样式键自动加载，不需要在应用中重复合并。</p>
+<p><code>SUINavigationView</code> 的默认样式位于 <a href="https://github.com/RobertCXC/SUI/blob/main/src/SUI/Themes/Generic.xaml"><code>../src/SUI/Themes/Generic.xaml</code></a>（合并 <code>Styles/NavigationViewStyles.xaml</code>），WPF 会通过默认样式键自动加载，不需要在应用中重复合并。</p>
 </section>
 <section class="doc-section" aria-labelledby="suibadge-状态徽标"><div class="section-number">04 / SUI 手册</div><h2 id="suibadge-状态徽标">SUIBadge 状态徽标<a class="heading-link" href="#suibadge-状态徽标" aria-label="链接到：SUIBadge 状态徽标">#</a></h2>
 <p>命名空间为 SUI，沿用 SUICard、SUINavigationView 的命名方式。用于连接状态、任务结果等简短信息，默认显示浅色胶囊（圆角半径为实际高度的一半，两端为半圆，上下边保持平直）；它是非交互 ContentControl，不占用 Tab 焦点，不提供点击、关闭、通知计数或连接逻辑。自 NuGet <code>0.0.9</code> 起提供。</p>
@@ -1462,7 +1462,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </section>
 <section class="doc-section" aria-labelledby="样式资源"><div class="section-number">14 / SUI 手册</div><h2 id="样式资源">样式资源<a class="heading-link" href="#样式资源" aria-label="链接到：样式资源">#</a></h2>
 <h3 id="总入口">总入口<a class="heading-link" href="#总入口" aria-label="链接到：总入口">#</a></h3>
-<p><a href="https://github.com/RobertCXC/SUI/blob/main/SUIStyles.xaml"><code>SUIStyles.xaml</code></a> 按顺序合并 <code>Themes/Colors.xaml</code>（颜色与画刷）、<code>Themes/Metrics.xaml</code>（字体与尺寸，紧随 Colors）和 <code>Styles/</code> 下的原生控件样式文件。合并后分两类使用：</p>
+<p><a href="https://github.com/RobertCXC/SUI/blob/main/src/SUI/SUIStyles.xaml"><code>SUIStyles.xaml</code></a> 按顺序合并 <code>Themes/Colors.xaml</code>（颜色与画刷）、<code>Themes/Metrics.xaml</code>（字体与尺寸，紧随 Colors）和 <code>Styles/</code> 下的原生控件样式文件。合并后分两类使用：</p>
 <ul>
 <li><strong>隐式样式</strong>：没有 <code>x:Key</code>，对应类型的控件自动生效，包括 <code>Button</code>、<code>ToggleButton</code>、<code>TextBox</code>、<code>PasswordBox</code>、<code>ComboBox</code>、<code>ComboBoxItem</code>、<code>CheckBox</code>、<code>RadioButton</code>、<code>TabControl</code>、<code>TabItem</code>、<code>ListBox</code>、<code>ListBoxItem</code>、<code>ScrollBar</code>、<code>ScrollViewer</code>、<code>Menu</code>、<code>ContextMenu</code>、<code>MenuItem</code>、<code>Separator</code>、<code>ToolTip</code>、<code>ProgressBar</code>、<code>DataGrid</code>、<code>TreeViewItem</code>、<code>GroupBox</code>、<code>Expander</code>、<code>DatePicker</code>、<code>DatePickerTextBox</code>、<code>Calendar</code>。</li>
 <li><strong>显式样式</strong>：需要 <code>Style=&quot;{StaticResource ...}&quot;</code> 指定，包括 <code>SUI.Button.Primary</code>、<code>SUI.Button.Success</code>、<code>SUI.Button.Ghost</code>、<code>SUI.Button.Danger</code>、<code>SUI.Button.InfoSubtle</code>、<code>SUI.Button.SuccessSubtle</code>、<code>SUI.Button.WarningSubtle</code>、<code>SUI.Button.DangerSubtle</code>、<code>SUI.Button.Compact</code>、<code>SUI.Button.Primary.Compact</code>、<code>SUI.Button.Success.Compact</code>、<code>SUI.Button.Ghost.Compact</code>、<code>SUI.Button.Danger.Compact</code>、<code>SUI.Button.InfoSubtle.Compact</code>、<code>SUI.Button.SuccessSubtle.Compact</code>、<code>SUI.Button.WarningSubtle.Compact</code>、<code>SUI.Button.DangerSubtle.Compact</code>、<code>SUI.Button.Icon</code>、<code>SUI.Button.Icon.Compact</code>、<code>SUI.Button.Icon.Ghost</code>、<code>SUI.Button.Icon.Ghost.Compact</code>、<code>SUI.ToggleButton.Pill</code>、<code>SUI.ToggleButton.Pill.Compact</code>、<code>SUI.RadioButton.Pill</code>、<code>SUI.RadioButton.Pill.Compact</code>、<code>SUI.Badge.Compact</code>、<code>SUI.InfoBar.Compact</code>、<code>SUI.TextBox.Compact</code>、<code>SUI.PasswordBox.Compact</code>、<code>SUI.ComboBox.Compact</code>、<code>SUI.CheckBox.Compact</code>、<code>SUI.NumberBox.Compact</code>、<code>SUI.DatePicker.Compact</code>、<code>SUI.TimePicker.Compact</code>、<code>SUI.DateTimePicker.Compact</code>、<code>SUI.FileUpload.Compact</code>、<code>SUI.Border.Card</code>、<code>SUI.Expander.Plain</code>、<code>SwitchCheckBoxStyle</code>（别名 <code>SUI.Switch</code>）、<code>SUI.ListBox.Navigation</code>、<code>SUI.ListBoxItem.Navigation</code>、<code>SUI.Separator</code>、<code>SUI.Text.PageTitle</code>、<code>SUI.Text.SectionHeader</code>、<code>SUI.Text.Caption</code>、<code>SUI.ProgressBar.Medium</code>、<code>SUI.ProgressBar.Info</code> / <code>Success</code> / <code>Warning</code> / <code>Danger</code>、<code>SUI.ProgressBar.Medium.Info</code> / <code>Success</code> / <code>Warning</code> / <code>Danger</code>、<code>CustomGridSplitterStyle</code>、<code>SUI.GridSplitter.Horizontal</code>、<code>CommonDataGridStyle</code>、<code>SUI.DataGrid.Compact</code>、<code>SUI.DataGridColumnHeader.Compact</code>、<code>SUI.DataGridCell.Compact</code>、<code>SUI.DataGridRow.Compact</code>、<code>SUI.DataGrid.CheckBox</code>、<code>SUI.DataGrid.TextBox</code>、<code>SUI.DataGrid.ComboBox</code>、<code>SUI.DataGrid.Button</code>、<code>SUI.DataGrid.Button.Primary</code>、<code>SUI.DataGrid.Button.Ghost</code>、<code>SUI.DataGrid.Button.InfoSubtle</code>、<code>SUI.DataGrid.Button.Danger</code>、<code>SUI.DataGrid.Button.Icon.Ghost</code>、<code>SUITreeViewItemStyle</code>。</li>
@@ -1473,7 +1473,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 &lt;/Style&gt;
 </code></pre></div>
 <h3 id="默认主题">默认主题<a class="heading-link" href="#默认主题" aria-label="链接到：默认主题">#</a></h3>
-<p>导航控件默认主题和颜色资源位于 <a href="https://github.com/RobertCXC/SUI/blob/main/Themes/Generic.xaml"><code>Themes/Generic.xaml</code></a>。局部属性、<code>ItemTemplate</code> 和 <code>ItemContainerStyle</code> 的设置优先于默认样式，不需要直接修改库内主题文件。</p>
+<p>导航控件默认主题和颜色资源位于 <a href="https://github.com/RobertCXC/SUI/blob/main/src/SUI/Themes/Generic.xaml"><code>Themes/Generic.xaml</code></a>（通过 <code>Styles/NavigationViewStyles.xaml</code> 合并）。局部属性、<code>ItemTemplate</code> 和 <code>ItemContainerStyle</code> 的设置优先于默认样式，不需要直接修改库内主题文件。</p>
 </section>
 <section class="doc-section" aria-labelledby="主题令牌"><div class="section-number">15 / SUI 手册</div><h2 id="主题令牌">主题令牌<a class="heading-link" href="#主题令牌" aria-label="链接到：主题令牌">#</a></h2>
 <h3 id="主题资源文件分工">主题资源文件分工<a class="heading-link" href="#主题资源文件分工" aria-label="链接到：主题资源文件分工">#</a></h3>
@@ -1482,7 +1482,7 @@ private void NavigationRoot_SelectionChanged(object sender, SelectionChangedEven
 </blockquote>
 <p><code>Themes/Colors.xaml</code> 仅保存颜色和画刷，<code>Themes/Metrics.xaml</code> 保存字体、字号、高度、边框厚度、圆角与间距。资源键名保持不变；自行加载单个样式字典时，库内已同时合并两个基础字典。宿主手动组合基础资源时，先加载 Colors、再加载 Metrics、最后加载控件样式。直接只加载 Colors 不再提供尺寸资源。</p>
 <p>下拉列表项内边距资源 <code>SUI.Space.ComboBoxItemPadding</code> 默认是 <code>8,0</code>（左、右各 8，上、下为 0），与输入框内边距分开管理。下拉项最小高度资源 <code>SUI.Control.ComboBoxItemMinHeight</code> 默认为 30，独立于输入框的默认高度 32；文字垂直居中，内容较高时仍可撑开。</p>
-<p>颜色与画刷定义在 <a href="https://github.com/RobertCXC/SUI/blob/main/Themes/Colors.xaml"><code>Themes/Colors.xaml</code></a>，字体、字号、圆角、间距及尺寸定义在 <a href="https://github.com/RobertCXC/SUI/blob/main/Themes/Metrics.xaml"><code>Themes/Metrics.xaml</code></a>，样式文件和你自己的界面都应该引用这些资源，不要写死颜色。引用方式统一为 <code>{StaticResource 键名}</code>。</p>
+<p>颜色与画刷定义在 <a href="https://github.com/RobertCXC/SUI/blob/main/src/SUI/Themes/Colors.xaml"><code>Themes/Colors.xaml</code></a>，字体、字号、圆角、间距及尺寸定义在 <a href="https://github.com/RobertCXC/SUI/blob/main/src/SUI/Themes/Metrics.xaml"><code>Themes/Metrics.xaml</code></a>，样式文件和你自己的界面都应该引用这些资源，不要写死颜色。引用方式统一为 <code>{StaticResource 键名}</code>。</p>
 <div class="table-scroll" role="region" aria-label="参考表格，可横向滚动" tabindex="0"><table>
 <thead>
 <tr>
@@ -2283,7 +2283,7 @@ if ($LASTEXITCODE -ne 0) {
     throw &quot;SUI Debug 构建失败，退出码 $LASTEXITCODE&quot;
 }
 </code></pre></div>
-<p>解决方案会同时构建库和 Gallery 的三个目标框架。Debug 产物位于 <code>bin/Debug/&lt;目标框架&gt;/SUI.dll</code> 和 <code>samples/SUI.Gallery/bin/Debug/&lt;目标框架&gt;/</code>；打开后者的 <code>SUI.Gallery.exe</code> 可验收真实交互。</p>
+<p>解决方案会同时构建库和 Gallery 的三个目标框架。Debug 产物位于 <code>src/SUI/bin/Debug/&lt;目标框架&gt;/SUI.dll</code> 和 <code>samples/SUI.Gallery/bin/Debug/&lt;目标框架&gt;/</code>；打开后者的 <code>SUI.Gallery.exe</code> 可验收真实交互。</p>
 <h3 id="常见问题">常见问题<a class="heading-link" href="#常见问题" aria-label="链接到：常见问题">#</a></h3>
 <p><strong>控件无法解析或 XAML 报命名空间错误</strong></p>
 <p>确认宿主项目已经安装 <code>SUI</code> NuGet 包或添加本地项目引用，并检查命名空间是否分别使用 <code>SUI</code> 和 <code>SUI.Navigation</code>。使用 NuGet 时，先确认包还原成功，且安装版本包含所用的 API。</p>
@@ -2303,7 +2303,7 @@ if ($LASTEXITCODE -ne 0) {
 </section></article>
     <footer class="page-footer"><a class="footer-brand" href="#概览">SUI <span>Keep it small. Make it sharp.</span></a><p>正文来自仓库使用手册 · 以当前源码与 LICENSE 为准</p><a href="#概览">回到顶部 ↑</a></footer>
   </main>
-  <aside class="page-toc" aria-label="当前章节目录"><p>本章内容</p><nav id="chapter-toc"></nav><div class="toc-help"><span>查找控件或资源键</span><button type="button" data-search-open hidden>打开搜索 <kbd>Ctrl K</kbd></button><a href="https://github.com/RobertCXC/SUI/blob/main/doc/使用手册.md">查看 Markdown 原文 ↗</a></div></aside>
+  <aside class="page-toc" aria-label="当前章节目录"><p>本章内容</p><nav id="chapter-toc"></nav><div class="toc-help"><span>查找控件或资源键</span><button type="button" data-search-open hidden>打开搜索 <kbd>Ctrl K</kbd></button><a href="https://github.com/RobertCXC/SUI/blob/main/manual/使用手册.md">查看 Markdown 原文 ↗</a></div></aside>
   <dialog id="search-dialog" aria-labelledby="search-title">
     <form method="dialog" class="search-heading"><h2 id="search-title">搜索手册</h2><button class="close-search" aria-label="关闭搜索">Esc ×</button></form>
     <label class="search-field" for="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search-input" type="search" aria-label="搜索全部手册与代码" placeholder="输入控件、资源键或问题…" autocomplete="off" spellcheck="false"></label>
