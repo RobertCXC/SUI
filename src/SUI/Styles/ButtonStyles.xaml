@@ -25,36 +25,36 @@
 
     <!-- 实心强调色按钮模板（Primary / Success / Danger）：带顶部微高光与深色叠加态过渡。 -->
     <ControlTemplate x:Key="SUI.Button.FilledTemplate" TargetType="{x:Type Button}">
-        <Grid x:Name="RootGrid"
-              RenderTransformOrigin="0.5,0.5"
-              SnapsToDevicePixels="True">
-            <Grid.RenderTransform>
-                <ScaleTransform x:Name="PressScale" ScaleX="1" ScaleY="1" />
-            </Grid.RenderTransform>
-            <Border x:Name="Chrome"
-                    Background="{TemplateBinding Background}"
-                    BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{StaticResource SUI.Radius.Control}"
-                    SnapsToDevicePixels="True" />
-            <Border x:Name="TopShine"
-                    BorderBrush="{StaticResource SUI.Brush.ShineOverlay}"
-                    BorderThickness="0,1,0,0"
-                    CornerRadius="{StaticResource SUI.Radius.Control}"
-                    IsHitTestVisible="False"
-                    SnapsToDevicePixels="True" />
-            <Border x:Name="HoverOverlay"
-                    Background="{StaticResource SUI.Brush.OverlayDarkHover}"
-                    CornerRadius="{StaticResource SUI.Radius.Control}"
-                    IsHitTestVisible="False"
-                    Opacity="0"
-                    SnapsToDevicePixels="True" />
-            <Border x:Name="PressedOverlay"
-                    Background="{StaticResource SUI.Brush.OverlayDarkPressed}"
-                    CornerRadius="{StaticResource SUI.Radius.Control}"
-                    IsHitTestVisible="False"
-                    Opacity="0"
-                    SnapsToDevicePixels="True" />
+        <Grid x:Name="RootGrid" SnapsToDevicePixels="True" Background="Transparent">
+            <Grid RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False" SnapsToDevicePixels="False">
+                <Grid.RenderTransform>
+                    <ScaleTransform x:Name="PressScale" ScaleX="1" ScaleY="1" />
+                </Grid.RenderTransform>
+                <Border x:Name="Chrome"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{StaticResource SUI.Radius.Control}"
+                        SnapsToDevicePixels="True" />
+                <Border x:Name="TopShine"
+                        BorderBrush="{StaticResource SUI.Brush.ShineOverlay}"
+                        BorderThickness="0,1,0,0"
+                        CornerRadius="{StaticResource SUI.Radius.Control}"
+                        IsHitTestVisible="False"
+                        SnapsToDevicePixels="True" />
+                <Border x:Name="HoverOverlay"
+                        Background="{StaticResource SUI.Brush.OverlayDarkHover}"
+                        CornerRadius="{StaticResource SUI.Radius.Control}"
+                        IsHitTestVisible="False"
+                        Opacity="0"
+                        SnapsToDevicePixels="True" />
+                <Border x:Name="PressedOverlay"
+                        Background="{StaticResource SUI.Brush.OverlayDarkPressed}"
+                        CornerRadius="{StaticResource SUI.Radius.Control}"
+                        IsHitTestVisible="False"
+                        Opacity="0"
+                        SnapsToDevicePixels="True" />
+            </Grid>
             <ContentPresenter Margin="{TemplateBinding Padding}"
                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -110,16 +110,16 @@
                                              Duration="0:0:0.08" />
                             <DoubleAnimation Storyboard.TargetName="PressScale"
                                              Storyboard.TargetProperty="ScaleX"
-                                             To="0.985"
-                                             Duration="0:0:0.08">
+                                             To="0.97"
+                                             Duration="0:0:0.10">
                                 <DoubleAnimation.EasingFunction>
                                     <CubicEase EasingMode="EaseOut" />
                                 </DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
                             <DoubleAnimation Storyboard.TargetName="PressScale"
                                              Storyboard.TargetProperty="ScaleY"
-                                             To="0.985"
-                                             Duration="0:0:0.08">
+                                             To="0.97"
+                                             Duration="0:0:0.10">
                                 <DoubleAnimation.EasingFunction>
                                     <CubicEase EasingMode="EaseOut" />
                                 </DoubleAnimation.EasingFunction>
@@ -137,7 +137,7 @@
                             <DoubleAnimation Storyboard.TargetName="PressScale"
                                              Storyboard.TargetProperty="ScaleX"
                                              To="1"
-                                             Duration="0:0:0.14">
+                                             Duration="0:0:0.16">
                                 <DoubleAnimation.EasingFunction>
                                     <CubicEase EasingMode="EaseOut" />
                                 </DoubleAnimation.EasingFunction>
@@ -145,7 +145,7 @@
                             <DoubleAnimation Storyboard.TargetName="PressScale"
                                              Storyboard.TargetProperty="ScaleY"
                                              To="1"
-                                             Duration="0:0:0.14">
+                                             Duration="0:0:0.16">
                                 <DoubleAnimation.EasingFunction>
                                     <CubicEase EasingMode="EaseOut" />
                                 </DoubleAnimation.EasingFunction>
@@ -177,40 +177,40 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Grid x:Name="RootGrid"
-                          RenderTransformOrigin="0.5,0.5"
-                          SnapsToDevicePixels="True">
-                        <Grid.RenderTransform>
-                            <ScaleTransform x:Name="PressScale" ScaleX="1" ScaleY="1" />
-                        </Grid.RenderTransform>
-                        <Border x:Name="Chrome"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource SUI.Radius.Control}"
-                                SnapsToDevicePixels="True" />
-                        <Border x:Name="BottomLip"
-                                BorderBrush="{StaticResource SUI.Brush.ControlBorderBottom}"
-                                BorderThickness="0,0,0,1"
-                                CornerRadius="{StaticResource SUI.Radius.Control}"
-                                IsHitTestVisible="False"
-                                SnapsToDevicePixels="True" />
-                        <Border x:Name="HoverOverlay"
-                                Background="{StaticResource SUI.Brush.OverlayHover}"
-                                BorderBrush="{StaticResource SUI.Brush.BorderHover}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource SUI.Radius.Control}"
-                                IsHitTestVisible="False"
-                                Opacity="0"
-                                SnapsToDevicePixels="True" />
-                        <Border x:Name="PressedOverlay"
-                                Background="{StaticResource SUI.Brush.OverlayPressed}"
-                                BorderBrush="{StaticResource SUI.Brush.BorderHover}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource SUI.Radius.Control}"
-                                IsHitTestVisible="False"
-                                Opacity="0"
-                                SnapsToDevicePixels="True" />
+                    <Grid x:Name="RootGrid" SnapsToDevicePixels="True" Background="Transparent">
+                        <Grid RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False" SnapsToDevicePixels="False">
+                            <Grid.RenderTransform>
+                                <ScaleTransform x:Name="PressScale" ScaleX="1" ScaleY="1" />
+                            </Grid.RenderTransform>
+                            <Border x:Name="Chrome"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{StaticResource SUI.Radius.Control}"
+                                    SnapsToDevicePixels="True" />
+                            <Border x:Name="BottomLip"
+                                    BorderBrush="{StaticResource SUI.Brush.ControlBorderBottom}"
+                                    BorderThickness="0,0,0,1"
+                                    CornerRadius="{StaticResource SUI.Radius.Control}"
+                                    IsHitTestVisible="False"
+                                    SnapsToDevicePixels="True" />
+                            <Border x:Name="HoverOverlay"
+                                    Background="{StaticResource SUI.Brush.OverlayHover}"
+                                    BorderBrush="{StaticResource SUI.Brush.BorderHover}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{StaticResource SUI.Radius.Control}"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    SnapsToDevicePixels="True" />
+                            <Border x:Name="PressedOverlay"
+                                    Background="{StaticResource SUI.Brush.OverlayPressed}"
+                                    BorderBrush="{StaticResource SUI.Brush.BorderHover}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{StaticResource SUI.Radius.Control}"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    SnapsToDevicePixels="True" />
+                        </Grid>
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -269,16 +269,16 @@
                                                          Duration="0:0:0.08" />
                                         <DoubleAnimation Storyboard.TargetName="PressScale"
                                                          Storyboard.TargetProperty="ScaleX"
-                                                         To="0.985"
-                                                         Duration="0:0:0.08">
+                                                         To="0.97"
+                                                         Duration="0:0:0.10">
                                             <DoubleAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut" />
                                             </DoubleAnimation.EasingFunction>
                                         </DoubleAnimation>
                                         <DoubleAnimation Storyboard.TargetName="PressScale"
                                                          Storyboard.TargetProperty="ScaleY"
-                                                         To="0.985"
-                                                         Duration="0:0:0.08">
+                                                         To="0.97"
+                                                         Duration="0:0:0.10">
                                             <DoubleAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut" />
                                             </DoubleAnimation.EasingFunction>
@@ -296,7 +296,7 @@
                                         <DoubleAnimation Storyboard.TargetName="PressScale"
                                                          Storyboard.TargetProperty="ScaleX"
                                                          To="1"
-                                                         Duration="0:0:0.14">
+                                                         Duration="0:0:0.16">
                                             <DoubleAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut" />
                                             </DoubleAnimation.EasingFunction>
@@ -304,7 +304,7 @@
                                         <DoubleAnimation Storyboard.TargetName="PressScale"
                                                          Storyboard.TargetProperty="ScaleY"
                                                          To="1"
-                                                         Duration="0:0:0.14">
+                                                         Duration="0:0:0.16">
                                             <DoubleAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut" />
                                             </DoubleAnimation.EasingFunction>
@@ -346,40 +346,40 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
-                    <Grid x:Name="RootGrid"
-                          RenderTransformOrigin="0.5,0.5"
-                          SnapsToDevicePixels="True">
-                        <Grid.RenderTransform>
-                            <ScaleTransform x:Name="PressScale" ScaleX="1" ScaleY="1" />
-                        </Grid.RenderTransform>
-                        <Border x:Name="Chrome"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource SUI.Radius.Control}"
-                                SnapsToDevicePixels="True" />
-                        <Border x:Name="BottomLip"
-                                BorderBrush="{StaticResource SUI.Brush.ControlBorderBottom}"
-                                BorderThickness="0,0,0,1"
-                                CornerRadius="{StaticResource SUI.Radius.Control}"
-                                IsHitTestVisible="False"
-                                SnapsToDevicePixels="True" />
-                        <Border x:Name="HoverOverlay"
-                                Background="{StaticResource SUI.Brush.OverlayHover}"
-                                BorderBrush="{StaticResource SUI.Brush.BorderHover}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource SUI.Radius.Control}"
-                                IsHitTestVisible="False"
-                                Opacity="0"
-                                SnapsToDevicePixels="True" />
-                        <Border x:Name="PressedOverlay"
-                                Background="{StaticResource SUI.Brush.OverlayPressed}"
-                                BorderBrush="{StaticResource SUI.Brush.BorderHover}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource SUI.Radius.Control}"
-                                IsHitTestVisible="False"
-                                Opacity="0"
-                                SnapsToDevicePixels="True" />
+                    <Grid x:Name="RootGrid" SnapsToDevicePixels="True" Background="Transparent">
+                        <Grid RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False" SnapsToDevicePixels="False">
+                            <Grid.RenderTransform>
+                                <ScaleTransform x:Name="PressScale" ScaleX="1" ScaleY="1" />
+                            </Grid.RenderTransform>
+                            <Border x:Name="Chrome"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{StaticResource SUI.Radius.Control}"
+                                    SnapsToDevicePixels="True" />
+                            <Border x:Name="BottomLip"
+                                    BorderBrush="{StaticResource SUI.Brush.ControlBorderBottom}"
+                                    BorderThickness="0,0,0,1"
+                                    CornerRadius="{StaticResource SUI.Radius.Control}"
+                                    IsHitTestVisible="False"
+                                    SnapsToDevicePixels="True" />
+                            <Border x:Name="HoverOverlay"
+                                    Background="{StaticResource SUI.Brush.OverlayHover}"
+                                    BorderBrush="{StaticResource SUI.Brush.BorderHover}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{StaticResource SUI.Radius.Control}"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    SnapsToDevicePixels="True" />
+                            <Border x:Name="PressedOverlay"
+                                    Background="{StaticResource SUI.Brush.OverlayPressed}"
+                                    BorderBrush="{StaticResource SUI.Brush.BorderHover}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{StaticResource SUI.Radius.Control}"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    SnapsToDevicePixels="True" />
+                        </Grid>
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -443,12 +443,16 @@
                                                          Duration="0:0:0.08" />
                                         <DoubleAnimation Storyboard.TargetName="PressScale"
                                                          Storyboard.TargetProperty="ScaleX"
-                                                         To="0.985"
-                                                         Duration="0:0:0.08" />
+                                                         To="0.97"
+                                                         Duration="0:0:0.10" >
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                         <DoubleAnimation Storyboard.TargetName="PressScale"
                                                          Storyboard.TargetProperty="ScaleY"
-                                                         To="0.985"
-                                                         Duration="0:0:0.08" />
+                                                         To="0.97"
+                                                         Duration="0:0:0.10" >
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </MultiTrigger.EnterActions>
@@ -462,11 +466,15 @@
                                         <DoubleAnimation Storyboard.TargetName="PressScale"
                                                          Storyboard.TargetProperty="ScaleX"
                                                          To="1"
-                                                         Duration="0:0:0.14" />
+                                                         Duration="0:0:0.16" >
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                         <DoubleAnimation Storyboard.TargetName="PressScale"
                                                          Storyboard.TargetProperty="ScaleY"
                                                          To="1"
-                                                         Duration="0:0:0.14" />
+                                                         Duration="0:0:0.16" >
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </MultiTrigger.ExitActions>
@@ -581,28 +589,30 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Grid x:Name="RootGrid" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
-                        <Grid.RenderTransform>
-                            <ScaleTransform x:Name="PressScale" ScaleX="1" ScaleY="1" />
-                        </Grid.RenderTransform>
-                        <Border x:Name="Chrome"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource SUI.Radius.Control}"
-                                SnapsToDevicePixels="True" />
-                        <Border x:Name="HoverOverlay"
-                                Background="{StaticResource SUI.Brush.OverlayHover}"
-                                CornerRadius="{StaticResource SUI.Radius.Control}"
-                                IsHitTestVisible="False"
-                                Opacity="0"
-                                SnapsToDevicePixels="True" />
-                        <Border x:Name="PressedOverlay"
-                                Background="{StaticResource SUI.Brush.OverlayPressed}"
-                                CornerRadius="{StaticResource SUI.Radius.Control}"
-                                IsHitTestVisible="False"
-                                Opacity="0"
-                                SnapsToDevicePixels="True" />
+                    <Grid x:Name="RootGrid" SnapsToDevicePixels="True" Background="Transparent">
+                        <Grid RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False" SnapsToDevicePixels="False">
+                            <Grid.RenderTransform>
+                                <ScaleTransform x:Name="PressScale" ScaleX="1" ScaleY="1" />
+                            </Grid.RenderTransform>
+                            <Border x:Name="Chrome"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{StaticResource SUI.Radius.Control}"
+                                    SnapsToDevicePixels="True" />
+                            <Border x:Name="HoverOverlay"
+                                    Background="{StaticResource SUI.Brush.OverlayHover}"
+                                    CornerRadius="{StaticResource SUI.Radius.Control}"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    SnapsToDevicePixels="True" />
+                            <Border x:Name="PressedOverlay"
+                                    Background="{StaticResource SUI.Brush.OverlayPressed}"
+                                    CornerRadius="{StaticResource SUI.Radius.Control}"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    SnapsToDevicePixels="True" />
+                        </Grid>
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -639,8 +649,12 @@
                                 <BeginStoryboard>
                                     <Storyboard>
                                         <DoubleAnimation Storyboard.TargetName="PressedOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
-                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="0.985" Duration="0:0:0.08" />
-                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="0.985" Duration="0:0:0.08" />
+                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="0.97" Duration="0:0:0.10" >
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="0.97" Duration="0:0:0.10" >
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </MultiTrigger.EnterActions>
@@ -648,8 +662,12 @@
                                 <BeginStoryboard>
                                     <Storyboard>
                                         <DoubleAnimation Storyboard.TargetName="PressedOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
-                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.14" />
-                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.14" />
+                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.16" >
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.16" >
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </MultiTrigger.ExitActions>
@@ -785,30 +803,32 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
-                    <Grid RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
-                        <Grid.RenderTransform>
-                            <ScaleTransform x:Name="PressScale" ScaleX="1" ScaleY="1" />
-                        </Grid.RenderTransform>
-                        <Border x:Name="Chrome"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource SUI.Radius.Pill}"
-                                SnapsToDevicePixels="True" />
-                        <Border x:Name="HoverOverlay"
-                                Background="{StaticResource SUI.Brush.OverlayHover}"
-                                BorderBrush="{StaticResource SUI.Brush.BorderHover}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource SUI.Radius.Pill}"
-                                IsHitTestVisible="False"
-                                Opacity="0"
-                                SnapsToDevicePixels="True" />
-                        <Border x:Name="PressedOverlay"
-                                Background="{StaticResource SUI.Brush.OverlayPressed}"
-                                CornerRadius="{StaticResource SUI.Radius.Pill}"
-                                IsHitTestVisible="False"
-                                Opacity="0"
-                                SnapsToDevicePixels="True" />
+                    <Grid SnapsToDevicePixels="True" Background="Transparent">
+                        <Grid RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False" SnapsToDevicePixels="False">
+                            <Grid.RenderTransform>
+                                <ScaleTransform x:Name="PressScale" ScaleX="1" ScaleY="1" />
+                            </Grid.RenderTransform>
+                            <Border x:Name="Chrome"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{StaticResource SUI.Radius.Pill}"
+                                    SnapsToDevicePixels="True" />
+                            <Border x:Name="HoverOverlay"
+                                    Background="{StaticResource SUI.Brush.OverlayHover}"
+                                    BorderBrush="{StaticResource SUI.Brush.BorderHover}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{StaticResource SUI.Radius.Pill}"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    SnapsToDevicePixels="True" />
+                            <Border x:Name="PressedOverlay"
+                                    Background="{StaticResource SUI.Brush.OverlayPressed}"
+                                    CornerRadius="{StaticResource SUI.Radius.Pill}"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    SnapsToDevicePixels="True" />
+                        </Grid>
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -864,8 +884,12 @@
                                 <BeginStoryboard>
                                     <Storyboard>
                                         <DoubleAnimation Storyboard.TargetName="PressedOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
-                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="0.985" Duration="0:0:0.08" />
-                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="0.985" Duration="0:0:0.08" />
+                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="0.97" Duration="0:0:0.10" >
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="0.97" Duration="0:0:0.10" >
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </MultiTrigger.EnterActions>
@@ -873,8 +897,12 @@
                                 <BeginStoryboard>
                                     <Storyboard>
                                         <DoubleAnimation Storyboard.TargetName="PressedOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
-                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.14" />
-                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.14" />
+                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.16" >
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.16" >
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </MultiTrigger.ExitActions>

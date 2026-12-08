@@ -208,6 +208,7 @@
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">xmlns:suiNav=&quot;clr-namespace:SUI.Navigation;assembly=SUI&quot;
 </code></pre></div>
 <h3 id="合并公共样式">合并公共样式<a class="heading-link" href="#合并公共样式" aria-label="链接到：合并公共样式">#</a></h3>
+<p>按钮、切换按钮、下拉按钮和药丸单选按钮按下时仅缩放背景与边框，文字和命中区域保持不动；松开后背景平滑恢复。Gallery 声明了逐显示器 DPI 感知；其他宿主的 DPI 感知由宿主应用自行配置。</p>
 <p>SUI 为 WPF 原生控件提供了一整套隐式样式。在 <code>App.xaml</code> 中合并一次 <code>SUIStyles.xaml</code>，整个应用内的 <code>Button</code>、<code>TextBox</code>、<code>ComboBox</code>、<code>DataGrid</code> 等控件就会自动换上 SUI 外观，无需逐个指定 <code>Style</code>：</p>
 <div class="code-block"><div class="code-toolbar"><span>xml</span><button type="button" class="copy-button" hidden>复制代码</button></div><pre tabindex="0" aria-label="xml 代码示例"><code class="language-xml">&lt;Application.Resources&gt;
     &lt;ResourceDictionary&gt;

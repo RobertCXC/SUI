@@ -33,6 +33,9 @@
                         Content="创建项目"
                         HorizontalAlignment="Center"
                         Click="OnPreviewClick" />
+                <TextBlock Text="按住按钮查看背景缩放，文字保持稳定"
+                           Foreground="{StaticResource SUI.Brush.TextSecondary}"
+                           HorizontalAlignment="Center" Margin="0,12,0,0" />
                 <TextBlock x:Name="AppliedStyleKey"
                            Text="Style: 默认 (Default)"
                            FontFamily="{StaticResource SUI.Font.Mono}"
