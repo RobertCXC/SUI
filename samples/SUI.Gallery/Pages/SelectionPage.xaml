@@ -15,6 +15,7 @@
                 <Button Content="下拉选择 ComboBox" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=ComboBoxExample}" />
                 <Button Content="复选、单选与开关" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=CheckSwitchExample}" />
                 <Button Content="筛选药丸 Filter Pill" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=FilterPillExample}" />
+                <Button Content="分段单选 Segmented" Style="{StaticResource Gallery.JumpChip}" g:ExampleJump.Target="{Binding ElementName=SegmentedExample}" />
             </WrapPanel>
 
             <g:Example x:Name="ComboBoxExample"
@@ -76,6 +77,132 @@
                             CornerRadius="{StaticResource SUI.Radius.Control}"
                             Padding="12,9">
                         <TextBlock x:Name="PillSummary"
+                                   Style="{StaticResource SUI.Text.Caption}"
+                                   AutomationProperties.LiveSetting="Polite" />
+                    </Border>
+                </StackPanel>
+            </g:Example>
+
+            <g:Example x:Name="SegmentedExample"
+                       ManualSection="checkbox-与-radiobutton"
+                       SearchKeywords="Segmented SUI.Border.Segmented SUI.RadioButton.Segmented SUI.ListBox.Segmented 分段单选 校验位 停止位 视图模式"
+                       ControlTag="SUI.Border.Segmented · SUI.RadioButton.Segmented · SUI.ListBox.Segmented"
+                       Title="分段单选（Segmented Control）"
+                       Description="浅灰圆角凹槽底座搭配白底高亮滑块，适合 2~5 项短文本互斥切换。提供 Border + RadioButton 组合与 ListBox 数据绑定两种方案，覆盖标准、紧凑与禁用态。"
+                       Hint="点击或用方向键切换，选中项呈现白底轻投影滑块与 Accent 加粗文字；选中禁用项保留浅底并降低文字对比度以区分当前选中项。">
+                <StackPanel>
+                    <TextBlock Text="标准态（SUI.Border.Segmented + SUI.RadioButton.Segmented · 28px 项高）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                    <WrapPanel Margin="0,0,0,14">
+                        <StackPanel Margin="0,0,20,8">
+                            <TextBlock Text="校验位（3 项）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                            <Border Style="{StaticResource SUI.Border.Segmented}">
+                                <UniformGrid x:Name="SegmentedParityGroup" Rows="1">
+                                    <RadioButton Content="无校验" GroupName="GallerySegParity" IsChecked="True" Style="{StaticResource SUI.RadioButton.Segmented}" Checked="OnSegmentedChanged" />
+                                    <RadioButton Content="奇校验" GroupName="GallerySegParity" Style="{StaticResource SUI.RadioButton.Segmented}" Checked="OnSegmentedChanged" />
+                                    <RadioButton Content="偶校验" GroupName="GallerySegParity" Style="{StaticResource SUI.RadioButton.Segmented}" Checked="OnSegmentedChanged" />
+                                </UniformGrid>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,8">
+                            <TextBlock Text="视图模式（4 项）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                            <Border Style="{StaticResource SUI.Border.Segmented}">
+                                <UniformGrid x:Name="SegmentedViewGroup" Rows="1">
+                                    <RadioButton Content="列表" GroupName="GallerySegView" Style="{StaticResource SUI.RadioButton.Segmented}" Checked="OnSegmentedChanged" />
+                                    <RadioButton Content="网格" GroupName="GallerySegView" IsChecked="True" Style="{StaticResource SUI.RadioButton.Segmented}" Checked="OnSegmentedChanged" />
+                                    <RadioButton Content="看板" GroupName="GallerySegView" Style="{StaticResource SUI.RadioButton.Segmented}" Checked="OnSegmentedChanged" />
+                                    <RadioButton Content="时间轴" GroupName="GallerySegView" Style="{StaticResource SUI.RadioButton.Segmented}" Checked="OnSegmentedChanged" />
+                                </UniformGrid>
+                            </Border>
+                        </StackPanel>
+                    </WrapPanel>
+
+                    <TextBlock Text="紧凑态（SUI.RadioButton.Segmented.Compact · 24px 项高）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                    <WrapPanel Margin="0,0,0,14">
+                        <StackPanel Margin="0,0,20,8">
+                            <TextBlock Text="停止位（2 项）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                            <Border Style="{StaticResource SUI.Border.Segmented}">
+                                <UniformGrid x:Name="SegmentedStopBitsGroup" Rows="1">
+                                    <RadioButton Content="1 位" GroupName="GallerySegStop" IsChecked="True" Style="{StaticResource SUI.RadioButton.Segmented.Compact}" Checked="OnSegmentedChanged" />
+                                    <RadioButton Content="2 位" GroupName="GallerySegStop" Style="{StaticResource SUI.RadioButton.Segmented.Compact}" Checked="OnSegmentedChanged" />
+                                </UniformGrid>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,8">
+                            <TextBlock Text="逻辑模式（5 项）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                            <Border Style="{StaticResource SUI.Border.Segmented}">
+                                <UniformGrid x:Name="SegmentedLogicGroup" Rows="1">
+                                    <RadioButton Content="自动" GroupName="GallerySegLogic" IsChecked="True" Style="{StaticResource SUI.RadioButton.Segmented.Compact}" Checked="OnSegmentedChanged" />
+                                    <RadioButton Content="仅读" GroupName="GallerySegLogic" Style="{StaticResource SUI.RadioButton.Segmented.Compact}" Checked="OnSegmentedChanged" />
+                                    <RadioButton Content="仅写" GroupName="GallerySegLogic" Style="{StaticResource SUI.RadioButton.Segmented.Compact}" Checked="OnSegmentedChanged" />
+                                    <RadioButton Content="读写" GroupName="GallerySegLogic" Style="{StaticResource SUI.RadioButton.Segmented.Compact}" Checked="OnSegmentedChanged" />
+                                    <RadioButton Content="仿真" GroupName="GallerySegLogic" Style="{StaticResource SUI.RadioButton.Segmented.Compact}" Checked="OnSegmentedChanged" />
+                                </UniformGrid>
+                            </Border>
+                        </StackPanel>
+                    </WrapPanel>
+
+                    <TextBlock Text="禁用态（单项禁用与整组禁用）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                    <WrapPanel Margin="0,0,0,14">
+                        <StackPanel Margin="0,0,20,8">
+                            <TextBlock Text="地址类型（含单项禁用）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                            <Border Style="{StaticResource SUI.Border.Segmented}">
+                                <UniformGrid Rows="1">
+                                    <RadioButton Content="单播" GroupName="GallerySegAddr" IsChecked="True" Style="{StaticResource SUI.RadioButton.Segmented}" />
+                                    <RadioButton Content="组播" GroupName="GallerySegAddr" Style="{StaticResource SUI.RadioButton.Segmented}" />
+                                    <RadioButton Content="广播" GroupName="GallerySegAddr" IsEnabled="False" Style="{StaticResource SUI.RadioButton.Segmented}" />
+                                </UniformGrid>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,8">
+                            <TextBlock Text="整组禁用（保留选中浅底）" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                            <Border Style="{StaticResource SUI.Border.Segmented}" IsEnabled="False">
+                                <UniformGrid Rows="1">
+                                    <RadioButton Content="本地" GroupName="GallerySegDisabled" IsChecked="True" Style="{StaticResource SUI.RadioButton.Segmented}" />
+                                    <RadioButton Content="远程" GroupName="GallerySegDisabled" Style="{StaticResource SUI.RadioButton.Segmented}" />
+                                    <RadioButton Content="混合" GroupName="GallerySegDisabled" Style="{StaticResource SUI.RadioButton.Segmented}" />
+                                </UniformGrid>
+                            </Border>
+                        </StackPanel>
+                    </WrapPanel>
+
+                    <TextBlock Text="ListBox 数据绑定版（SUI.ListBox.Segmented / SUI.ListBox.Segmented.Compact）" Style="{StaticResource Gallery.SubgroupLabel}" />
+                    <WrapPanel Margin="0,0,0,16">
+                        <StackPanel Margin="0,0,20,8">
+                            <TextBlock Text="标准绑定版" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                            <ListBox x:Name="SegmentedListBox"
+                                     Style="{StaticResource SUI.ListBox.Segmented}"
+                                     SelectedIndex="1"
+                                     SelectionChanged="OnSegmentedListChanged"
+                                     AutomationProperties.Name="标准分段列表框">
+                                <ListBoxItem Content="实时" />
+                                <ListBoxItem Content="历史" />
+                                <ListBoxItem Content="统计" />
+                            </ListBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,8">
+                            <TextBlock Text="紧凑绑定版" Style="{StaticResource SUI.Text.Caption}" Margin="0,0,0,6" />
+                            <ListBox x:Name="SegmentedCompactListBox"
+                                     Style="{StaticResource SUI.ListBox.Segmented.Compact}"
+                                     SelectedIndex="0"
+                                     SelectionChanged="OnSegmentedListChanged"
+                                     AutomationProperties.Name="紧凑分段列表框">
+                                <ListBoxItem Content="HEX" />
+                                <ListBoxItem Content="ASCII" />
+                                <ListBoxItem Content="UTF-8" />
+                            </ListBox>
+                        </StackPanel>
+                    </WrapPanel>
+
+                    <Border Background="{StaticResource SUI.Brush.SurfaceAlt}"
+                            BorderBrush="{StaticResource SUI.Brush.BorderSubtle}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource SUI.Radius.Control}"
+                            Padding="12,9">
+                        <TextBlock x:Name="SegmentedSummary"
                                    Style="{StaticResource SUI.Text.Caption}"
                                    AutomationProperties.LiveSetting="Polite" />
                     </Border>

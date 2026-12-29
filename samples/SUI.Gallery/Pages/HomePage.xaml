@@ -49,10 +49,10 @@
                 <Button Tag="selection" Style="{StaticResource Gallery.Tile}">
                     <StackPanel>
                         <DockPanel Margin="0,0,0,6">
-                            <sui:SUIBadge DockPanel.Dock="Right" Content="3 组示例" Variant="Info" Padding="7,1" />
+                            <sui:SUIBadge DockPanel.Dock="Right" Content="4 组示例" Variant="Info" Padding="7,1" />
                             <TextBlock Text="选择与开关 →" FontSize="{StaticResource SUI.Font.Size.Title}" FontWeight="SemiBold" />
                         </DockPanel>
-                        <TextBlock Text="ComboBox（标准 / 可编辑滚轮 / Compact） · CheckBox（三态） · RadioButton · SUI.Switch · 筛选药丸 Pill"
+                        <TextBlock Text="ComboBox（标准 / 可编辑滚轮 / Compact） · CheckBox（三态） · RadioButton · SUI.Switch · 筛选药丸 Pill · 分段单选 Segmented"
                                    Style="{StaticResource Gallery.Muted}" />
                     </StackPanel>
                 </Button>

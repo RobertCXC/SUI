@@ -96,6 +96,14 @@
     <Thickness x:Key="SUI.Space.PillPadding">12,0</Thickness>
     <Thickness x:Key="SUI.Space.PillPadding.Compact">8,0</Thickness>
 
+    <!-- 分段单选 -->
+    <Thickness x:Key="SUI.Space.SegmentedPadding">2</Thickness>
+    <sys:Double x:Key="SUI.Control.SegmentedItemHeight">28</sys:Double>
+    <sys:Double x:Key="SUI.Control.SegmentedItemHeight.Compact">24</sys:Double>
+    <Thickness x:Key="SUI.Space.SegmentedItemPadding">10,0</Thickness>
+    <Thickness x:Key="SUI.Space.SegmentedItemPadding.Compact">8,0</Thickness>
+    <Thickness x:Key="SUI.Space.SegmentedItemMargin">1,0</Thickness>
+
     <!-- 卡片、分组与折叠容器 -->
     <Thickness x:Key="SUI.Space.CardPadding">16</Thickness>
     <Thickness x:Key="SUI.Space.CardHeaderMargin">0,0,0,12</Thickness>
